@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Auto Sports · Website admin</title>
+<style>
+:root{--bg:#0A0A0A;--card:#141519;--line:#ffffff1f;--blue:#007BA7;--rose:#FF2D95;--mut:#9a9ea6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f2f3f5;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px max(4vw,14px);background:#0a0a0bf0;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header b{font-weight:900;letter-spacing:-.02em}header small{color:var(--mut)}
+header .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+main{max-width:980px;margin:0 auto;padding:20px max(4vw,14px) 120px}
+h2{font-size:20px;margin:34px 0 6px}h2+p{color:var(--mut);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{display:grid;gap:6px;font-size:13px;color:#c9ccd2}
+input,textarea,select{font:inherit;font-size:16px;color:#fff;background:#0d0e11;border:1px solid #ffffff26;border-radius:10px;padding:11px 12px;width:100%}
+input:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;padding:12px 20px;min-height:46px;font:inherit;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;text-decoration:none}
+.btn.gh{background:transparent;border:1px solid #ffffff33}.btn:disabled{opacity:.5;cursor:wait}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.msg{min-height:22px;font-size:14px;margin-top:10px}.ok{color:#3ddc84}.bad{color:#ff6b6b}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid #ffffff12;text-align:left;vertical-align:middle}
+th{color:var(--mut);font-weight:600;font-size:12px}
+td input{padding:8px;font-size:15px;min-width:76px}
+.tier{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;padding:3px 8px;border-radius:99px;margin-bottom:6px}
+.std{background:#007ba733;color:#7fd3f5}.pre{background:#ff2d9533;color:#ff9ccc}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.ph figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid}
+.ph img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#000}
+.ph figcaption{padding:10px 12px;display:grid;gap:8px;font-size:13px;color:#c9ccd2}
+.ph .row{display:flex;gap:6px}.ph .row .btn{padding:8px 12px;min-height:38px;font-size:13px;flex:1}
+.save{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:12px max(4vw,14px) calc(12px + env(safe-area-inset-bottom));background:#0a0a0bf2;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:space-between}
+.save span{color:var(--mut);font-size:13px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+[hidden]{display:none!important}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><b>AUTO SPORTS</b><small>Website admin</small><div class="sp"><a class="btn gh" href="./" target="_blank" rel="noopener">View site</a><button class="btn gh" id="out" hidden>Sign out</button></div></header>
+<main>
+
+<section id="login">
+  <h2>Sign in</h2><p>Only the owner's email addresses can make changes. The first time, use "Create my admin account", confirm the email Supabase sends you, then sign in.</p>
+  <div class="card" style="max-width:440px;display:grid;gap:12px">
+    <label>Email<input id="em" type="email" autocomplete="username" inputmode="email"></label>
+    <label>Password<input id="pw" type="password" autocomplete="current-password" minlength="8"></label>
+    <button class="btn" id="si">Sign in</button>
+    <button class="btn gh" id="su">Create my admin account</button>
+    <button class="btn gh" id="fp">Forgot password</button>
+    <div class="msg" id="lm" role="status"></div>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <section>
+    <h2>Prices (AED)</h2><p>Fill both levels for each car size. Leave a row empty to keep showing the starting price on the site. The site shows "Standard – Premium" as the price range.</p>
+    <div class="card scroll"><table id="pt"></table></div>
+  </section>
+
+  <section>
+    <h2>Workshop details</h2><p>Shown in the contact section and used by the WhatsApp buttons.</p>
+    <div class="card" style="display:grid;gap:12px">
+      <div class="grid2"><label>WhatsApp number<input id="c_wa" placeholder="+971 56 386 7796"></label><label>Call number<input id="c_call" placeholder="+971 56 316 0420"></label></div>
+      <div class="grid2"><label>Landline<input id="c_land" placeholder="06 715 2919"></label><label>Email<input id="c_mail" type="email" placeholder="autosportcar.care@gmail.com"></label></div>
+      <label>Address (English)<input id="c_addr" placeholder="Workshop no., street, area, Sharjah"></label>
+      <label>Address (Arabic)<input id="c_addr_ar" dir="rtl" placeholder="العنوان بالعربية"></label>
+      <div class="grid2"><label>Opening hours (English)<input id="c_hours" placeholder="Sat–Thu 9:00–21:00, Fri closed"></label><label>Opening hours (Arabic)<input id="c_hours_ar" dir="rtl" placeholder="السبت–الخميس ٩:٠٠–٢١:٠٠"></label></div>
+      <label>Google Maps link<input id="c_maps" placeholder="https://maps.app.goo.gl/…"></label>
+      <label>PPF warranty line<input id="c_warr" placeholder="10-year warranty on Auto Sports PPF"></label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Photos</h2><p>Tap "Replace" to upload your own photo from your phone. Best: landscape, daylight, at least 1600 px wide. Photos are resized automatically before upload.</p>
+    <div class="ph" id="ph"></div>
+  </section>
+</div>
+</main>
+<div class="save" id="bar" hidden><span id="sm">Changes are saved to the live site.</span><button class="btn" id="sv">Save changes</button></div>
+
+<script type="module">
+import{createClient}from'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const CFG=window.SITE_CFG||{};
+const sb=createClient(CFG.url,CFG.key);
+const $=id=>document.getElementById(id);
+const SVC=[['ppf','PPF full body'],['ppff','PPF front end'],['cer','Ceramic coating'],['tint','Window tint'],['pol','Polish & paint correction'],['det','Interior deep clean'],['wrap','Colour-change wrap'],['paint','Full respray (bare metal)'],['wash','Detail wash'],['under','Underbody coating']];
+const SIZES=['Sedan','SUV','Large SUV'];
+const PH=[['1473673','Opening: Dubai at night'],['3312216','Opening: expressway'],['12246979','Opening: car on the road'],['4756887','Opening: the workshop'],['18029616','Services: before/after car'],['38994655','Inspection: front'],['38994657','Inspection: side'],['9661394','Inspection: cabin'],['6870314','Workshop strip: spraying'],['20051464','Workshop strip: laying PPF'],['20042055','Workshop strip: machine polish'],['20522462','Workshop strip: window tint'],['29909550','Workshop strip: water beading / contact'],['5233259','Workshop strip: final polish'],['4488657','Workshop strip: inspection'],['39375292','Restoration'],['37809582','Trade supply']];
+let S={prices:{standard:{},premium:{}},contact:{},photos:{}};
+const msg=(el,t,ok)=>{el.textContent=t;el.className='msg '+(ok?'ok':'bad')};
+
+async function load(){
+  const{data,error}=await sb.from('site_settings').select('key,value');
+  if(error){msg($('sm'),'Could not load: '+error.message);return}
+  for(const r of data)S[r.key]=r.value||S[r.key];
+  S.prices=S.prices||{};S.prices.standard=S.prices.standard||{};S.prices.premium=S.prices.premium||{};S.photos=S.photos||{};S.contact=S.contact||{};
+  drawPrices();drawContact();drawPhotos()}
+
+function drawPrices(){
+  $('pt').innerHTML=`<tr><th>Service</th>${SIZES.map(z=>`<th><span class="tier std">STANDARD</span><br>${z}</th>`).join('')}${SIZES.map(z=>`<th><span class="tier pre">PREMIUM</span><br>${z}</th>`).join('')}</tr>`+
+    SVC.map(([id,n])=>`<tr><td>${n}</td>${[0,1,2].map(i=>`<td><input inputmode="numeric" data-t="standard" data-s="${id}" data-i="${i}" value="${(S.prices.standard[id]||[])[i]??''}"></td>`).join('')}${[0,1,2].map(i=>`<td><input inputmode="numeric" data-t="premium" data-s="${id}" data-i="${i}" value="${(S.prices.premium[id]||[])[i]??''}"></td>`).join('')}</tr>`).join('')}
+function readPrices(){const p={standard:{},premium:{}};
+  $('pt').querySelectorAll('input').forEach(i=>{const v=parseInt(i.value.replace(/[^\d]/g,''),10);(p[i.dataset.t][i.dataset.s]=p[i.dataset.t][i.dataset.s]||[null,null,null])[+i.dataset.i]=isNaN(v)?null:v});
+  /* keep a service only when all six numbers are there */
+  for(const id of Object.keys(p.standard)){const ok=[...p.standard[id],...(p.premium[id]||[])].every(x=>x!=null)&&(p.premium[id]||[]).length===3;if(!ok){delete p.standard[id];delete p.premium[id]}}
+  for(const id of Object.keys(p.premium))if(!p.standard[id])delete p.premium[id];
+  return p}
+const CF=['wa','call','land','mail','addr','addr_ar','hours','hours_ar','maps','warr'];
+function drawContact(){CF.forEach(k=>$('c_'+k).value=S.contact[k]||'')}
+function readContact(){const c={};CF.forEach(k=>{const v=$('c_'+k).value.trim();if(v)c[k]=v});return c}
+function drawPhotos(){$('ph').innerHTML=PH.map(([id,n])=>`<figure><img src="${S.photos[id]||'img/'+id+'-s.webp'}" alt="" onerror="this.src='img/${id}-s.jpg'"><figcaption><b>${n}</b><span class="row"><label class="btn" style="padding:8px 12px">Replace<input type="file" accept="image/*" data-id="${id}" hidden></label>${S.photos[id]?`<button class="btn gh" data-reset="${id}">Use original</button>`:''}</span><span class="msg" id="m${id}"></span></figcaption></figure>`).join('')}
+
+/* resize on the phone before upload: full, phone and tile sizes, as WebP */
+async function sizes(file){const img=await createImageBitmap(file);const out={};
+  for(const[suf,w]of[['',1920],['-m',1000],['-s',800]]){const sc=Math.min(1,w/img.width),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);out[suf]=await new Promise(r=>c.toBlob(r,'image/webp',.82))}return out}
+$('ph').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const id=e.target.dataset.id,m=$('m'+id);
+  msg(m,'Uploading…',true);try{const b=await sizes(f),stamp=Date.now(),base=`photos/${id}-${stamp}`;
+    for(const[suf,blob]of Object.entries(b)){const{error}=await sb.storage.from('site').upload(base+suf+'.webp',blob,{contentType:'image/webp',upsert:true});if(error)throw error}
+    S.photos[id]=sb.storage.from('site').getPublicUrl(base+'.webp').data.publicUrl;await save('photos');drawPhotos();msg($('m'+id),'Replaced. Live on the site now.',true)}
+  catch(err){msg(m,'Upload failed: '+(err.message||err))}});
+$('ph').addEventListener('click',async e=>{const b=e.target.closest('[data-reset]');if(!b)return;delete S.photos[b.dataset.reset];await save('photos');drawPhotos()});
+
+async function save(key){const{error}=await sb.from('site_settings').upsert({key,value:S[key],updated_at:new Date().toISOString()});if(error)throw error}
+$('sv').addEventListener('click',async()=>{$('sv').disabled=true;try{S.prices=readPrices();S.contact=readContact();await save('prices');await save('contact');drawPrices();msg($('sm'),'Saved. Refresh the site to see it.',true)}catch(e){msg($('sm'),'Not saved: '+e.message)}$('sv').disabled=false});
+
+async function session(){const{data}=await sb.auth.getSession();const on=!!data.session;$('login').hidden=on;$('app').hidden=!on;$('bar').hidden=!on;$('out').hidden=!on;if(on)load()}
+$('si').addEventListener('click',async()=>{const{error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});if(error)msg($('lm'),error.message);else session()});
+$('su').addEventListener('click',async()=>{const email=$('em').value.trim();
+  const{data:ok}=await sb.rpc('is_site_admin_email',{e:email});if(!ok){msg($('lm'),'This email is not an owner email for this website.');return}
+  const{error}=await sb.auth.signUp({email,password:$('pw').value,options:{emailRedirectTo:location.href}});if(error)msg($('lm'),error.message);else msg($('lm'),'Check your email and confirm, then come back and sign in.',true)});
+$('fp').addEventListener('click',async()=>{const{error}=await sb.auth.resetPasswordForEmail($('em').value.trim(),{redirectTo:location.href});msg($('lm'),error?error.message:'If that email is an admin, a reset link is on its way.',!error)});
+$('out').addEventListener('click',async()=>{await sb.auth.signOut();session()});
+sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY'){const np=prompt('New password (at least 8 characters)');if(np)sb.auth.updateUser({password:np}).then(({error})=>alert(error?error.message:'Password changed.'))}});
+session();
+</script>
+<script src="site-config.js"></script>
+</body>
+</html>
