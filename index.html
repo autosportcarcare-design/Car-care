@@ -343,7 +343,7 @@ html[dir=rtl] .cap3{font-stretch:100%;text-transform:none;left:auto;right:18px}
 .cpg[hidden]{display:none}.cpg h3{margin:0 0 4px;font-size:18px}.cpg>p{margin:0 0 14px;color:#9a9ea6;font-size:14px}
 .cq{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7d828b;margin:18px 0 8px}
 html[dir=rtl] .cq{letter-spacing:0}
-.ccars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ccars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}@media(min-width:901px) and (max-width:1200px){.ccars{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ccar{border:1px solid #2a2d34;background:#0d0e11;border-radius:12px;padding:0;overflow:hidden;cursor:pointer;color:#e9eaec;text-align:start;font:600 13px "Archivo",system-ui,sans-serif;display:flex;flex-direction:column}
 .ccar img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.ccar span{padding:8px 10px}
 .ccar .up{aspect-ratio:4/3;display:grid;place-items:center;background:#16181d}.ccar .up svg{width:34px;height:34px}
@@ -937,7 +937,40 @@ const CARS=[
    ['roof','Roof','السقف',[[22,35],[30,31],[45,29.5],[60,31],[50,32],[36,33],[25,37]]],
    ['mirror','Mirror','المرآة',[[30,44],[37,43.5],[38.5,47.5],[31,48.5]]]],
   wheels:[[46.5,79,5.8,12],[10.3,77.5,3.7,11.5]],at:[31,66],
-  stripes:[[[54.5,48.1],[57,48.1],[79,60.9],[75.5,60.9]],[[58.5,48.2],[61,48.2],[85.5,61],[82,61]]],side:[[[4.5,66],[56,63.5],[56,65.5],[4.5,68.2]]]}];
+  stripes:[[[54.5,48.1],[57,48.1],[79,60.9],[75.5,60.9]],[[58.5,48.2],[61,48.2],[85.5,61],[82,61]]],side:[[[4.5,66],[56,63.5],[56,65.5],[4.5,68.2]]]},
+ {id:'lc',en:'Land Cruiser',ar:'لاندكروزر',src:'img/s18029616.jpg',srcM:'img/s18029616-m.jpg',thumb:'img/s18029616-m.jpg',hue:[-20,30],box:[.02,.2,.985,.85],not:[[0,0,.12,.46],[.57,.8,.84,.9],[0,.8,.04,1]],polyPaint:['bonnet','roof','mirror'],
+  panels:[['bonnet','Bonnet','الكبوت',[[8,46],[12,44],[26,41],[42,41.5],[55,43],[60,45],[56,48],[46,52],[38,51],[25,49],[12,48]]],
+   ['fbumper','Front bumper','الصدام الأمامي',[[3,56],[6,50],[8,48],[28,50],[30,62],[38,64],[44,66],[46,82],[40,84],[30,82],[12,80],[4,76],[2,66]]],
+   ['ffender','Front fender (mudguard)','الرفرف الأمامي',[[46,52],[56,48],[60,45],[62,44],[62,60],[60,66],[55,64],[50,64],[46,70],[45,82],[44,66],[46,58]]],
+   ['fdoor','Front door','الباب الأمامي',[[62,44],[69.5,42],[73,42],[75,46],[76,72],[62,73],[61,60]]],
+   ['rdoor','Rear door','الباب الخلفي',[[75,44],[87,43],[88,48],[89,62],[87,70],[76,72]]],
+   ['rquarter','Rear quarter','الرفرف الخلفي',[[87,42],[93,40],[96,44],[97.5,55],[97,65],[93,68],[91,62],[89,60]]],
+   ['roof','Roof & pillars','السقف والأعمدة',[[38,24.5],[45,23],[60,22.5],[88,24],[90,27],[62,27.5],[48,26]]],
+   ['mirror','Mirror','المرآة',[[61.5,37],[69,36.5],[69.5,42],[62,44]]]],
+  wheels:[[51.4,79,4.5,11],[88.2,71.5,3.3,9]],at:[81,57],
+  stripes:[[[39.5,41.3],[42,41.4],[19,48.6],[15.5,48.5]],[[43.5,41.5],[46,41.7],[24,49.2],[20.5,49]]],side:[[[62,61],[97,59.5],[97,61.5],[62,63.2]]]},
+ {id:'jeep',en:'Wrangler 4x4',ar:'رانجلر ٤×٤',src:'img/s1638459.jpg',srcM:'img/s1638459-m.jpg',thumb:'img/s1638459-m.jpg',hue:[-25,15],box:[.18,.19,.83,.72],
+  panels:[['bonnet','Bonnet','الكبوت',[[40,34],[63,33],[73,37],[74,39],[55,39.5],[46,38]]],
+   ['grille','Grille','الشبك',[[50,39],[75,38],[75,51],[52,51],[50,45]]],
+   ['ffender','Front fenders (mudguards)','الرفارف الأمامية',[[40,36],[50,39],[52,51],[48,52],[45,47],[40,46],[38,45]]],
+   ['rflare','Front right fender','الرفرف الأمامي الأيمن',[[75,42],[80,43],[81,49],[75,50]]],
+   ['fdoor','Front door','الباب الأمامي',[[30,22],[39,22],[40,36],[38,46],[37,56],[30,58]]],
+   ['rdoor','Rear door','الباب الخلفي',[[20.5,22],[30,22],[30,58],[26,56],[24,48],[21,47]]],
+   ['rfender','Rear fender','الرفرف الخلفي',[[18.5,40],[21,38],[24,48],[27,56],[20,58],[18.5,52]]],
+   ['frame','Windscreen frame','إطار الزجاج الأمامي',[[39,22],[61,22],[64,32],[63,34],[41,35],[39,28]]],
+   ['roof','Hard top roof','السقف الصلب',[[21,22],[35,20],[55,20],[62,22],[39,22],[22,24]]]],
+  wheels:[[22.4,60.5,1.9,6],[43.4,58.7,2,7.3]],at:[34,43],
+  stripes:[[[49,34],[51.5,34],[63,38.8],[60,38.8]],[[53,34],[55.5,34],[69,38.6],[66,38.6]]],side:[[[20.5,44],[38,43.5],[38,45.5],[20.5,46]]]},
+ {id:'lambo',en:'Supercar',ar:'سيارة خارقة',src:'img/s2127733.jpg',srcM:'img/s2127733-m.jpg',thumb:'img/s2127733-m.jpg',hue:[58,115],box:[.11,.4,.9,.84],
+  panels:[['nose','Front bumper','الصدام الأمامي',[[13,62],[16,57],[23,56],[26,58],[24,70],[23,75],[14,74],[12,70]]],
+   ['ffender','Front fender (mudguard)','الرفرف الأمامي',[[16,57],[27,50],[30,52],[30,73],[24,73],[22,67],[19,64]]],
+   ['door','Door','الباب',[[23,52],[42,46],[42,71],[24,73]]],
+   ['rquarter','Rear quarter & intake','الرفرف الخلفي وفتحة الهواء',[[42,48],[62,46],[70,50],[71,60],[62,61],[56,65],[52,78],[45,79],[42,72]]],
+   ['rear','Rear end','المؤخرة',[[61,49],[74,47],[86,52],[88,58],[88,68],[84,70],[78,70],[70,66],[64,63],[62,60]]],
+   ['roof','Roof & engine cover','السقف وغطاء المحرك',[[28,49],[33,46],[45,43.5],[50,43.5],[58,45],[68,47],[74,49],[62,48],[50,47],[40,47.5],[30,51]]],
+   ['skirt','Side skirt','الجانب السفلي',[[22,74],[42,72],[46,79],[24,79]]]],
+  wheels:[[18.3,69.5,3.3,9.8],[56.3,70.5,5.1,12.5]],at:[33,62],
+  stripes:null,side:[[[16,64],[88,59],[88,61.5],[16,66.5]]]}];
 const STEPS=[['car','Car','السيارة'],['paint','Paint','الطلاء'],['wheels','Wheels','الجنوط'],['wrap','Wrap','التغليف'],['send','Send','إرسال']];
 let CF=null,cStep='car',cCar=null,cTap='add',cSheet=null;
 const cName=h=>{const p=PAL.find(x=>x[0].toLowerCase()===String(h).toLowerCase());return p?T(p[1],p[2]):h.toUpperCase()};
@@ -975,7 +1008,7 @@ function cfgUI(){const has=CF&&CF.has(),S=has?CF.state:null,car=has?CF.car:null,
   $('cWPlace').hidden=!up;$('cWAdd').textContent=T('+ Add a wheel','+ أضف عجلة');$('cWDel').textContent=T('Remove','إزالة');$('cWDel').disabled=!S.wheels.length;
   const sw=S.wheels[Math.min(CF.selWheel,S.wheels.length-1)];if(sw){$('cWSize').value=sw[2];$('cWShape').value=Math.round(sw[2]/(sw[3]*H2W())*100)}
   /* wrap */
-  $('cAdd').innerHTML=[...(def?[['stripes','Racing stripes','خطوط سباق'],['side','Side stripe','خط جانبي']]:[]),['logo','Logo / sticker','شعار / ملصق'],['text','Name / text','اسم / نص']].map(([k,e,a])=>`<button type="button" class="cbtn" data-k="${k}">+ ${T(e,a)}</button>`).join('');
+  $('cAdd').innerHTML=[...(def?[...(def.stripes?[['stripes','Racing stripes','خطوط سباق']]:[]),['side','Side stripe','خط جانبي']]:[]),['logo','Logo / sticker','شعار / ملصق'],['text','Name / text','اسم / نص']].map(([k,e,a])=>`<button type="button" class="cbtn" data-k="${k}">+ ${T(e,a)}</button>`).join('');
   $('cText').placeholder=T('e.g. AUTO SPORTS','مثلاً AUTO SPORTS');$('cTextAdd').textContent=T('Add','أضف');
   $('cDecals').innerHTML=S.decals.map((d,k)=>`<button type="button" data-k="${k}" aria-pressed="${CF.selected===k}"><i style="background:${d.t==='img'?'#fff':d.hex}"></i>${d.t==='stripe'?(d.kind==='side'?T('Side stripe','خط جانبي'):T('Racing stripes','خطوط سباق')):d.t==='img'?T('Logo','شعار'):`“${cEsc(d.text)}”`}</button>`).join('');
   const sd=S.decals[CF.selected];$('cEd').hidden=!sd;

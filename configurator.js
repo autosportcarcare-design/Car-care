@@ -42,7 +42,9 @@ export function mountConfig(stage,{onChange}={}){
   function labels(){const N=W*H,lab=new Int16Array(N).fill(-1),best=new Float32Array(N);
     const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});
     car.panels.forEach((p,k)=>{x.clearRect(0,0,W,H);x.beginPath();p.poly.forEach(([px,py],i)=>{const X=px/100*W,Y=py/100*H;i?x.lineTo(X,Y):x.moveTo(X,Y)});x.closePath();x.fillStyle='#fff';x.fill();
-      const d=x.getImageData(0,0,W,H).data;for(let i=0;i<N;i++){const a=d[i*4+3];if(a>best[i]){best[i]=a;lab[i]=k}}});
+      const d=x.getImageData(0,0,W,H).data;for(let i=0;i<N;i++){const a=d[i*4+3];if(a>best[i]){best[i]=a;lab[i]=k}}
+      /* panels with no trim on them (a bonnet, a roof): the outline itself is the paint, so dark or mirror-like paint is not missed */
+      if(car.polyPaint&&car.polyPaint.includes(p.id)){const r=new Float32Array(N);for(let i=0;i<N;i++)r[i]=d[i*4+3]/255;const rb=blur(r,W,H,2);for(let i=0;i<N;i++)if(rb[i]>A.M[i])A.M[i]=rb[i]}});
     const q=new Int32Array(N);let h=0,t=0;for(let i=0;i<N;i++)if(lab[i]>=0)q[t++]=i;
     while(h<t){const i=q[h++],xx=i%W;for(const j of[xx>0?i-1:-1,xx<W-1?i+1:-1,i-W,i+W]){if(j<0||j>=N||lab[j]>=0)continue;lab[j]=lab[i];q[t++]=j}}
     car.panels.forEach((p,k)=>{const m=new Float32Array(N);for(let i=0;i<N;i++)m[i]=lab[i]===k?1:0;PM[p.id]=blur(m,W,H,1)})}
