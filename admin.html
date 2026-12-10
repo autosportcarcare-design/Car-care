@@ -38,6 +38,10 @@ td input{padding:8px;font-size:15px;min-width:76px}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 [hidden]{display:none!important}
 @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.br{display:grid;gap:8px}.br .it{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.br .lo{height:56px;border-radius:8px;background:#f4f5f6;display:grid;place-items:center;color:#222;font-weight:800;font-size:13px;text-align:center;padding:4px;overflow:hidden}.br .lo img{max-width:100%;max-height:48px;object-fit:contain}
+.br .f{display:grid;gap:6px}.br .f b{font-size:15px}.br .f small{color:var(--mut)}.br input[type=url]{width:100%}.br .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.br .bh{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}.br h3{margin:18px 0 4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -76,6 +80,10 @@ td input{padding:8px;font-size:15px;min-width:76px}
   </section>
 
   <section>
+    <h2>Brands</h2><p>For each brand you can upload its official logo (PNG with a transparent background is best) and paste the link to its page in your Shopify store. Until a link is set, tapping the brand opens WhatsApp. Untick "Show" to hide a brand. Press "Save changes" at the bottom after editing links.</p>
+    <div class="br" id="brl"></div>
+  </section>
+  <section>
     <h2>Photos</h2><p>Tap "Replace" to upload your own photo from your phone. Best: landscape, daylight, at least 1600 px wide. Photos are resized automatically before upload.</p>
     <div class="ph" id="ph"></div>
   </section>
@@ -91,15 +99,15 @@ const $=id=>document.getElementById(id);
 const SVC=[['ppf','PPF full body'],['ppff','PPF front end'],['cer','Ceramic coating'],['tint','Window tint'],['pol','Polish & paint correction'],['det','Interior deep clean'],['wrap','Colour-change wrap'],['paint','Full respray (bare metal)'],['wash','Detail wash'],['under','Underbody coating']];
 const SIZES=['Sedan','SUV','Large SUV'];
 const PH=[['1473673','Opening: Dubai at night'],['3312216','Opening: expressway'],['12246979','Opening: car on the road'],['4756887','Opening: the workshop'],['18029616','Services: before/after car'],['38994655','Inspection: front'],['38994657','Inspection: side'],['9661394','Inspection: cabin'],['6870314','Workshop strip: spraying'],['20051464','Workshop strip: laying PPF'],['20042055','Workshop strip: machine polish'],['20522462','Workshop strip: window tint'],['29909550','Workshop strip: water beading / contact'],['5233259','Workshop strip: final polish'],['4488657','Workshop strip: inspection'],['39375292','Restoration'],['37809582','Trade supply']];
-let S={prices:{standard:{},premium:{}},contact:{},photos:{}};
+let S={prices:{standard:{},premium:{}},contact:{},photos:{},brands:{}};
 const msg=(el,t,ok)=>{el.textContent=t;el.className='msg '+(ok?'ok':'bad')};
 
 async function load(){
   const{data,error}=await sb.from('site_settings').select('key,value');
   if(error){msg($('sm'),'Could not load: '+error.message);return}
   for(const r of data)S[r.key]=r.value||S[r.key];
-  S.prices=S.prices||{};S.prices.standard=S.prices.standard||{};S.prices.premium=S.prices.premium||{};S.photos=S.photos||{};S.contact=S.contact||{};
-  drawPrices();drawContact();drawPhotos()}
+  S.prices=S.prices||{};S.prices.standard=S.prices.standard||{};S.prices.premium=S.prices.premium||{};S.photos=S.photos||{};S.contact=S.contact||{};S.brands=S.brands||{};
+  drawPrices();drawContact();drawPhotos();drawBrands()}
 
 function drawPrices(){
   $('pt').innerHTML=`<tr><th>Service</th>${SIZES.map(z=>`<th><span class="tier std">STANDARD</span><br>${z}</th>`).join('')}${SIZES.map(z=>`<th><span class="tier pre">PREMIUM</span><br>${z}</th>`).join('')}</tr>`+
@@ -126,8 +134,21 @@ $('ph').addEventListener('change',async e=>{const f=e.target.files&&e.target.fil
   catch(err){msg(m,'Upload failed: '+(err.message||err))}});
 $('ph').addEventListener('click',async e=>{const b=e.target.closest('[data-reset]');if(!b)return;delete S.photos[b.dataset.reset];await save('photos');drawPhotos()});
 
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=n=>n.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function drawBrands(){const B=window.BRANDS||[],C=window.BRAND_CATS||[];
+  $('brl').innerHTML=C.map(([k,cn])=>`<h3>${esc(cn)}</h3>`+B.filter(b=>b[1]===k).map(([n])=>{const o=S.brands[n]||{};return `<div class="it" data-n="${esc(n)}"><div class="lo">${o.logo?`<img src="${esc(o.logo)}" alt="">`:esc(n)}</div><div class="f"><b>${esc(n)}</b><input type="url" placeholder="Shopify link, e.g. https://…/collections/${slug(n)}" value="${esc(o.link||'')}"><span class="row"><label class="btn" style="padding:8px 12px">${o.logo?'Change logo':'Upload logo'}<input type="file" accept="image/png,image/webp,image/jpeg,image/svg+xml" hidden></label>${o.logo?'<button class="btn gh" data-rm="1">Remove logo</button>':''}<label class="bh"><input type="checkbox" ${o.hide?'':'checked'}> Show</label><span class="msg"></span></span></div></div>`}).join('')).join('')}
+function readBrands(){const out={};$('brl').querySelectorAll('.it').forEach(it=>{const n=it.dataset.n,o={...(S.brands[n]||{})};const l=it.querySelector('input[type=url]').value.trim();
+  if(l&&/^https:\/\//i.test(l))o.link=l;else delete o.link;if(!it.querySelector('input[type=checkbox]').checked)o.hide=true;else delete o.hide;if(Object.keys(o).length)out[n]=o});return out}
+async function logoBlob(file){if(file.type==='image/svg+xml')return{blob:file,ext:'svg',type:file.type};const img=await createImageBitmap(file);const sc=Math.min(1,480/img.width,160/img.height),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return{blob:await new Promise(r=>c.toBlob(r,'image/webp',.9)),ext:'webp',type:'image/webp'}}
+$('brl').addEventListener('change',async e=>{if(e.target.type!=='file')return;const f=e.target.files&&e.target.files[0];if(!f)return;const it=e.target.closest('.it'),n=it.dataset.n,m=it.querySelector('.msg');
+  msg(m,'Uploading…',true);try{const{blob,ext,type}=await logoBlob(f),path=`logos/${slug(n)}-${Date.now()}.${ext}`;const{error}=await sb.storage.from('site').upload(path,blob,{contentType:type,upsert:true});if(error)throw error;
+    S.brands=readBrands();S.brands[n]={...(S.brands[n]||{}),logo:sb.storage.from('site').getPublicUrl(path).data.publicUrl};await save('brands');drawBrands()}
+  catch(err){msg(m,'Upload failed: '+(err.message||err))}});
+$('brl').addEventListener('click',async e=>{if(!e.target.dataset.rm)return;const n=e.target.closest('.it').dataset.n;S.brands=readBrands();if(S.brands[n]){delete S.brands[n].logo;if(!Object.keys(S.brands[n]).length)delete S.brands[n]}await save('brands');drawBrands()});
+
 async function save(key){const{error}=await sb.from('site_settings').upsert({key,value:S[key],updated_at:new Date().toISOString()});if(error)throw error}
-$('sv').addEventListener('click',async()=>{$('sv').disabled=true;try{S.prices=readPrices();S.contact=readContact();await save('prices');await save('contact');drawPrices();msg($('sm'),'Saved. Refresh the site to see it.',true)}catch(e){msg($('sm'),'Not saved: '+e.message)}$('sv').disabled=false});
+$('sv').addEventListener('click',async()=>{$('sv').disabled=true;try{S.prices=readPrices();S.contact=readContact();S.brands=readBrands();await save('prices');await save('contact');await save('brands');drawBrands();drawPrices();msg($('sm'),'Saved. Refresh the site to see it.',true)}catch(e){msg($('sm'),'Not saved: '+e.message)}$('sv').disabled=false});
 
 async function session(){const{data}=await sb.auth.getSession();const on=!!data.session;$('login').hidden=on;$('app').hidden=!on;$('bar').hidden=!on;$('out').hidden=!on;if(on)load()}
 $('si').addEventListener('click',async()=>{const{error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});if(error)msg($('lm'),error.message);else session()});
@@ -140,5 +161,6 @@ sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY'){const np=prompt('N
 session();
 </script>
 <script src="site-config.js"></script>
+<script src="brands.js"></script>
 </body>
 </html>

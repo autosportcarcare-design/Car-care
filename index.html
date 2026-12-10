@@ -72,7 +72,7 @@ h1 em,h2 em,.dsp em,.rs h2 em,.kn h2 em,#studio h2 em,#quote h2 em{color:var(--r
 @keyframes pl{to{box-shadow:0 0 0 10px #ff2d9500}}
 </style>
 <div class="meter" id="meter"></div>
-<nav class="nav"><a class="logo" href="#top" aria-label="AUTO SPORTS home"><b>AUTO</b><span>SPORTS</span></a><a class="l" href="#prices">Prices</a><a class="l" href="#lab">Services</a><a class="l" href="#studio">Colour studio</a><a class="l" href="#mycar">Your car</a><a class="l" href="#craft">The team</a><a class="l" href="#restore">Restoration</a><a class="l" href="#quote">Quote</a><a class="l" href="#supply">Supply</a><span class="navsoc"><a href="https://instagram.com/autosportscarcare" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a><a href="https://youtube.com/@autosportscarcaretrading" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#070708"/></svg></a><a href="https://facebook.com/share/1AvJKG2UTg" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6 1-.6z" fill="currentColor"/></svg></a><a href="https://t.me/autosportscar_care" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l5 2 2 6 3-4 5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></span><button class="lang" id="lang" type="button" aria-label="Switch language">عربي</button><a class="q" href="#book">Book on WhatsApp</a></nav>
+<nav class="nav"><a class="logo" href="#top" aria-label="AUTO SPORTS home"><b>AUTO</b><span>SPORTS</span></a><a class="l" href="#prices">Prices</a><a class="l" href="#lab">Services</a><a class="l" href="#studio">Colour studio</a><a class="l" href="#mycar">Your car</a><a class="l" href="#craft">The team</a><a class="l" href="#restore">Restoration</a><a class="l" href="#quote">Quote</a><a class="l" href="#supply">Supply</a><a class="l" href="#brands">Brands</a><span class="navsoc"><a href="https://instagram.com/autosportscarcare" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a><a href="https://youtube.com/@autosportscarcaretrading" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#070708"/></svg></a><a href="https://facebook.com/share/1AvJKG2UTg" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6 1-.6z" fill="currentColor"/></svg></a><a href="https://t.me/autosportscar_care" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l5 2 2 6 3-4 5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></span><button class="lang" id="lang" type="button" aria-label="Switch language">عربي</button><a class="q" href="#book">Book on WhatsApp</a></nav>
 <div class="grain" aria-hidden="true"></div><div class="glow" id="glow" aria-hidden="true"></div>
 
 <style>
@@ -443,6 +443,51 @@ html[dir=rtl] .cap3{font-stretch:100%;text-transform:none;left:auto;right:18px}
 .cats li small{color:var(--mut);font-weight:400;font-size:14px;text-align:right}
 .who{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.who span{border:1px solid #2c2f36;border-radius:99px;padding:6px 12px;font-size:13px;color:#cfd2d8}
 .ghost{display:inline-flex;margin-top:24px;color:#fff;border:1.5px solid #fff;border-radius:99px;padding:12px 22px;text-decoration:none;font-weight:700;min-height:44px}
+/* ---------- BRANDS ---------- */
+#brands{padding:clamp(56px,8vw,120px) 0;overflow:hidden;position:relative;border-top:1px solid var(--line)}
+#brands .bh{max-width:1360px;margin:0 auto;padding:0 max(5vw,16px)}
+#brands h2{font-size:clamp(40px,5.4vw,84px);margin:0 0 14px}
+#brands .lead{color:#c3c6cc;max-width:560px;margin:0 0 36px}
+.mq{display:flex;flex-direction:column;gap:14px;direction:ltr;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mqr{display:flex;width:max-content;gap:14px;animation:mqx var(--d,60s) linear infinite}
+.mqr.rev{animation-direction:reverse}
+.mq:hover .mqr,.mq:active .mqr{animation-play-state:paused}
+@keyframes mqx{to{transform:translateX(calc(-50% - 7px))}}
+.bp{flex:0 0 auto;display:flex;align-items:center;justify-content:center;height:64px;min-width:150px;padding:0 26px;border-radius:14px;background:linear-gradient(180deg,#15171c,#0e1013);border:1px solid #23262d;box-shadow:inset 0 1px 0 #ffffff0d;color:#e9eaec;text-decoration:none;font:800 19px/1 "Archivo",system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap;transition:border-color .25s,transform .25s,box-shadow .25s}
+.bp:hover,.bp:focus-visible{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 10px 30px -12px #007BA7aa;transform:translateY(-2px);outline:none}
+.bp.lg{background:#f4f5f6;border-color:#f4f5f6;padding:0 22px}.bp.lg img{max-height:38px;max-width:150px;object-fit:contain;display:block}
+.bp small{display:none}
+.bstar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1360px;margin:0 auto 18px;padding:0 max(5vw,16px)}
+.bs{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:220px;padding:28px;border-radius:22px;text-decoration:none;color:#fff;overflow:hidden;background:radial-gradient(120% 140% at 100% 0%,#007BA733,transparent 60%),linear-gradient(160deg,#16181d,#0b0c0f);border:1px solid #2a2e36;transition:border-color .3s,transform .3s}
+.bs::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(120deg,transparent 30%,#00b4f0 50%,transparent 70%) 0 0/250% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:bsh 4s linear infinite;pointer-events:none}
+@keyframes bsh{to{background-position:-250% 0}}
+.bs:hover{transform:translateY(-3px);border-color:var(--red)}
+.bs .tg{display:inline-flex;align-self:flex-start;font:700 11px/1 "Archivo",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:var(--rose);padding:7px 11px;border-radius:99px}
+.bs .nm{font:900 clamp(40px,5vw,72px)/.95 "Archivo",system-ui,sans-serif;letter-spacing:-.01em}.bs .nm img{max-height:70px;max-width:100%;object-fit:contain;display:block}
+.bs.lg .nm{background:#f4f5f6;border-radius:12px;padding:12px 16px;align-self:flex-start}
+.bs .ft{display:flex;justify-content:space-between;align-items:end;gap:12px;color:#aeb2b9;font-size:14px}.bs .ft b{color:#fff;border-bottom:1.5px solid var(--red);padding-bottom:2px;white-space:nowrap}
+.bkey{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;max-width:1360px;margin:0 auto 40px;padding:0 max(5vw,16px)}
+.bkey .bp{height:84px;min-width:0;font-size:20px;border-color:#007BA766;background:linear-gradient(180deg,#121a20,#0d1014)}
+.bp{position:relative}.bp i{position:absolute;top:8px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--rose)}
+.bdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--rose);margin-inline-end:6px;vertical-align:middle}
+.bgrid .bp.pt{border-color:#007BA755}
+html[dir=rtl] .bs .tg{letter-spacing:0}html[dir=rtl] .bp i{right:auto;left:8px}
+@media(max-width:1000px){.bkey{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.bstar{grid-template-columns:minmax(0,1fr)}.bs{min-height:170px;padding:22px}.bkey{grid-template-columns:repeat(2,minmax(0,1fr))}.bkey .bp{height:64px;font-size:17px}}
+@media(prefers-reduced-motion:reduce){.bs::after{animation:none}}
+.bcat{max-width:1360px;margin:56px auto 0;padding:0 max(5vw,16px)}
+.btabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.btabs button{border:1px solid #2a2d34;background:transparent;color:#c9ccd2;border-radius:99px;padding:10px 16px;min-height:44px;font:600 14px "Archivo",system-ui,sans-serif;cursor:pointer}
+.btabs button[aria-pressed=true]{background:#fff;color:#0a0a0a;border-color:#fff}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.bgrid .bp{min-width:0;height:72px;flex-direction:column;gap:6px;font-size:17px;white-space:normal;text-align:center;line-height:1.1}
+.bgrid .bp small{display:block;font:600 10px/1 "Archivo",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7d828b}
+.bgrid .bp.lg small{color:#6b7078}
+#bmore{background:transparent;cursor:pointer;font:700 15px "Archivo",system-ui,sans-serif}
+.bnote{color:#6f747c;font-size:12px;margin:22px 0 0}
+html[dir=rtl] .btabs button,html[dir=rtl] .bgrid .bp small{letter-spacing:0}
+@media(max-width:700px){.bp{height:54px;min-width:120px;padding:0 18px;font-size:16px}.mqr,.mq{gap:10px}@keyframes mqx{to{transform:translateX(calc(-50% - 5px))}}.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.mqr{animation:none}.mq{overflow-x:auto}}
 @media(max-width:800px){#supply{grid-template-columns:minmax(0,1fr)}.sp{aspect-ratio:16/11}}
 </style>
 
@@ -535,6 +580,12 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 26px;font
     <a class="ghost" href="https://wa.me/971563867796?text=Hi%20Auto%20Sports%2C%20please%20send%20your%20wholesale%20product%20list." target="_blank" rel="noopener">Ask for the wholesale list</a>
   </div>
 </section>
+<section id="brands" aria-labelledby="bT">
+  <div class="bh"><div class="eyb" aria-hidden="true"><b>10</b><span data-ar="شركاؤنا">Brand partners</span></div><h2 class="dsp" id="bT" data-ar="الماركات على <em>رفوفنا.</em>">The brands on <em>our shelves.</em></h2><p class="lead" data-ar="دهانات، عناية، سيراميك، أفلام حماية وعدد من الأسماء التي تثق بها الورش. اضغط على أي ماركة لتسأل عن السعر والمخزون.">Paints, detailing, coatings, films and tools from the names workshops trust. Tap any brand to ask about price and stock.</p></div>
+  <div class="bstar" id="bstar"></div><div class="bkey" id="bkey"></div><div class="mq" id="bmq" aria-hidden="true"></div>
+  <div class="bcat"><div class="btabs" id="btabs" role="group" aria-label="Brand categories"></div><div class="bgrid" id="bgrid"></div><button type="button" class="ghost" id="bmore" hidden></button>
+  <p class="bnote" data-ar='<span class="bdot"></span>ماركة شريكة. أسماء الماركات وشعاراتها ملك لأصحابها. اسألنا عن المخزون الحالي.'><span class="bdot"></span>Partner brand. Brand names and logos belong to their owners. Ask us for current stock.</p></div>
+</section>
 <footer><b>AUTO SPORTS CAR CARE · AL KHAIR AL RAAZ LLC</b><span class="fsoc"><a href="https://instagram.com/autosportscarcare" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a><a href="https://youtube.com/@autosportscarcaretrading" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#070708"/></svg></a><a href="https://facebook.com/share/1AvJKG2UTg" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6 1-.6z" fill="currentColor"/></svg></a><a href="https://t.me/autosportscar_care" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l5 2 2 6 3-4 5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a><a href="https://www.threads.net/@autosports_carcare" target="_blank" rel="noopener" aria-label="Threads"><svg viewBox="0 0 24 24"><path d="M16.5 11.3c-.3-2.6-2-3.8-4.3-3.8-2 0-3.3 1-3.8 2.4M16.5 11.3c2.3.9 3.2 2.6 2.7 4.8-.7 2.8-3.4 4.4-6.8 4.4-4.6 0-7.4-3.2-7.4-8.5S7.8 3.5 12.4 3.5c3.6 0 6 1.7 7 4.7M16.5 11.3c-.1 3-1.7 4.6-4 4.6-1.7 0-2.8-.9-2.8-2.2 0-1.6 1.6-2.6 4-2.6 1 0 2 .1 2.8.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a><a href="https://x.com/autosports_" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a></span><span>Sharjah · Ajman · Dubai</span><span></span></footer>
 
 
@@ -542,6 +593,7 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 26px;font
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 <script src="site-config.js"></script>
+<script src="brands.js"></script>
 <script>
 {
 let LANG='en';
@@ -868,7 +920,7 @@ quoteUI();
 
 /* ---------- LANGUAGE (English / Arabic) ---------- */
 const AR=[
- ['.nav a.l',['الأسعار','الخدمات','الاستوديو','سيارتك','الفريق','الترميم','عرض السعر','التوريد']],
+ ['.nav a.l',['الأسعار','الخدمات','الاستوديو','سيارتك','الفريق','الترميم','عرض السعر','التوريد','الماركات']],
  ['.nav .q',['احجز عبر واتساب']],
  ['#jt h1,#jt h2',['الوردية <span>الليلية.</span>','٥٠ درجة. رمل. <span>ملح.</span>','أحضرها <span>إلينا.</span>','الورشة <span>مفتوحة.</span>']],
  ['#jt p',['دبي تهدأ بعد الغروب، والورشة لا تهدأ. مرّر للأسفل وانطلق معنا.','طرق الإمارات قاسية على السيارة: الشمس تبهت الطلاء، والرمل يخدشه، والرطوبة والملح يهاجمان المعدن.','من الشارقة أو عجمان أو دبي، كل سيارة تصل إلى المكان نفسه.','ورشة يديرها مالكها: حماية الطلاء PPF، السيراميك، التظليل، التلميع والترميم الكامل.']],
@@ -967,7 +1019,7 @@ function setLang(l){
   document.querySelectorAll('#film figcaption').forEach((fc,i)=>{fc.innerHTML=`<b>${l==='ar'?FRAR[i][0]:FR[i][1]}</b><span>${l==='ar'?FRAR[i][1]:FR[i][2]}</span>`});
   const wl=l==='ar'?WAR:words;$('row').innerHTML=[...wl,...wl].map(w=>`<span>${w}</span><i>•</i>`).join('');
   $('lang').textContent=l==='ar'?'EN':'عربي';
-  studioUI();myUI();quoteUI();treatWa();pricesUI();splitAll();$('chi').placeholder=l==='ar'?$('chi').dataset.phAr:'e.g. Ceramic for a Patrol';
+  studioUI();myUI();quoteUI();treatWa();pricesUI();if(typeof brandsUI==='function')brandsUI();splitAll();$('chi').placeholder=l==='ar'?$('chi').dataset.phAr:'e.g. Ceramic for a Patrol';
   try{localStorage.setItem('as-lang',l)}catch(e){}
 }
 $('lang').addEventListener('click',()=>setLang(LANG==='ar'?'en':'ar'));
@@ -992,11 +1044,34 @@ if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);if(leni
 if(matchMedia('(hover:hover)').matches&&!RM){const g=$('glow');let gx=innerWidth/2,gy=innerHeight/2,tx=gx,ty=gy;addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});(function gl(){gx+=(tx-gx)*.12;gy+=(ty-gy)*.12;g.style.transform=`translate(${gx}px,${gy}px)`;requestAnimationFrame(gl)})()}
 
 
+
+/* ---------- BRANDS: moving logo wall + category grid ---------- */
+let BOWN={},BCAT='all',BMORE=false;
+const bLink=n=>(BOWN[n]&&BOWN[n].link)||`https://wa.me/${WAN}?text=${encodeURIComponent(`Hi Auto Sports, do you have ${n} products? Please send price and stock.`)}`;
+const bEsc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bPlate=(n,c,cat,tab)=>{const o=BOWN[n]||{},lg=o.logo,ext=!o.link;const pt=(window.BRAND_PARTNERS||[]).includes(n);return `<a class="bp${lg?' lg':''}${pt?' pt':''}" href="${bEsc(bLink(n))}" target="_blank" rel="noopener"${tab?'':' tabindex="-1"'}>${lg?`<img src="${bEsc(lg)}" alt="${bEsc(n)}" loading="lazy">`:bEsc(n)}${cat?`<small>${cat}</small>`:''}${cat&&pt?'<i></i>':''}</a>`};
+function brandsUI(){const B=(window.BRANDS||[]).filter(([n])=>!(BOWN[n]&&BOWN[n].hide)),C=window.BRAND_CATS||[];if(!B.length||!$('bmq'))return;
+  const ar=LANG==='ar',cn=k=>{const c=C.find(x=>x[0]===k);return c?(ar?c[2]:c[1]):''};
+  const vis=n=>!(BOWN[n]&&BOWN[n].hide),catOf=n=>(B.find(b=>b[0]===n)||[])[1];
+  $('bstar').innerHTML=(window.BRAND_STAR||[]).filter(vis).map(n=>{const o=BOWN[n]||{};return `<a class="bs${o.logo?' lg':''}" href="${bEsc(bLink(n))}" target="_blank" rel="noopener"><span class="tg">${ar?'شريك مميز':'Featured partner'}</span><span class="nm">${o.logo?`<img src="${bEsc(o.logo)}" alt="${bEsc(n)}">`:bEsc(n)}</span><span class="ft"><span>${cn(catOf(n))}</span><b>${o.link?(ar?'تسوّق الآن':'Shop now'):(ar?'اسأل عن السعر':'Ask for price')}</b></span></a>`}).join('');
+  $('bkey').innerHTML=(window.BRAND_KEY||[]).filter(vis).map(n=>bPlate(n,null,null,1)).join('');
+  const P=(window.BRAND_PARTNERS||B.map(b=>b[0])).filter(vis).map(n=>[n]);
+  const rows=[[],[],[]];P.forEach((b,i)=>rows[i%3].push(b));
+  $('bmq').innerHTML=rows.map((r,i)=>{const h=r.map(([n])=>bPlate(n)).join('');return `<div class="mqr${i%2?' rev':''}" style="--d:${Math.max(40,r.length*3.2)}s">${h}${h}</div>`}).join('');
+  $('btabs').innerHTML=[['all','All brands','كل الماركات'],...C].map(([k,e,a])=>`<button type="button" data-k="${k}" aria-pressed="${k===BCAT}">${ar?a:e}</button>`).join('');
+  const L=B.filter(b=>BCAT==='all'||b[1]===BCAT),cut=BCAT==='all'&&!BMORE&&L.length>12;
+  $('bgrid').innerHTML=(cut?L.slice(0,12):L).map(([n,k])=>bPlate(n,null,cn(k),1)).join('');
+  $('bmore').hidden=!cut;$('bmore').textContent=ar?`عرض كل الماركات (${L.length})`:`Show all ${L.length} brands`}
+$('bmore').addEventListener('click',()=>{BMORE=true;brandsUI()});
+$('btabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;BCAT=b.dataset.k;brandsUI()});
+brandsUI();
+
 /* ---------- OWNER SETTINGS from the admin page (prices, contact, photos) ---------- */
 (async()=>{const C=window.SITE_CFG;if(!C||!C.url)return;
   try{const r=await fetch(`${C.url}/rest/v1/site_settings?select=key,value`,{headers:{apikey:C.key}});if(!r.ok)return;
     const S={};for(const x of await r.json())S[x.key]=x.value;
     if(S.photos&&Object.keys(S.photos).length){OWN=S.photos;document.querySelectorAll('img[data-px]').forEach(im=>{if(OWN[im.dataset.px])setPx(im)})}
+    if(S.brands&&Object.keys(S.brands).length){BOWN=S.brands;brandsUI()}
     if(S.prices&&S.prices.standard&&Object.keys(S.prices.standard).length){TIERS=S.prices;pricesUI();quoteUI()}
     const c=S.contact||{};
     if(c.wa)WAN=c.wa.replace(/[^\d]/g,'');
