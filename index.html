@@ -72,7 +72,7 @@ h1 em,h2 em,.dsp em,.rs h2 em,.kn h2 em,#studio h2 em,#quote h2 em{color:var(--r
 @keyframes pl{to{box-shadow:0 0 0 10px #ff2d9500}}
 </style>
 <div class="meter" id="meter"></div>
-<nav class="nav"><a class="logo" href="#top" aria-label="AUTO SPORTS home"><b>AUTO</b><span>SPORTS</span></a><a class="l" href="#prices">Prices</a><a class="l" href="#lab">Services</a><a class="l" href="#studio">Colour studio</a><a class="l" href="#mycar">Your car</a><a class="l" href="#craft">The team</a><a class="l" href="#restore">Restoration</a><a class="l" href="#quote">Quote</a><a class="l" href="#supply">Supply</a><a class="l" href="#brands">Brands</a><span class="navsoc"><a href="https://instagram.com/autosportscarcare" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a><a href="https://youtube.com/@autosportscarcaretrading" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#070708"/></svg></a><a href="https://facebook.com/share/1AvJKG2UTg" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6 1-.6z" fill="currentColor"/></svg></a><a href="https://t.me/autosportscar_care" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l5 2 2 6 3-4 5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></span><button class="lang" id="lang" type="button" aria-label="Switch language">عربي</button><a class="q" href="#book">Book on WhatsApp</a></nav>
+<nav class="nav"><a class="logo" href="#top" aria-label="AUTO SPORTS home"><b>AUTO</b><span>SPORTS</span></a><a class="l" href="#prices">Prices</a><a class="l" href="#lab">Services</a><a class="l" href="#studio">Colour studio</a><a class="l" href="#mycar">Build your car</a><a class="l" href="#craft">The team</a><a class="l" href="#restore">Restoration</a><a class="l" href="#quote">Quote</a><a class="l" href="#supply">Supply</a><a class="l" href="#brands">Brands</a><span class="navsoc"><a href="https://instagram.com/autosportscarcare" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a><a href="https://youtube.com/@autosportscarcaretrading" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#070708"/></svg></a><a href="https://facebook.com/share/1AvJKG2UTg" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6 1-.6z" fill="currentColor"/></svg></a><a href="https://t.me/autosportscar_care" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l5 2 2 6 3-4 5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></span><button class="lang" id="lang" type="button" aria-label="Switch language">عربي</button><a class="q" href="#book">Book on WhatsApp</a></nav>
 <div class="grain" aria-hidden="true"></div><div class="glow" id="glow" aria-hidden="true"></div>
 
 <style>
@@ -315,48 +315,137 @@ html[dir=rtl] .cap3{font-stretch:100%;text-transform:none;left:auto;right:18px}
     <span class="h3d" id="h3d"></span></div>
 </section>
 
-<!-- MY CAR: customer's own photo, recoloured in the browser -->
+<!-- BUILD YOUR CAR: configurator on real photos -->
 <style>
-#mycar{padding:clamp(60px,8vw,110px) max(4vw,16px);max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
+#mycar{padding:clamp(60px,8vw,110px) max(4vw,16px);max-width:1440px;margin:0 auto}
 #mycar h2{font-size:clamp(42px,5.6vw,88px)}#mycar h2 em{font-style:normal;color:var(--rose)}
-#mycar .lead{color:#c9ccd2;max-width:460px}
-.mcs{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;counter-reset:s}
-.mcs li{counter-increment:s;display:flex;gap:10px;align-items:baseline;color:#d6d8dc;font-size:15px}
-.mcs li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:#ffffff14;border:1px solid #ffffff26}
-.mcs li.on::before{background:var(--red);border-color:var(--red)}
-.mst{position:relative;height:min(72vh,620px);border-radius:6px;overflow:hidden;background:#0d0e11;box-shadow:0 0 0 1px #ffffff12;touch-action:manipulation}
-.mst canvas{cursor:crosshair}
-.mup{position:absolute;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;background:radial-gradient(60% 60% at 50% 50%,#16181d,#0b0c0e);border:2px dashed #ffffff22;border-radius:6px;margin:10px}
-.mup[hidden]{display:none}.mup b{font-size:clamp(20px,2.4vw,28px)}.mup p{margin:0;color:#9a9ea6;font-size:14px;max-width:320px}
-.mup label,.mbtn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:99px;padding:13px 22px;min-height:48px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
-.mup label svg,.mbtn svg{width:20px;height:20px}
-.mbtn.gh{background:transparent;border:1px solid #33363d}
-.mrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.mtip{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:6;font-size:13px;font-weight:600;background:#0a0a0acc;backdrop-filter:blur(6px);border:1px solid #ffffff26;border-radius:99px;padding:8px 14px;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
-#mdv{z-index:7}
-.mbtn:disabled{opacity:.4;cursor:not-allowed}.mbtn[aria-pressed=true]{background:#fff;color:#0a0a0a}
-.mpriv{font-size:12px;color:#6f737b;margin-top:14px;max-width:440px}
-@media(max-width:860px){#mycar{grid-template-columns:minmax(0,1fr)}.mst{height:58vh;height:58svh;order:-1}}
+#mycar .lead{color:#c9ccd2;max-width:560px}
+.cfg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:clamp(16px,2.4vw,32px);margin-top:28px;align-items:start}
+.cst{position:relative;aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:#0d0e11;box-shadow:0 0 0 1px #ffffff14;touch-action:manipulation;position:sticky;top:76px}
+.cst .cv{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cst.tapping .cv{cursor:crosshair}.cst.moving .cv{cursor:grab}
+.cempty,.cld{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:24px;color:#9a9ea6;font-size:15px}
+.cempty b{color:#fff;font-size:clamp(18px,2.2vw,24px)}.cempty[hidden],.cld[hidden]{display:none}
+.cld{background:#0d0e11cc;z-index:4}
+.ctool{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:6px;justify-content:space-between;z-index:5;pointer-events:none}
+.ctool>div{display:flex;gap:6px;pointer-events:auto}
+.ctool button{min-width:44px;height:44px;border-radius:99px;border:1px solid #ffffff2e;background:#0a0a0acc;backdrop-filter:blur(8px);color:#fff;font:600 13px "Archivo",system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.ctool button:disabled{opacity:.35;cursor:not-allowed}.ctool svg{width:18px;height:18px}
+.ctip{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:6;font-size:13px;font-weight:600;background:#0a0a0acc;backdrop-filter:blur(6px);border:1px solid #ffffff26;border-radius:99px;padding:8px 14px;max-width:92%;text-align:center;pointer-events:none}
+.ctip[hidden]{display:none}
+.cpn{background:linear-gradient(180deg,#121419,#0d0e12);border:1px solid #23262d;border-radius:16px;padding:16px;min-width:0}
+.ctabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:#0a0b0e;border-radius:12px;padding:4px;margin-bottom:16px}
+.ctabs button{border:0;background:transparent;color:#9a9ea6;border-radius:9px;padding:8px 2px;min-height:48px;font:600 12px/1.15 "Archivo",system-ui,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.ctabs button b{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#ffffff12}
+.ctabs button[aria-selected=true]{background:#fff;color:#0a0a0a}.ctabs button[aria-selected=true] b{background:var(--red);color:#fff}
+.ctabs button.done b{background:var(--red);color:#fff}
+.ctabs button:disabled{opacity:.35;cursor:not-allowed}
+.cpg[hidden]{display:none}.cpg h3{margin:0 0 4px;font-size:18px}.cpg>p{margin:0 0 14px;color:#9a9ea6;font-size:14px}
+.cq{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7d828b;margin:18px 0 8px}
+html[dir=rtl] .cq{letter-spacing:0}
+.ccars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ccar{border:1px solid #2a2d34;background:#0d0e11;border-radius:12px;padding:0;overflow:hidden;cursor:pointer;color:#e9eaec;text-align:start;font:600 13px "Archivo",system-ui,sans-serif;display:flex;flex-direction:column}
+.ccar img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.ccar span{padding:8px 10px}
+.ccar .up{aspect-ratio:4/3;display:grid;place-items:center;background:#16181d}.ccar .up svg{width:34px;height:34px}
+.ccar[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.cpick{width:100%;display:flex;align-items:center;gap:12px;border:1px solid #2a2d34;background:#0d0e11;border-radius:12px;padding:10px 12px;min-height:56px;color:#fff;cursor:pointer;font:600 15px "Archivo",system-ui,sans-serif;text-align:start}
+.cpick i{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px #ffffff40;background:conic-gradient(#ff2d95,#f2c200,#9be22d,#007ba7,#4b2a7b,#ff2d95)}
+.cpick small{display:block;color:#8a8f97;font-weight:500;font-size:12px}.cpick em{margin-inline-start:auto;font-style:normal;color:#9a9ea6;font-size:13px}
+.cseg{display:flex;flex-wrap:wrap;gap:6px}
+.cseg button{flex:1 1 auto;border:1px solid #2a2d34;background:transparent;color:#c9ccd2;border-radius:99px;padding:10px 14px;min-height:44px;font:600 14px "Archivo",system-ui,sans-serif;cursor:pointer}
+.cseg button[aria-pressed=true]{background:#fff;color:#0a0a0a;border-color:#fff}
+.cpanels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cpanels label{display:flex;align-items:center;gap:10px;border:1px solid #2a2d34;border-radius:10px;padding:10px 12px;min-height:46px;font-size:14px;cursor:pointer}
+.cpanels input{width:20px;height:20px;accent-color:#007BA7;flex:none}
+.cpanels label:has(input:checked){border-color:#007BA7;background:#007BA71a}
+.clink{background:none;border:0;color:#9fd8ee;font:600 13px "Archivo",system-ui,sans-serif;padding:8px 0;cursor:pointer;text-decoration:underline}
+.cbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #2a2d34;background:#16181d;color:#fff;border-radius:12px;padding:10px 14px;min-height:48px;font:600 14px "Archivo",system-ui,sans-serif;cursor:pointer}
+.cbtn svg{width:18px;height:18px}.cbtn.pri{background:var(--red);border-color:var(--red)}
+.cgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.crow{display:flex;gap:8px;align-items:center;margin-top:10px}.crow input[type=text]{flex:1;min-width:0;min-height:46px;border-radius:10px;border:1px solid #2a2d34;background:#0d0e11;color:#fff;padding:0 12px;font:500 15px "Archivo",system-ui,sans-serif}
+.crng{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:10px;font-size:13px;color:#c9ccd2;margin-top:10px}.crng input{width:100%;accent-color:#007BA7}
+.cdl{display:grid;gap:6px;margin-top:12px}
+.cdl button{display:flex;align-items:center;gap:10px;border:1px solid #2a2d34;background:#0d0e11;color:#e9eaec;border-radius:10px;padding:8px 12px;min-height:46px;font:600 14px "Archivo",system-ui,sans-serif;cursor:pointer;text-align:start}
+.cdl button[aria-pressed=true]{border-color:#fff}.cdl i{width:22px;height:22px;border-radius:6px;flex:none;box-shadow:inset 0 0 0 1px #ffffff40;background-size:cover;background-position:center}
+.ced{margin-top:12px;border-top:1px solid #23262d;padding-top:12px}.ced[hidden]{display:none}
+.csum{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}.csum li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #1f2227;padding:8px 0;font-size:14px}.csum li span{color:#8a8f97}.csum li b{text-align:end}
+.cnav{display:flex;justify-content:space-between;gap:8px;margin-top:18px}
+.cpriv{font-size:12px;color:#6f737b;margin:14px 0 0}
+/* colour sheet */
+#csheet{border:0;padding:0;background:transparent;max-width:min(560px,100%);width:100%;margin:auto auto 0;color:#fff}
+#csheet::backdrop{background:#000a;backdrop-filter:blur(3px)}
+.csh{background:#121419;border:1px solid #2a2d34;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto}
+@media(min-width:760px){#csheet{margin:auto}.csh{border-radius:20px}}
+.csh header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.csh h3{margin:0;font-size:18px}
+.csh .x{width:44px;height:44px;border-radius:50%;border:1px solid #2a2d34;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.cgr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}
+.cgr button{border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:#c9ccd2;font:500 11px/1.2 "Archivo",system-ui,sans-serif;text-align:center}
+.cgr button i{width:100%;aspect-ratio:1;max-width:58px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff33,0 4px 12px #0006}
+.cgr button[aria-pressed=true] i{box-shadow:0 0 0 3px #121419,0 0 0 5px #fff}
+.ccust{display:flex;align-items:center;gap:10px;font-size:14px;color:#c9ccd2}.ccust input{width:48px;height:40px;border:0;background:none;padding:0}
+@media(max-width:900px){.cfg{grid-template-columns:minmax(0,1fr)}.cst{position:sticky;top:60px;z-index:20;aspect-ratio:auto;height:min(46svh,62vw)}.ctabs button{font-size:11px}}
+@media(max-width:420px){.cgr{grid-template-columns:repeat(4,minmax(0,1fr))}.ctool button span{display:none}.ctool{left:6px;right:6px;bottom:6px}.ctool button{min-width:38px;height:38px;padding:0 9px}.ctip{font-size:12px;padding:6px 10px;top:8px}}
 </style>
-<section id="mycar">
-  <div>
-    <div class="eyb" aria-hidden="true"><b>03</b><span data-ar="جرّبها على سيارتك">Try it on your car</span></div><h2 class="dsp" data-ar="سيارتك. <em>بأي لون.</em>">Your car. <em>Any colour.</em></h2>
-    <p class="lead" data-ar="صوّر سيارتك وشاهدها بلون جديد قبل أن تحجز. يبقى كل شيء على هاتفك.">Take a photo of your own car and see it in a new colour before you book. It all stays on your phone.</p>
-    <ol class="mcs" id="mcs"><li data-ar="ارفع صورة جانبية أو أمامية واضحة لسيارتك">Add a clear photo of your car, side or front</li><li data-ar="اضغط على الطلاء في كل قطعة (الباب، الكبوت، الرفرف…)">Tap the paint on each panel (door, bonnet, fender…)</li><li data-ar="اختر اللون واللمعة، ثم أرسلها لنا">Pick a colour and finish, then send it to us</li></ol>
-    <div class="ctl"><span data-ar="اللون">Colour</span><div class="sws" id="msw"></div><div class="swn" id="mswn"></div></div>
-    <div class="ctl"><span data-ar="اللمعة">Finish</span><div class="seg" id="mfin"></div></div>
-    <div class="ctl"><span data-ar="دقة التحديد">Selection spread</span><div class="rng"><input type="range" id="mtol" min="0" max="100" value="40" aria-label="Selection spread"><output id="mtolv" data-ar="متوسط">Medium</output></div></div>
-    <div class="ctl"><span data-ar="عند الضغط">When you tap</span><div class="seg" id="mmode"><button type="button" data-m="add" aria-pressed="true" data-ar="أضف قطعة">Add a panel</button><button type="button" data-m="remove" aria-pressed="false" data-ar="امسح لوناً زائداً">Wipe off a spill</button></div></div>
-    <div class="mrow"><button class="mbtn gh" type="button" id="mundo" data-ar="تراجع">Undo</button><button class="mbtn gh" type="button" id="mclr" data-ar="مسح التحديد">Clear</button><button class="mbtn gh" type="button" id="mcmp" data-ar="قبل / بعد">Before / after</button><label class="mbtn gh" for="mfile2" data-ar="صورة أخرى">New photo</label></div>
-    <div class="mrow"><button class="mbtn" type="button" id="msend"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="currentColor"/></svg><span data-ar="أرسلها لنا على واتساب">Send it to us on WhatsApp</span></button></div>
-    <p class="mpriv" data-ar="صورتك لا تُرفع إلى أي خادم؛ تتم المعالجة على جهازك فقط. الألوان تقريبية وقد تختلف قليلاً عن الفيلم الحقيقي.">Your photo is not uploaded anywhere; it is processed on your device. Colours are approximate and can differ slightly from the real film.</p>
+<section id="mycar" aria-labelledby="cfgT">
+  <div class="eyb" aria-hidden="true"><b>03</b><span data-ar="صمّم سيارتك">Build your car</span></div>
+  <h2 class="dsp" id="cfgT" data-ar="صمّمها. <em>قبل أن نبدأ.</em>">Design it. <em>Before we build it.</em></h2>
+  <p class="lead" data-ar="اختر سيارة أو ارفع صورة سيارتك. اطلِ السيارة كاملة أو القطع التي تختارها فقط، غيّر الجنوط، وأضف خطوطاً أو شعارك أو اسماً. ثم أرسلها لنا لنعطيك السعر.">Pick a car or upload yours. Paint all of it or only the panels you choose, change the wheels, add stripes, your logo or a name. Then send it to us for a price.</p>
+  <div class="cfg">
+    <div class="cst" id="cst">
+      <div class="cempty" id="cempty"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M3 15l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 9l2 6v3h-2.5M3 15v3h2.5M3 15h18M8.5 18h7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg><b data-ar="اختر سيارة للبدء">Choose a car to start</b><span data-ar="سيارة من سياراتنا، أو صورة سيارتك.">One of ours, or a photo of your own.</span></div>
+      <div class="cld" id="cld" hidden data-ar="جارٍ التحميل…">Loading…</div>
+      <span class="ctip" id="ctip" hidden></span>
+      <div class="ctool"><div><button type="button" id="cUndo" aria-label="Undo" disabled><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="cRedo" aria-label="Redo" disabled><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="cReset" disabled><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-ar="البداية">Start over</span></button></div><div><button type="button" id="cCmp" disabled><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h4v10H5zM15 7h4v10h-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-ar="اضغط للمقارنة">Hold: before</span></button></div></div>
+    </div>
+    <div class="cpn">
+      <div class="ctabs" role="tablist" id="ctabs"></div>
+      <div class="cpg" data-p="car" id="cpCar">
+        <h3 data-ar="١. اختر السيارة">1. Choose the car</h3><p data-ar="ابدأ بإحدى سياراتنا، أو ارفع صورة واضحة لسيارتك في ضوء النهار.">Start with one of our cars, or upload a clear daylight photo of yours.</p>
+        <div class="ccars" id="cCars"></div><input type="file" id="cFile" accept="image/*" hidden>
+      </div>
+      <div class="cpg" data-p="paint" id="cpPaint" hidden>
+        <h3 data-ar="٢. الطلاء">2. Paint</h3><p data-ar="اختر اللون أولاً، ثم أين تريده.">Choose the colour first, then where you want it.</p>
+        <button type="button" class="cpick" id="cPaintBtn"></button>
+        <div id="cPaintWhere"><div class="cq" data-ar="أين؟">Where?</div><div class="cseg" id="cScope"></div><div id="cPanelsWrap" hidden><div class="cq" data-ar="اختر القطع">Tick the panels</div><div class="cpanels" id="cPanels"></div><button type="button" class="clink" id="cAllPanels"></button></div></div>
+        <div id="cTapWrap" hidden><div class="cq" data-ar="حدّد الطلاء على صورتك">Mark the paint on your photo</div><p style="color:#9a9ea6;font-size:14px;margin:0 0 10px" data-ar="اضغط على كل قطعة تريد طلاءها (الكبوت، الباب، الرفرف…). إذا امتد اللون إلى مكان خطأ، اختر «امسح» ومرّر إصبعك فوقه.">Tap each panel you want painted (bonnet, door, fender…). If the colour spills somewhere wrong, choose “Wipe” and drag over it.</p>
+          <div class="cseg" id="cTapMode"></div><div class="crng"><span data-ar="الانتشار">Spread</span><input type="range" id="cTol" min="0" max="100" value="45" aria-label="Spread"></div></div>
+      </div>
+      <div class="cpg" data-p="wheels" id="cpWheels" hidden>
+        <h3 data-ar="٣. الجنوط">3. Wheels</h3><p data-ar="غيّر لون الجنوط، أو ارفع صورة الجنط الذي تريده.">Change the wheel colour, or upload a photo of the rim you want.</p>
+        <div class="cseg" id="cWMode"></div>
+        <div id="cWColor" hidden style="margin-top:10px"><button type="button" class="cpick" id="cWheelBtn"></button></div>
+        <div id="cWImg" hidden style="margin-top:10px"><label class="cbtn" for="cWFile" style="width:100%"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0l-5 5m5-5l5 5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="cWFileL"></span></label><input type="file" id="cWFile" accept="image/*" hidden><p style="color:#8a8f97;font-size:12px;margin:8px 0 0" data-ar="أفضل نتيجة: صورة الجنط من الأمام مباشرة، في وسط الصورة.">Best: a straight-on photo of the rim, centred.</p></div>
+        <div id="cWPlace" hidden><div class="cq" data-ar="ضع الدوائر على عجلاتك">Put the circles on your wheels</div><p style="color:#9a9ea6;font-size:13px;margin:0 0 8px" data-ar="اسحب كل دائرة فوق جنط، ثم عدّل الحجم والشكل.">Drag each circle onto a rim, then fit the size and shape.</p>
+          <div class="crow" style="margin-top:0"><button type="button" class="cbtn" id="cWAdd"></button><button type="button" class="cbtn" id="cWDel"></button></div>
+          <div class="crng"><span data-ar="الحجم">Size</span><input type="range" id="cWSize" min="2" max="20" step=".1" aria-label="Wheel size"></div>
+          <div class="crng"><span data-ar="الشكل">Shape</span><input type="range" id="cWShape" min="20" max="100" aria-label="Wheel shape"></div></div>
+      </div>
+      <div class="cpg" data-p="wrap" id="cpWrap" hidden>
+        <h3 data-ar="٤. التغليف والملصقات">4. Wrap &amp; stickers</h3><p data-ar="أضف خطوطاً، أو شعارك على الباب، أو اسماً. اسحبه على السيارة لتحريكه.">Add stripes, your logo on the door, or a name. Drag it on the car to move it.</p>
+        <div class="cgrid2" id="cAdd"></div><input type="file" id="cLogo" accept="image/*" hidden>
+        <div class="crow" id="cTextRow" hidden><input type="text" id="cText" maxlength="24" aria-label="Sticker text"><button type="button" class="cbtn pri" id="cTextAdd"></button></div>
+        <div class="cdl" id="cDecals"></div>
+        <div class="ced" id="cEd" hidden>
+          <button type="button" class="cpick" id="cDecalColor"></button>
+          <div class="crng"><span data-ar="الحجم">Size</span><input type="range" id="cDSize" min="3" max="40" step=".5" aria-label="Size"></div>
+          <div class="crng"><span data-ar="الدوران">Rotate</span><input type="range" id="cDRot" min="-45" max="45" aria-label="Rotate"></div>
+          <div class="crow"><button type="button" class="cbtn" id="cDDel"></button></div>
+        </div>
+      </div>
+      <div class="cpg" data-p="send" id="cpSend" hidden>
+        <h3 data-ar="٥. أرسلها لنا">5. Send it to us</h3><p data-ar="نرد عليك بالسعر والموعد.">We reply with a price and a date.</p>
+        <ul class="csum" id="cSum"></ul>
+        <div class="cgrid2"><button type="button" class="cbtn pri" id="cSend"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="currentColor"/></svg><span data-ar="أرسل على واتساب">Send on WhatsApp</span></button><button type="button" class="cbtn" id="cSave"><svg viewBox="0 0 24 24"><path d="M12 4v12m0 0l-5-5m5 5l5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-ar="احفظ الصورة">Save picture</span></button></div>
+      </div>
+      <div class="cnav"><button type="button" class="cbtn" id="cBack"></button><button type="button" class="cbtn pri" id="cNext"></button></div>
+    </div>
   </div>
-  <div class="mst" id="mst">
-    <div class="mup" id="mup"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg><b data-ar="أضف صورة سيارتك">Add a photo of your car</b><p data-ar="صورة في ضوء النهار، والسيارة كاملة في الإطار، تعطي أفضل نتيجة.">Daylight, whole car in frame, works best.</p><label for="mfile"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0l-5 5m5-5l5 5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-ar="اختر صورة">Choose photo</span></label><input type="file" id="mfile" accept="image/*" hidden><input type="file" id="mfile2" accept="image/*" hidden></div>
-    <span class="mtip" id="mtip" hidden></span>
-    <div class="dv" id="mdv" hidden><span class="dl" data-ar="الآن">Now</span><span class="dr" data-ar="بعد التغليف">After</span><b class="dh" id="mdh" role="slider" tabindex="0" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b></div>
-  </div>
+  <p class="cpriv" data-ar="صورتك لا تُرفع إلى أي خادم؛ كل شيء يتم على جهازك. الألوان تقريبية وقد تختلف قليلاً عن الطلاء أو الفيلم الحقيقي.">Your photo is not uploaded anywhere; everything happens on your device. Colours are approximate and can differ slightly from the real paint or film.</p>
 </section>
+<dialog id="csheet" aria-labelledby="csT"><div class="csh"><header><h3 id="csT"></h3><button type="button" class="x" id="csX" aria-label="Close">×</button></header>
+  <div class="cseg" id="csFin"></div><div class="cgr" id="csGrid"></div>
+  <div class="crow" style="justify-content:space-between;flex-wrap:wrap"><label class="ccust"><input type="color" id="csCustom" value="#007ba7"><span data-ar="أي لون آخر">Any other colour</span></label><button type="button" class="clink" id="csOrig"></button></div>
+  <div class="crow"><button type="button" class="cbtn pri" id="csDone" style="width:100%"></button></div></div></dialog>
 
 <!-- INSIDE: walk around, zoom into cabin -->
 <style>
@@ -821,55 +910,152 @@ new IntersectionObserver(es=>{if(!es[0].isIntersecting||TRload)return;TRload=tru
    .catch(e=>{console.error(e);TRload=false;$('tld').textContent=T('Could not load. Please refresh.','تعذّر التحميل. حدّث الصفحة.')})
 },{rootMargin:'1500px 0px'}).observe($('treat'));
 
-/* ---------- YOUR CAR: recolour the customer's own photo ---------- */
-let my=null,mc={c:1,f:'gloss',cmp:false,u:.5,m:'add'};
-const TIPS={rem:['Drag your finger over the spill to wipe it off','اسحب إصبعك فوق اللون الزائد لمسحه'],add:['Tap the paint on a panel','اضغط على طلاء إحدى القطع'],more:['Tap more panels to add them','اضغط على قطع أخرى لإضافتها'],leak:['That spread too far. Lower "Selection spread", or use "Wipe off a spill"','امتد التحديد كثيراً. خفّف "دقة التحديد" أو استخدم "امسح لوناً زائداً"'],small:['Tap right on the paint','اضغط على الطلاء مباشرة'],bad:['Could not open that photo. Try a JPG or PNG','تعذّر فتح الصورة. جرّب JPG أو PNG']};
-function myTip(k){const t=$('mtip');if(!k){t.hidden=true;return}t.textContent=T(TIPS[k][0],TIPS[k][1]);t.hidden=false}
-function myUI(){
-  $('msw').innerHTML=COLS.map((c,i)=>`<button type="button" style="background:${c[0]}" aria-label="${T(c[1],c[2])}" aria-pressed="${i===mc.c}" data-i="${i}"></button>`).join('');
-  $('mswn').textContent=T(COLS[mc.c][1],COLS[mc.c][2]);
-  $('mfin').innerHTML=FINS.map(f=>`<button type="button" data-f="${f[0]}" aria-pressed="${f[0]===mc.f}">${T(f[1],f[2])}</button>`).join('');
-  const v=+$('mtol').value;$('mtolv').textContent=v<34?T('Tight','ضيّق'):v<67?T('Medium','متوسط'):T('Wide','واسع');
-  const has=my&&my.has(),sel=has&&my.selected();
-  [...$('mcs').children].forEach((li,i)=>li.classList.toggle('on',i===0?has:i===1?sel:false));
-  ['mundo','mclr','mcmp','msend'].forEach(id=>$(id).disabled=!sel);$('mcmp').setAttribute('aria-pressed',mc.cmp);
-}
-function myPaint(){if(my&&my.selected())my.setLook({color:COLS[mc.c][0],finish:mc.f})}
-async function myLoad(f){if(!f)return;
-  if(!my){const m=await import('./mycar.js');my=m.mountMyCar($('mst'),{onChange:myUI});my.setTolerance($('mtol').value/100);my.setMode(mc.m)}
-  try{await my.load(f);$('mup').hidden=true;mc.cmp=false;$('mdv').hidden=true;myTip('add')}catch(e){myTip('bad')}myUI()}
-$('mfile').addEventListener('change',e=>myLoad(e.target.files[0]));
-$('mfile2').addEventListener('change',e=>myLoad(e.target.files[0]));
-let mErase=false;
-$('mst').addEventListener('pointerdown',e=>{if(mc.m!=='remove'||!my||!my.has()||e.target.closest('.dv,.mup'))return;mErase=true;$('mst').setPointerCapture(e.pointerId);my.eraseStart();my.erase(e.clientX,e.clientY);e.preventDefault()});
-$('mst').addEventListener('pointermove',e=>{if(mErase)my.erase(e.clientX,e.clientY)});
-const mEnd=()=>{if(!mErase)return;mErase=false;my.eraseEnd();myUI()};$('mst').addEventListener('pointerup',mEnd);$('mst').addEventListener('pointercancel',mEnd);
-$('mst').addEventListener('click',e=>{if(mc.m==='remove'||!my||!my.has()||e.target.closest('.dv,.mup'))return;
-  const n=my.tap(e.clientX,e.clientY);myTip(n<0?'leak':n===0?'small':mc.m==='remove'?'rem':'more');if(n>0)myPaint();myUI()});
-$('mmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mc.m=b.dataset.m;my&&my.setMode(mc.m);$('mst').style.touchAction=mc.m==='remove'?'none':'';[...$('mmode').children].forEach(x=>x.setAttribute('aria-pressed',x===b));if(my&&my.has())myTip(mc.m==='remove'?'rem':'add')});
-$('msw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mc.c=+b.dataset.i;myPaint();myUI()});
-$('mfin').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mc.f=b.dataset.f;myPaint();myUI()});
-$('mtol').addEventListener('input',e=>{my&&my.setTolerance(e.target.value/100);myUI()});
-$('mundo').addEventListener('click',()=>{my&&my.undo();myUI()});
-$('mclr').addEventListener('click',()=>{my&&my.clear();myTip('add');myUI()});
-const mPlace=u=>{$('mdv').style.left=(u*100)+'%';$('mdh').setAttribute('aria-valuenow',Math.round(u*100))};
-$('mcmp').addEventListener('click',()=>{if(!my)return;mc.cmp=!mc.cmp;$('mdv').hidden=!mc.cmp;my.setSplit(mc.cmp?mc.u:null);mPlace(mc.u);myTip(null);myUI()});
-let mDrag=false;const mMove=e=>{const r=$('mst').getBoundingClientRect();mc.u=Math.max(.03,Math.min(.97,(e.clientX-r.left)/r.width));mPlace(mc.u);my.setSplit(mc.u)};
-$('mdh').addEventListener('pointerdown',e=>{mDrag=true;$('mdh').setPointerCapture(e.pointerId);e.stopPropagation()});
-$('mdh').addEventListener('pointermove',e=>{if(mDrag)mMove(e)});
-$('mdh').addEventListener('pointerup',()=>mDrag=false);$('mdh').addEventListener('pointercancel',()=>mDrag=false);
-$('mdh').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){mc.u=Math.max(.03,Math.min(.97,mc.u+(e.key==='ArrowLeft'?-.05:.05)));mPlace(mc.u);my.setSplit(mc.u);e.preventDefault()}});
-$('mdv').addEventListener('click',e=>e.stopPropagation());
-$('msend').addEventListener('click',async()=>{if(!my)return;const fn=FINS.find(x=>x[0]===mc.f),cn=COLS[mc.c];
-  const txt=T(`Hi Auto Sports, I tried ${cn[1]} (${fn[1]}) on my car on your website. Please send me a quote for a wrap.`,`مرحباً أوتو سبورتس، جرّبت لون ${cn[2]} (${fn[2]}) على سيارتي في موقعكم. أرجو إرسال عرض سعر للتغليف.`);
-  const blob=await my.toBlob(),file=new File([blob],'my-car-'+cn[1].toLowerCase().replace(/\s+/g,'-')+'.jpg',{type:'image/jpeg'});
-  /* phones: share the picture straight into WhatsApp; computers: save it, then open the chat */
-  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:txt});return}catch(e){if(e.name==='AbortError')return}}
-  let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){}
-  if(dl){try{await dl.save({filename:file.name,data:blob})}catch(e){}}
-  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove()}
-  setTimeout(()=>window.open(waLink(txt+T(' (I saved the picture and will attach it.)',' (حفظت الصورة وسأرفقها.)')),'_blank','noopener'),400)});
-myUI();
+/* ---------- BUILD YOUR CAR: configurator ---------- */
+const cEsc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PAL=[['#0A0A0A','Jet black','أسود فاحم'],['#ECEBE6','Pearl white','أبيض لؤلؤي'],['#C0C3C7','Silver','فضي'],['#7C8086','Nardo grey','رمادي ناردو'],['#3B3F45','Gunmetal','رمادي معدني'],
+ ['#B3121A','Racing red','أحمر سباق'],['#5B0F1A','Wine red','أحمر نبيذي'],['#D9581C','Sunset orange','برتقالي غروب'],['#F2C200','Signal yellow','أصفر'],['#9BE22D','Acid lime','أخضر ليموني'],
+ ['#23402F','British green','أخضر بريطاني'],['#4B5320','Military olive','زيتي عسكري'],['#007BA7','Cerulean blue','أزرق سماوي'],['#14213D','Midnight blue','أزرق ليلي'],['#A9D6E5','Ice blue','أزرق ثلجي'],
+ ['#4B2A7B','Royal purple','بنفسجي ملكي'],['#FF2D95','Neon rose','وردي نيون'],['#C8B089','Desert sand','رملي صحراوي'],['#B89B5E','Champagne gold','ذهبي شمبانيا'],['#7A5230','Bronze','برونزي']];
+const CFIN=[['gloss','Gloss','لامع'],['satin','Satin','ساتان'],['matte','Matte','مطفي']];
+const CARS=[
+ {id:'coupe',en:'Sports coupé',ar:'كوبيه رياضية',src:'img/s3729464.jpg',srcM:'img/s3729464-m.jpg',thumb:'img/s3729464-m.jpg',hue:[-22,22],box:[.035,.37,.975,.955],not:[[.595,.69,.665,.87]],
+  panels:[['bonnet','Bonnet','الكبوت',[[11,63],[18,59],[30,56],[35,54.5],[60,54.5],[71,55.5],[63,59],[57,62.5],[50,64],[42,67],[25,67.5],[11,67]]],
+   ['fbumper','Front bumper','الصدام الأمامي',[[6,68],[11,63.5],[11,67],[25,67.5],[42,67],[50,64],[57,62.5],[56,70],[54,78],[53,87],[52,92],[30,91],[10,89],[5,82]]],
+   ['ffender','Front fender (mudguard)','الرفرف الأمامي',[[57,62.5],[63,59],[71,55.5],[73,56],[73,82],[67,84],[67,74],[62,69],[57,71],[54,80],[53,88],[54,78],[56,70]]],
+   ['door','Door','الباب',[[73,55.5],[86,55.5],[87,58],[87,82],[73,84]]],
+   ['rquarter','Rear quarter','الرفرف الخلفي',[[86,55],[93,56],[96,63],[96.5,74],[95,84],[88,85],[87,82],[87,58]]],
+   ['pillar','Pillars & roof frame','الأعمدة وإطار السقف',[[40,47],[46,44.5],[62,43],[66,40.5],[72,41],[73,55.5],[71,55.5],[69,45],[47,45.5],[41,52],[36,54.5],[35,54.5]]]],
+  wheels:[[61.8,81.5,6.4,12.5],[91.6,78.5,3.4,11.8]],at:[80,68],
+  stripes:[[[46.5,54.4],[49.3,54.4],[23.5,67.6],[19.5,67.6]],[[50.7,54.4],[53.5,54.4],[30.5,67.6],[26.5,67.6]]],side:[[[56,73],[96,69.5],[96,72],[56,75.5]]]},
+ {id:'saloon',en:'Saloon',ar:'سيدان',src:'img/s244206.jpg',srcM:'img/s244206-m.jpg',thumb:'img/s244206-m.jpg',hue:[205,262],box:[.03,.28,.975,.97],
+  panels:[['bonnet','Bonnet','الكبوت',[[41,50],[55,48],[67,48],[72,48.5],[80,51],[90,55],[93,58],[85,61],[70,60.5],[57,59],[50,56]]],
+   ['fbumper','Front bumper','الصدام الأمامي',[[55,60.5],[70,61],[85,62],[93,58.5],[95,63],[96,72],[95.5,82],[90,86],[75,87.5],[60,87],[53,82],[56,70]]],
+   ['ffender','Front fender (mudguard)','الرفرف الأمامي',[[38.5,50],[41,50],[50,56],[57,59],[55,60.5],[56,70],[53,82],[52,72],[48,67],[42,66],[39,69]]],
+   ['fdoor','Front door','الباب الأمامي',[[24,50],[38.5,50],[39,69],[38,82],[24,82]]],
+   ['rdoor','Rear door','الباب الخلفي',[[13.5,52],[24,50],[24,82],[15,82],[14,70]]],
+   ['rquarter','Rear quarter','الرفرف الخلفي',[[5,56],[13.5,52],[14,70],[15,82],[12,79],[10,71],[7,69],[5,74],[4.5,64]]],
+   ['roof','Roof','السقف',[[22,35],[30,31],[45,29.5],[60,31],[50,32],[36,33],[25,37]]],
+   ['mirror','Mirror','المرآة',[[30,44],[37,43.5],[38.5,47.5],[31,48.5]]]],
+  wheels:[[46.5,79,5.8,12],[10.3,77.5,3.7,11.5]],at:[31,66],
+  stripes:[[[54.5,48.1],[57,48.1],[79,60.9],[75.5,60.9]],[[58.5,48.2],[61,48.2],[85.5,61],[82,61]]],side:[[[4.5,66],[56,63.5],[56,65.5],[4.5,68.2]]]}];
+const STEPS=[['car','Car','السيارة'],['paint','Paint','الطلاء'],['wheels','Wheels','الجنوط'],['wrap','Wrap','التغليف'],['send','Send','إرسال']];
+let CF=null,cStep='car',cCar=null,cTap='add',cSheet=null;
+const cName=h=>{const p=PAL.find(x=>x[0].toLowerCase()===String(h).toLowerCase());return p?T(p[1],p[2]):h.toUpperCase()};
+const cFin=f=>{const x=CFIN.find(y=>y[0]===f);return x?T(x[1],x[2]):f};
+function cTipShow(t,ms){const e=$('ctip');if(!t){e.hidden=true;return}e.textContent=t;e.hidden=false;clearTimeout(cTipShow.t);if(ms)cTipShow.t=setTimeout(()=>e.hidden=true,ms)}
+function cPick(el,hex,fin,label,empty){el.innerHTML=`<i style="${hex?`background:${hex}`:''}"></i><span>${label}<small>${hex?`${cName(hex)} · ${cFin(fin)}`:empty}</small></span><em>${T('Change','تغيير')} ›</em>`}
+async function cLoad(def,file){$('cld').hidden=false;$('cempty').hidden=true;
+  try{if(!CF){const m=await import('./configurator.js');CF=m.mountConfig($('cst'),{onChange:cfgUI})}await CF.load(def,file);cCar=def?def.id:'upload';cGo('paint')}
+  catch(e){console.error(e);cTipShow(T('That photo could not be opened. Try another.','تعذّر فتح الصورة. جرّب صورة أخرى.'),4000);if(!CF||!CF.has())$('cempty').hidden=false}
+  $('cld').hidden=true;cfgUI()}
+function cGo(s){if(s!=='car'&&!(CF&&CF.has()))return;cStep=s;if(CF){CF.select(-1);CF.wheelGuides(s==='wheels')}
+  const st=$('cst');st.classList.toggle('tapping',s==='paint'&&CF&&CF.car&&CF.car.upload);st.classList.toggle('moving',s==='wrap'||(s==='wheels'&&CF&&CF.car&&CF.car.upload));
+  if(s==='paint'&&CF&&CF.car.upload&&!CF.selectedArea())cTipShow(T('Tap the paint on each panel you want','اضغط على طلاء كل قطعة تريدها'));else if(s==='wrap'&&CF&&CF.state.decals.length)cTipShow(T('Drag a sticker to move it','اسحب الملصق لتحريكه'),3000);else cTipShow(null);
+  cfgUI()}
+function cfgUI(){const has=CF&&CF.has(),S=has?CF.state:null,car=has?CF.car:null,up=car&&car.upload,def=CARS.find(c=>c.id===cCar);
+  $('ctabs').innerHTML=STEPS.map(([k,e,a],i)=>`<button type="button" role="tab" data-s="${k}" aria-selected="${k===cStep}"${k!=='car'&&!has?' disabled':''}${i<STEPS.findIndex(x=>x[0]===cStep)?' class="done"':''}><b>${i+1}</b>${T(e,a)}</button>`).join('');
+  document.querySelectorAll('#mycar .cpg').forEach(p=>p.hidden=p.dataset.p!==cStep);
+  $('cCars').innerHTML=CARS.map(c=>`<button type="button" class="ccar" data-c="${c.id}" aria-pressed="${cCar===c.id}"><img src="${c.thumb}" alt="" loading="lazy"><span>${T(c.en,c.ar)}</span></button>`).join('')+`<button type="button" class="ccar" data-c="upload" aria-pressed="${cCar==='upload'}"><span class="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></span><span>${T('Upload my car','ارفع سيارتي')}</span></button>`;
+  ['cUndo','cRedo','cReset','cCmp'].forEach(id=>$(id).disabled=!has);if(has){$('cUndo').disabled=!CF.canUndo();$('cRedo').disabled=!CF.canRedo()}
+  const ix=STEPS.findIndex(x=>x[0]===cStep);$('cBack').textContent=T('Back','رجوع');$('cBack').style.visibility=ix?'visible':'hidden';
+  $('cNext').textContent=ix===STEPS.length-1?T('Done','تم'):T('Next','التالي');$('cNext').style.visibility=ix<STEPS.length-1?'visible':'hidden';$('cNext').disabled=!has;
+  if(!has)return;
+  /* paint */
+  cPick($('cPaintBtn'),S.paint.hex,S.paint.fin,T('Paint colour','لون الطلاء'),T('Choose a colour','اختر لوناً'));
+  $('cPaintWhere').hidden=up||!S.paint.hex;$('cTapWrap').hidden=!up;
+  $('cScope').innerHTML=[['full','Full car','السيارة كاملة'],['panels','Selected panels','قطع محددة']].map(([k,e,a])=>`<button type="button" data-k="${k}" aria-pressed="${S.paint.scope===k}">${T(e,a)}</button>`).join('');
+  $('cPanelsWrap').hidden=up||S.paint.scope!=='panels';
+  if(def){$('cPanels').innerHTML=def.panels.map(([id,e,a])=>`<label><input type="checkbox" value="${id}"${S.paint.panels.includes(id)?' checked':''}>${T(e,a)}</label>`).join('');
+    $('cAllPanels').textContent=S.paint.panels.length===def.panels.length?T('Untick all','إلغاء الكل'):T('Tick all','تحديد الكل')}
+  $('cTapMode').innerHTML=[['add','Tap to add','اضغط للإضافة'],['wipe','Wipe','امسح']].map(([k,e,a])=>`<button type="button" data-k="${k}" aria-pressed="${cTap===k}">${T(e,a)}</button>`).join('');
+  /* wheels */
+  const W=S.wheel;$('cWMode').innerHTML=[['orig','Original','الأصلية'],['color','New colour','لون جديد'],['img','My wheel design','تصميم جنطي']].map(([k,e,a])=>`<button type="button" data-k="${k}" aria-pressed="${W.mode===k}">${T(e,a)}</button>`).join('');
+  $('cWColor').hidden=W.mode!=='color';$('cWImg').hidden=W.mode!=='img';cPick($('cWheelBtn'),W.hex,W.fin,T('Wheel colour','لون الجنوط'),'');
+  $('cWFileL').textContent=W.img?T('Change the wheel photo','غيّر صورة الجنط'):T('Upload a wheel photo','ارفع صورة جنط');
+  $('cWPlace').hidden=!up;$('cWAdd').textContent=T('+ Add a wheel','+ أضف عجلة');$('cWDel').textContent=T('Remove','إزالة');$('cWDel').disabled=!S.wheels.length;
+  const sw=S.wheels[Math.min(CF.selWheel,S.wheels.length-1)];if(sw){$('cWSize').value=sw[2];$('cWShape').value=Math.round(sw[2]/(sw[3]*H2W())*100)}
+  /* wrap */
+  $('cAdd').innerHTML=[...(def?[['stripes','Racing stripes','خطوط سباق'],['side','Side stripe','خط جانبي']]:[]),['logo','Logo / sticker','شعار / ملصق'],['text','Name / text','اسم / نص']].map(([k,e,a])=>`<button type="button" class="cbtn" data-k="${k}">+ ${T(e,a)}</button>`).join('');
+  $('cText').placeholder=T('e.g. AUTO SPORTS','مثلاً AUTO SPORTS');$('cTextAdd').textContent=T('Add','أضف');
+  $('cDecals').innerHTML=S.decals.map((d,k)=>`<button type="button" data-k="${k}" aria-pressed="${CF.selected===k}"><i style="background:${d.t==='img'?'#fff':d.hex}"></i>${d.t==='stripe'?(d.kind==='side'?T('Side stripe','خط جانبي'):T('Racing stripes','خطوط سباق')):d.t==='img'?T('Logo','شعار'):`“${cEsc(d.text)}”`}</button>`).join('');
+  const sd=S.decals[CF.selected];$('cEd').hidden=!sd;
+  if(sd){$('cDecalColor').hidden=sd.t==='img';if(sd.t!=='img')cPick($('cDecalColor'),sd.hex,'gloss',T('Colour','اللون'),'');
+    $('cDSize').closest('.crng').hidden=$('cDRot').closest('.crng').hidden=sd.t==='stripe';if(sd.t!=='stripe'){$('cDSize').value=sd.s;$('cDRot').value=sd.r}$('cDDel').textContent=T('Delete','حذف')}
+  /* send */
+  const pn=def&&S.paint.scope==='panels'?S.paint.panels.map(id=>{const p=def.panels.find(x=>x[0]===id);return T(p[1],p[2])}).join(', '):'';
+  const rows=[[T('Car','السيارة'),def?T(def.en,def.ar):T('My own car','سيارتي')],[T('Paint','الطلاء'),S.paint.hex?`${cName(S.paint.hex)} · ${cFin(S.paint.fin)}`:T('Original','الأصلي')]];
+  if(S.paint.hex&&!up)rows.push([T('Where','أين'),S.paint.scope==='full'?T('Full car','السيارة كاملة'):(pn||T('No panels ticked','لم تُحدد قطع'))]);
+  rows.push([T('Wheels','الجنوط'),W.mode==='orig'?T('Original','الأصلية'):W.mode==='color'?`${cName(W.hex)} · ${cFin(W.fin)}`:T('My wheel design','تصميم جنطي')]);
+  if(S.decals.length)rows.push([T('Stickers','الملصقات'),S.decals.map(d=>d.t==='stripe'?(d.kind==='side'?T('side stripe','خط جانبي'):T('racing stripes','خطوط سباق'))+` (${cName(d.hex)})`:d.t==='img'?T('logo','شعار'):`“${d.text}”`).join(', ')]);
+  $('cSum').innerHTML=rows.map(([a,b])=>`<li><span>${a}</span><b>${cEsc(String(b))}</b></li>`).join('');cfgUI.rows=rows}
+const H2W=()=>{const c=$('cst').querySelector('canvas');return c&&c.width?c.height/c.width:1};
+/* colour sheet: one place to choose a colour, opened only when needed */
+function cOpen(kind){if(!CF||!CF.has())return;const S=CF.state;cSheet={kind,hex:kind==='paint'?S.paint.hex||'#007BA7':kind==='wheel'?S.wheel.hex:S.decals[CF.selected].hex,fin:kind==='paint'?S.paint.fin:kind==='wheel'?S.wheel.fin:'gloss',was:JSON.stringify(S)};
+  $('csT').textContent=kind==='paint'?T('Paint colour','لون الطلاء'):kind==='wheel'?T('Wheel colour','لون الجنوط'):T('Sticker colour','لون الملصق');
+  $('csFin').hidden=kind==='decal';$('csOrig').hidden=kind==='decal';$('csOrig').textContent=kind==='paint'?T('Keep the original paint','أبقِ الطلاء الأصلي'):T('Keep the original wheels','أبقِ الجنوط الأصلية');
+  $('csDone').textContent=T('Done','تم');cSheetUI();cApply();$('csheet').showModal()}
+function cSheetUI(){$('csFin').innerHTML=CFIN.map(([k,e,a])=>`<button type="button" data-k="${k}" aria-pressed="${cSheet.fin===k}">${T(e,a)}</button>`).join('');
+  $('csGrid').innerHTML=PAL.map(([h,e,a])=>`<button type="button" data-h="${h}" aria-pressed="${cSheet.hex&&cSheet.hex.toLowerCase()===h.toLowerCase()}"><i style="background:${h}"></i>${T(e,a)}</button>`).join('');$('csCustom').value=(cSheet.hex||'#007ba7').toLowerCase()}
+function cApply(){const{kind,hex,fin}=cSheet;CF.live(S=>{if(kind==='paint'){S.paint.hex=hex;S.paint.fin=fin}else if(kind==='wheel'){S.wheel.mode='color';S.wheel.hex=hex;S.wheel.fin=fin}else S.decals[CF.selected].hex=hex})}
+$('csGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cSheet.hex=b.dataset.h;cSheetUI();cApply()});
+$('csFin').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cSheet.fin=b.dataset.k;cSheetUI();cApply()});
+$('csCustom').addEventListener('input',e=>{cSheet.hex=e.target.value;cApply();[...$('csGrid').children].forEach(b=>b.setAttribute('aria-pressed','false'))});
+$('csOrig').addEventListener('click',()=>{CF.live(S=>{if(cSheet.kind==='paint')S.paint.hex=null;else S.wheel.mode='orig'});$('csheet').close()});
+$('csDone').addEventListener('click',()=>$('csheet').close());$('csX').addEventListener('click',()=>$('csheet').close());
+$('csheet').addEventListener('close',()=>{if(CF){CF.liveEnd();if(cSheet&&cSheet.kind==='paint'&&CF.state.paint.hex&&!CF.car.upload&&CF.state.paint.scope==='full')cTipShow(T('Want only some panels? Choose “Selected panels”.','تريد قطعاً معينة فقط؟ اختر «قطع محددة».'),3500)}cSheet=null;cfgUI()});
+$('csheet').addEventListener('click',e=>{if(e.target===$('csheet'))$('csheet').close()});
+/* wiring */
+$('ctabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)cGo(b.dataset.s)});
+$('cBack').addEventListener('click',()=>{const i=STEPS.findIndex(x=>x[0]===cStep);if(i>0)cGo(STEPS[i-1][0])});
+$('cNext').addEventListener('click',()=>{const i=STEPS.findIndex(x=>x[0]===cStep);if(i<STEPS.length-1)cGo(STEPS[i+1][0])});
+$('cCars').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c==='upload')$('cFile').click();else cLoad(CARS.find(c=>c.id===b.dataset.c))});
+$('cFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)cLoad(null,f)});
+$('cUndo').addEventListener('click',()=>CF&&CF.undo());$('cRedo').addEventListener('click',()=>CF&&CF.redo());
+$('cReset').addEventListener('click',()=>{if(CF){CF.reset();cTipShow(T('Back to the start','عدنا إلى البداية'),2000)}});
+const cCmp=v=>e=>{if(!CF)return;e.preventDefault();CF.compare(v)};['pointerdown'].forEach(t=>$('cCmp').addEventListener(t,cCmp(true)));['pointerup','pointerleave','pointercancel'].forEach(t=>$('cCmp').addEventListener(t,cCmp(false)));
+$('cPaintBtn').addEventListener('click',()=>cOpen('paint'));$('cWheelBtn').addEventListener('click',()=>cOpen('wheel'));$('cDecalColor').addEventListener('click',()=>cOpen('decal'));
+$('cScope').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const def=CARS.find(c=>c.id===cCar);CF.edit(S=>{S.paint.scope=b.dataset.k;if(b.dataset.k==='panels'&&!S.paint.panels.length&&def)S.paint.panels=[def.panels[0][0]]})});
+$('cPanels').addEventListener('change',()=>{const v=[...$('cPanels').querySelectorAll('input:checked')].map(i=>i.value);CF.edit(S=>{S.paint.panels=v})});
+$('cAllPanels').addEventListener('click',()=>{const def=CARS.find(c=>c.id===cCar);CF.edit(S=>{S.paint.panels=S.paint.panels.length===def.panels.length?[]:def.panels.map(p=>p[0])})});
+$('cTapMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cTap=b.dataset.k;$('cst').style.touchAction=cTap==='wipe'?'none':'';cTipShow(cTap==='wipe'?T('Drag over the spill to wipe it','اسحب فوق اللون الزائد لمسحه'):T('Tap the paint on each panel you want','اضغط على طلاء كل قطعة تريدها'),3000);cfgUI()});
+$('cTol').addEventListener('input',e=>CF&&CF.setTolerance(e.target.value/100));
+$('cWMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+  if(k==='color'){if(CF.state.wheel.mode!=='color')CF.edit(S=>{S.wheel.mode='color'});cOpen('wheel')}else if(k==='img'){if(CF.state.wheel.img)CF.edit(S=>{S.wheel.mode='img'});else $('cWFile').click()}else CF.edit(S=>{S.wheel.mode='orig'})});
+$('cWFile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const id=await CF.addImage(f);CF.edit(S=>{S.wheel.mode='img';S.wheel.img=id})});
+$('cWAdd').addEventListener('click',()=>{CF.edit(S=>{S.wheels.push([50,70,6,6/H2W()*.9])});CF.selectWheel(CF.state.wheels.length-1);cfgUI()});
+$('cWDel').addEventListener('click',()=>{const k=Math.min(CF.selWheel,CF.state.wheels.length-1);if(k<0)return;CF.edit(S=>{S.wheels.splice(k,1)});CF.selectWheel(0)});
+$('cWSize').addEventListener('input',e=>{const k=Math.min(CF.selWheel,CF.state.wheels.length-1);if(k<0)return;CF.live(S=>{const w=S.wheels[k],r=w[3]/w[2];w[2]=+e.target.value;w[3]=w[2]*r})});
+$('cWShape').addEventListener('input',e=>{const k=Math.min(CF.selWheel,CF.state.wheels.length-1);if(k<0)return;CF.live(S=>{const w=S.wheels[k];w[3]=w[2]/(e.target.value/100)/H2W()})});
+['cWSize','cWShape','cDSize','cDRot'].forEach(id=>$(id).addEventListener('change',()=>CF.liveEnd()));
+$('cAdd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,def=CARS.find(c=>c.id===cCar);
+  if(k==='logo')return $('cLogo').click();if(k==='text'){$('cTextRow').hidden=false;$('cText').focus();return}
+  CF.edit(S=>{S.decals.push({t:'stripe',kind:k,hex:k==='side'?'#ECEBE6':'#0A0A0A',polys:k==='side'?def.side:def.stripes})});CF.select(CF.state.decals.length-1)});
+const cAt=()=>{const def=CARS.find(c=>c.id===cCar);return def?def.at:[50,60]};
+$('cLogo').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const id=await CF.addImage(f),[x,y]=cAt();CF.edit(S=>{S.decals.push({t:'img',img:id,x,y,s:11,r:0})});CF.select(CF.state.decals.length-1);cTipShow(T('Drag it on the car to move it','اسحبه على السيارة لتحريكه'),3000)});
+$('cTextAdd').addEventListener('click',()=>{const t=$('cText').value.trim();if(!t)return;const[x,y]=cAt();CF.edit(S=>{S.decals.push({t:'text',text:t,font:'sans',hex:'#ECEBE6',x,y,s:14,r:0})});$('cText').value='';$('cTextRow').hidden=true;CF.select(CF.state.decals.length-1);cTipShow(T('Drag it on the car to move it','اسحبه على السيارة لتحريكه'),3000)});
+$('cText').addEventListener('keydown',e=>{if(e.key==='Enter')$('cTextAdd').click()});
+$('cDecals').addEventListener('click',e=>{const b=e.target.closest('button');if(b)CF.select(+b.dataset.k)});
+$('cDSize').addEventListener('input',e=>{const k=CF.selected;if(k>=0)CF.live(S=>{S.decals[k].s=+e.target.value})});
+$('cDRot').addEventListener('input',e=>{const k=CF.selected;if(k>=0)CF.live(S=>{S.decals[k].r=+e.target.value})});
+$('cDDel').addEventListener('click',()=>{const k=CF.selected;if(k<0)return;CF.select(-1);CF.edit(S=>{S.decals.splice(k,1)})});
+/* the photo: tap to mark paint, drag stickers and wheels */
+let cDown=null;
+$('cst').addEventListener('pointerdown',e=>{if(!CF||!CF.has()||e.target.closest('.ctool'))return;const up=CF.car.upload;
+  if(cStep==='wrap'){if(CF.dragStart(e.clientX,e.clientY,'decal')){cDown='drag';$('cst').setPointerCapture(e.pointerId);e.preventDefault()}}
+  else if(cStep==='wheels'&&up){if(CF.dragStart(e.clientX,e.clientY,'wheel')){cDown='drag';$('cst').setPointerCapture(e.pointerId);e.preventDefault();cfgUI()}}
+  else if(cStep==='paint'&&up&&cTap==='wipe'){cDown='wipe';$('cst').setPointerCapture(e.pointerId);CF.wipe(e.clientX,e.clientY,'start');e.preventDefault()}});
+$('cst').addEventListener('pointermove',e=>{if(cDown==='drag')CF.dragMove(e.clientX,e.clientY);else if(cDown==='wipe')CF.wipe(e.clientX,e.clientY,'move')});
+$('cst').addEventListener('pointerup',e=>{if(cDown==='drag')CF.dragEnd();else if(cDown==='wipe')CF.wipe(e.clientX,e.clientY,'end');cDown=null});
+$('cst').addEventListener('click',e=>{if(!CF||!CF.has()||e.target.closest('.ctool')||cStep!=='paint'||!CF.car.upload||cTap!=='add')return;
+  const n=CF.tap(e.clientX,e.clientY);cTipShow(n<0?T('That spread into the background. Lower “Spread” and tap again.','امتد اللون إلى الخلفية. خفّض «الانتشار» واضغط مجدداً.'):n===0?T('Tap a larger painted area','اضغط على مساحة مطلية أكبر'):CF.state.paint.hex?T('Added. Tap more panels, or go Next.','أُضيفت. اضغط قطعاً أخرى أو التالي.'):T('Marked. Now choose the colour above.','تم التحديد. اختر اللون في الأعلى.'),3000)});
+/* send */
+async function cBlob(){const b=await CF.toBlob();return new File([b],'my-auto-sports-design.jpg',{type:'image/jpeg'})}
+$('cSave').addEventListener('click',async()=>{if(!CF)return;const f=await cBlob();let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){}
+  if(dl){try{await dl.save({filename:f.name,data:f})}catch(e){}}else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()}});
+$('cSend').addEventListener('click',async()=>{if(!CF)return;const txt=T('Hi Auto Sports, I designed my car on your website:','مرحباً أوتو سبورتس، صمّمت سيارتي على موقعكم:')+'\n'+(cfgUI.rows||[]).map(([a,b])=>`• ${a}: ${b}`).join('\n')+'\n'+T('Please send me a price.','أرجو إرسال السعر.');
+  const f=await cBlob();if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:txt});return}catch(e){if(e.name==='AbortError')return}}
+  $('cSave').click();setTimeout(()=>window.open(waLink(txt+'\n'+T('(I saved the picture and will attach it.)','(حفظت الصورة وسأرفقها.)')),'_blank','noopener'),400)});
+cfgUI();
 
 /* ---------- QUOTE + BOOKING ----------
    SAMPLE PRICES (AED) for a sedan/coupe. Replace with your real prices.
@@ -920,7 +1106,7 @@ quoteUI();
 
 /* ---------- LANGUAGE (English / Arabic) ---------- */
 const AR=[
- ['.nav a.l',['الأسعار','الخدمات','الاستوديو','سيارتك','الفريق','الترميم','عرض السعر','التوريد','الماركات']],
+ ['.nav a.l',['الأسعار','الخدمات','الاستوديو','صمّم سيارتك','الفريق','الترميم','عرض السعر','التوريد','الماركات']],
  ['.nav .q',['احجز عبر واتساب']],
  ['#jt h1,#jt h2',['الوردية <span>الليلية.</span>','٥٠ درجة. رمل. <span>ملح.</span>','أحضرها <span>إلينا.</span>','الورشة <span>مفتوحة.</span>']],
  ['#jt p',['دبي تهدأ بعد الغروب، والورشة لا تهدأ. مرّر للأسفل وانطلق معنا.','طرق الإمارات قاسية على السيارة: الشمس تبهت الطلاء، والرمل يخدشه، والرطوبة والملح يهاجمان المعدن.','من الشارقة أو عجمان أو دبي، كل سيارة تصل إلى المكان نفسه.','ورشة يديرها مالكها: حماية الطلاء PPF، السيراميك، التظليل، التلميع والترميم الكامل.']],
@@ -1019,7 +1205,7 @@ function setLang(l){
   document.querySelectorAll('#film figcaption').forEach((fc,i)=>{fc.innerHTML=`<b>${l==='ar'?FRAR[i][0]:FR[i][1]}</b><span>${l==='ar'?FRAR[i][1]:FR[i][2]}</span>`});
   const wl=l==='ar'?WAR:words;$('row').innerHTML=[...wl,...wl].map(w=>`<span>${w}</span><i>•</i>`).join('');
   $('lang').textContent=l==='ar'?'EN':'عربي';
-  studioUI();myUI();quoteUI();treatWa();pricesUI();if(typeof brandsUI==='function')brandsUI();splitAll();$('chi').placeholder=l==='ar'?$('chi').dataset.phAr:'e.g. Ceramic for a Patrol';
+  studioUI();cfgUI();quoteUI();treatWa();pricesUI();if(typeof brandsUI==='function')brandsUI();splitAll();$('chi').placeholder=l==='ar'?$('chi').dataset.phAr:'e.g. Ceramic for a Patrol';
   try{localStorage.setItem('as-lang',l)}catch(e){}
 }
 $('lang').addEventListener('click',()=>setLang(LANG==='ar'?'en':'ar'));
