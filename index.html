@@ -455,7 +455,7 @@ html[dir=rtl] .cap3{font-stretch:100%;text-transform:none;left:auto;right:18px}
 @keyframes mqx{to{transform:translateX(calc(-50% - 7px))}}
 .bp{flex:0 0 auto;display:flex;align-items:center;justify-content:center;height:64px;min-width:150px;padding:0 26px;border-radius:14px;background:linear-gradient(180deg,#15171c,#0e1013);border:1px solid #23262d;box-shadow:inset 0 1px 0 #ffffff0d;color:#e9eaec;text-decoration:none;font:800 19px/1 "Archivo",system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap;transition:border-color .25s,transform .25s,box-shadow .25s}
 .bp:hover,.bp:focus-visible{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 10px 30px -12px #007BA7aa;transform:translateY(-2px);outline:none}
-.bp.lg{background:#f4f5f6;border-color:#f4f5f6;padding:0 22px}.bp.lg img{max-height:38px;max-width:150px;object-fit:contain;display:block}
+.bp.lg{padding:0 22px}.bp.lg img{width:132px;height:42px;object-fit:contain;display:block}
 .bp small{display:none}
 .bstar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1360px;margin:0 auto 18px;padding:0 max(5vw,16px)}
 .bs{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:220px;padding:28px;border-radius:22px;text-decoration:none;color:#fff;overflow:hidden;background:radial-gradient(120% 140% at 100% 0%,#007BA733,transparent 60%),linear-gradient(160deg,#16181d,#0b0c0f);border:1px solid #2a2e36;transition:border-color .3s,transform .3s}
@@ -464,7 +464,7 @@ html[dir=rtl] .cap3{font-stretch:100%;text-transform:none;left:auto;right:18px}
 .bs:hover{transform:translateY(-3px);border-color:var(--red)}
 .bs .tg{display:inline-flex;align-self:flex-start;font:700 11px/1 "Archivo",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:var(--rose);padding:7px 11px;border-radius:99px}
 .bs .nm{font:900 clamp(40px,5vw,72px)/.95 "Archivo",system-ui,sans-serif;letter-spacing:-.01em}.bs .nm img{max-height:70px;max-width:100%;object-fit:contain;display:block}
-.bs.lg .nm{background:#f4f5f6;border-radius:12px;padding:12px 16px;align-self:flex-start}
+.bs.lg .nm img{height:clamp(64px,8vw,104px);width:auto;max-width:100%}
 .bs .ft{display:flex;justify-content:space-between;align-items:end;gap:12px;color:#aeb2b9;font-size:14px}.bs .ft b{color:#fff;border-bottom:1.5px solid var(--red);padding-bottom:2px;white-space:nowrap}
 .bkey{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;max-width:1360px;margin:0 auto 40px;padding:0 max(5vw,16px)}
 .bkey .bp{height:84px;min-width:0;font-size:20px;border-color:#007BA766;background:linear-gradient(180deg,#121a20,#0d1014)}
@@ -482,7 +482,7 @@ html[dir=rtl] .bs .tg{letter-spacing:0}html[dir=rtl] .bp i{right:auto;left:8px}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
 .bgrid .bp{min-width:0;height:72px;flex-direction:column;gap:6px;font-size:17px;white-space:normal;text-align:center;line-height:1.1}
 .bgrid .bp small{display:block;font:600 10px/1 "Archivo",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7d828b}
-.bgrid .bp.lg small{color:#6b7078}
+.bgrid .bp.lg img{width:min(150px,100%);height:46px}.bgrid .bp{height:100px;gap:10px}.bkey .bp.lg img{width:min(124px,100%);height:52px}@media(max-width:700px){.bp.lg img{width:104px;height:34px}.bkey .bp.lg img{height:40px}.bgrid .bp.lg img{height:38px}}
 #bmore{background:transparent;cursor:pointer;font:700 15px "Archivo",system-ui,sans-serif}
 .bnote{color:#6f747c;font-size:12px;margin:22px 0 0}
 html[dir=rtl] .btabs button,html[dir=rtl] .bgrid .bp small{letter-spacing:0}
@@ -1049,11 +1049,12 @@ if(matchMedia('(hover:hover)').matches&&!RM){const g=$('glow');let gx=innerWidth
 let BOWN={},BCAT='all',BMORE=false;
 const bLink=n=>(BOWN[n]&&BOWN[n].link)||`https://wa.me/${WAN}?text=${encodeURIComponent(`Hi Auto Sports, do you have ${n} products? Please send price and stock.`)}`;
 const bEsc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const bPlate=(n,c,cat,tab)=>{const o=BOWN[n]||{},lg=o.logo,ext=!o.link;const pt=(window.BRAND_PARTNERS||[]).includes(n);return `<a class="bp${lg?' lg':''}${pt?' pt':''}" href="${bEsc(bLink(n))}" target="_blank" rel="noopener"${tab?'':' tabindex="-1"'}>${lg?`<img src="${bEsc(lg)}" alt="${bEsc(n)}" loading="lazy">`:bEsc(n)}${cat?`<small>${cat}</small>`:''}${cat&&pt?'<i></i>':''}</a>`};
+const bLogo=n=>(BOWN[n]&&BOWN[n].logo)||(window.BRAND_LOGO||{})[n];
+const bPlate=(n,c,cat,tab)=>{const o=BOWN[n]||{},lg=bLogo(n),ext=!o.link;const pt=(window.BRAND_PARTNERS||[]).includes(n);return `<a class="bp${lg?' lg':''}${pt?' pt':''}" href="${bEsc(bLink(n))}" target="_blank" rel="noopener"${tab?'':' tabindex="-1"'}>${lg?`<img src="${bEsc(lg)}" alt="${bEsc(n)}" loading="lazy">`:bEsc(n)}${cat?`<small>${cat}</small>`:''}${cat&&pt?'<i></i>':''}</a>`};
 function brandsUI(){const B=(window.BRANDS||[]).filter(([n])=>!(BOWN[n]&&BOWN[n].hide)),C=window.BRAND_CATS||[];if(!B.length||!$('bmq'))return;
   const ar=LANG==='ar',cn=k=>{const c=C.find(x=>x[0]===k);return c?(ar?c[2]:c[1]):''};
   const vis=n=>!(BOWN[n]&&BOWN[n].hide),catOf=n=>(B.find(b=>b[0]===n)||[])[1];
-  $('bstar').innerHTML=(window.BRAND_STAR||[]).filter(vis).map(n=>{const o=BOWN[n]||{};return `<a class="bs${o.logo?' lg':''}" href="${bEsc(bLink(n))}" target="_blank" rel="noopener"><span class="tg">${ar?'شريك مميز':'Featured partner'}</span><span class="nm">${o.logo?`<img src="${bEsc(o.logo)}" alt="${bEsc(n)}">`:bEsc(n)}</span><span class="ft"><span>${cn(catOf(n))}</span><b>${o.link?(ar?'تسوّق الآن':'Shop now'):(ar?'اسأل عن السعر':'Ask for price')}</b></span></a>`}).join('');
+  $('bstar').innerHTML=(window.BRAND_STAR||[]).filter(vis).map(n=>{const o=BOWN[n]||{},lg=bLogo(n);return `<a class="bs${lg?' lg':''}" href="${bEsc(bLink(n))}" target="_blank" rel="noopener"><span class="tg">${ar?'شريك مميز':'Featured partner'}</span><span class="nm">${lg?`<img src="${bEsc(lg)}" alt="${bEsc(n)}">`:bEsc(n)}</span><span class="ft"><span>${cn(catOf(n))}</span><b>${o.link?(ar?'تسوّق الآن':'Shop now'):(ar?'اسأل عن السعر':'Ask for price')}</b></span></a>`}).join('');
   $('bkey').innerHTML=(window.BRAND_KEY||[]).filter(vis).map(n=>bPlate(n,null,null,1)).join('');
   const P=(window.BRAND_PARTNERS||B.map(b=>b[0])).filter(vis).map(n=>[n]);
   const rows=[[],[],[]];P.forEach((b,i)=>rows[i%3].push(b));
