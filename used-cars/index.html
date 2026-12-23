@@ -58,7 +58,7 @@ html[dir=rtl] .lang{font-family:"Archivo",sans-serif}
 </style>
 <div class="meter" id="meter"></div>
 <div class="gps" id="gps"><i></i><span id="gpsT">Dubai</span></div>
-<nav class="nav"><a class="logo" href="#top" id="brand">prime motors<i>.</i></a><a class="l" href="#stage">Showroom</a><a class="l" href="#inside">Walk around</a><a class="l" href="#spin">Colours</a><a class="l" href="#inspect">Inspection</a><a class="l" href="#finance">Finance</a><a class="l" href="#sell">Sell your car</a><button class="lang" id="lang" type="button" aria-label="Switch language">عربي</button><a class="q" href="#all">All cars</a></nav>
+<nav class="nav"><a class="logo" href="#top" id="brand">prime motors<i>.</i></a><a class="l" href="#stage">Showroom</a><a class="l" href="#inside">Walk around</a><a class="l" href="#spin">Colours</a><a class="l" href="#inspect">Inspection</a><a class="l" href="#finance">Finance</a><a class="l" href="#sell">Sell your car</a><a class="mkt" href="market.html" data-ar="السوق">Market</a><button class="lang" id="lang" type="button" aria-label="Switch language">عربي</button><a class="q" href="#all">All cars</a></nav>
 <div class="grain" aria-hidden="true"></div><div class="glow" id="glow" aria-hidden="true"></div>
 <a class="fwa" id="fwa" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.4.1.1.1.6-.1 1.2z" fill="currentColor"/></svg></a>
 
@@ -196,6 +196,15 @@ html[dir=rtl] .lang{font-family:"Archivo",sans-serif}
 <!-- ALL CARS -->
 <style>
 .band{padding:clamp(56px,8vw,110px) max(5vw,16px)}.wrap{max-width:1360px;margin:0 auto}
+@media(max-width:480px){.nav{gap:8px}.nav .logo{font-size:16px;white-space:nowrap}.nav .q{padding:8px 12px;white-space:nowrap}.nav a.mkt{padding:7px 11px}.nav .lang{padding:7px 10px}}
+.nav a.mkt{color:#fff;text-decoration:none;font-size:14px;font-weight:700;border:1px solid var(--acc);border-radius:99px;padding:8px 14px}
+.mband{background:linear-gradient(180deg,#0d0e11,#070708);border-top:1px solid var(--line)}
+.mkb{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}@media(max-width:900px){.mkb{grid-template-columns:1fr}}
+.mey{color:var(--acc);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin:0 0 12px}
+.mband h2{font-size:clamp(38px,6vw,78px)}.mp{color:#c9ccd2;max-width:600px;margin:18px 0 24px}
+.mbt{display:flex;gap:10px;flex-wrap:wrap}.mbt a{border-radius:99px;padding:13px 22px;font-weight:800;text-decoration:none;min-height:48px;display:inline-flex;align-items:center}
+.mb1{background:var(--acc);color:#120700}.mb2{border:1px solid #ffffff40;color:#fff}
+.mli{list-style:none;margin:0;padding:0;display:grid;gap:10px}.mli li{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#ffffff06}.mli li::before{content:"✓";color:var(--acc);font-weight:900;margin-inline-end:10px}
 .hd{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px;margin-bottom:26px}
 .hd h2{font-size:clamp(46px,6vw,96px)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -217,6 +226,14 @@ a:focus-visible,button:focus-visible,input:focus,select:focus,textarea:focus{out
   <div class="hd"><h2 class="dsp">On the floor now.</h2><div class="chips" id="chips"></div></div>
   <div class="grid" id="grid"></div>
   <p class="note">Sample listings with stock photos. Replace with your own cars and photos in the CARS list.</p>
+</div></section>
+
+<section class="band mband" id="market"><div class="wrap mkb">
+  <div><p class="mey" data-ar="سوق برايم موتورز">Prime Motors Market</p>
+  <h2 class="dsp" data-ar="بع سيارتك بنفسك. أو اشترِ من بائعين موثّقين.">Sell your car yourself. Or buy from rated sellers.</h2>
+  <p class="mp" data-ar="أي شخص يمكنه إضافة سيارته مجاناً مع الصور والسعر ورقم واتساب. لكل بائع ملف يعرض السيارات المعروضة والمباعة وتقييمات المشترين من 1 إلى 5 نجوم.">Anyone can list a car for free with photos, price and WhatsApp number. Every seller has a profile with cars listed, cars sold and buyer reviews from 1 to 5 stars.</p>
+  <div class="mbt"><a class="mb1" href="market.html#/sell" data-ar="أضف سيارتك">List your car</a><a class="mb2" href="market.html" data-ar="تصفح السوق">Browse the market</a></div></div>
+  <ul class="mli"><li data-ar="قص الصور وتدويرها وإخفاء اللوحة داخل الموقع">Crop, rotate and hide the plate in the browser</li><li data-ar="تواصل مباشر عبر واتساب أو الهاتف">Direct contact on WhatsApp or phone</li><li data-ar="تقييمات بالنجوم وتعليقات وردود البائع">Star reviews, comments and seller replies</li><li data-ar="للأفراد والمعارض والتجار">For private sellers, showrooms and traders</li></ul>
 </div></section>
 
 <!-- FINANCE + TEST DRIVE -->

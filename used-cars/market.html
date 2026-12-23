@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prime Motors Market · Buy and sell used cars in the UAE</title>
+<meta name="description" content="Buy and sell used cars in the UAE. Private sellers, dealers and traders list their cars with photos, price and contact. Seller history, sold cars and star reviews on every profile.">
+<meta name="theme-color" content="#070708">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Noto+Kufi+Arabic:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="../site-config.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#070708;--bg2:#101114;--bg3:#17181c;--ink:#f3f3f1;--mut:#9a9ea6;--acc:#ff6a1a;--line:#24262c;--ok:#2fbf71;--bad:#ff4d4d;--star:#ffb020}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Archivo",system-ui,sans-serif;min-height:100vh}
+html[dir=rtl] body{font-family:"Noto Kufi Arabic","Archivo",system-ui,sans-serif}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;line-height:1.05}
+.dsp{font-stretch:62%;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+html[dir=rtl] .dsp{font-stretch:100%;text-transform:none;letter-spacing:0;line-height:1.25}
+.num{direction:ltr;unicode-bidi:isolate}
+.ttl{unicode-bidi:plaintext}html[dir=rtl] .ttl{text-align:right}
+.mbar{display:none}@media(max-width:900px){.mbar{display:flex;position:fixed;inset:auto 0 0 0;z-index:60;gap:8px;align-items:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#070708f2;backdrop-filter:blur(10px);border-top:1px solid var(--line)}.mbar .price{font-size:22px;margin-inline-end:auto}.mbar .btn{padding:10px 14px}body.hasbar .foot{padding-bottom:90px}}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:12px max(4vw,14px);background:#070708e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-stretch:125%;overflow:hidden;font-weight:900;font-size:18px;letter-spacing:-.02em;text-decoration:none;margin-inline-end:auto;direction:ltr;white-space:nowrap}.logo i{color:var(--acc);font-style:normal}.logo small{font-stretch:100%;font-weight:600;font-size:11px;color:var(--mut);letter-spacing:.12em;text-transform:uppercase;margin-inline-start:6px}
+.nav a.l{color:#d7d9dd;text-decoration:none;font-size:14px}.nav a.l.on{color:#fff;box-shadow:inset 0 -2px var(--acc)}
+@media(max-width:720px){.nav a.l.hm{display:none}}@media(max-width:420px){.logo small{display:none}.nav{gap:8px}}
+.pill{border:1px solid #ffffff33;background:transparent;border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn{border:0;background:var(--acc);color:#120700;border-radius:99px;padding:11px 20px;min-height:44px;cursor:pointer;font-weight:800;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn.w{background:#fff;color:#070708}.btn.g{background:#25d366;color:#04210f}.btn.gh{background:transparent;color:#fff;border:1px solid #ffffff33}.btn.red{background:transparent;color:var(--bad);border:1px solid #ff4d4d55}
+.btn:disabled{opacity:.5;cursor:default}.btn svg,.pill svg{width:18px;height:18px;flex:none}
+.wrap{max-width:1240px;margin:0 auto;padding:22px max(4vw,14px) 80px}
+.muted{color:var(--mut)}.small{font-size:13px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+/* hero */
+.hero{display:grid;gap:14px;padding:26px 0 18px}
+.hero h1{font-size:clamp(40px,8vw,92px)}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{max-width:640px;color:#c9ccd2;margin:0}
+.kpis{display:flex;gap:22px;flex-wrap:wrap;margin-top:4px}.kpis b{display:block;font-size:26px;font-stretch:75%;font-weight:900}.kpis span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+/* filters */
+.filters{display:grid;grid-template-columns:2fr repeat(5,1fr);gap:8px;margin:14px 0 18px}
+@media(max-width:980px){.filters{grid-template-columns:1fr 1fr}.filters .q{grid-column:1/-1}}
+.f{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px;width:100%;outline:none}
+.f:focus{border-color:var(--acc)}
+textarea.f{min-height:110px;resize:vertical}
+label.lb{display:grid;gap:6px;font-size:13px;color:#c9ccd2}label.lb b{font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.cc{display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s,border-color .2s;position:relative}
+.cc:hover{transform:translateY(-3px);border-color:#ffffff30}
+.cc .im{aspect-ratio:4/3;background:#15161a center/cover no-repeat;position:relative}
+.cc .im img{width:100%;height:100%;object-fit:cover;display:block}
+.cc .bd{padding:12px 14px 14px;display:grid;gap:4px}
+.cc .pr{font-size:21px;font-weight:900;font-stretch:80%}
+.cc .tt{unicode-bidi:plaintext;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc .mt{font-size:13px;color:var(--mut)}
+.cc .sl{display:flex;align-items:center;gap:6px;font-size:13px;color:#c9ccd2;border-top:1px solid var(--line);margin-top:8px;padding-top:9px}
+.tag{position:absolute;top:10px;inset-inline-start:10px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:99px;background:#070708cc;backdrop-filter:blur(4px)}
+.tag.f{background:var(--acc);color:#120700}.tag.s{background:#fff;color:#070708}
+.cnt{position:absolute;bottom:10px;inset-inline-end:10px;font-size:12px;padding:3px 8px;border-radius:99px;background:#070708b0}
+.vf{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#1d9bf0;color:#fff;font-size:10px;flex:none}
+.stars{color:var(--star);letter-spacing:1px;white-space:nowrap}.stars .e{color:#3a3c42}
+.empty{padding:50px 20px;text-align:center;display:grid;gap:12px;justify-items:center}
+/* car page */
+.cp{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;align-items:start}
+@media(max-width:900px){.cp{grid-template-columns:1fr}}
+.gal{position:relative;border-radius:18px;overflow:hidden;background:#111}
+.gs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gs::-webkit-scrollbar{display:none}
+.gs img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:center;cursor:zoom-in;display:block}
+.ga{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:#070708b3;color:#fff;font-size:22px;cursor:pointer}
+.ga.p{inset-inline-start:10px}.ga.n{inset-inline-end:10px}
+html[dir=rtl] .ga{transform:translateY(-50%) scaleX(-1)}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px 0}.thumbs img{width:84px;height:63px;object-fit:cover;border-radius:8px;opacity:.55;cursor:pointer;border:2px solid transparent;flex:none}.thumbs img.on{opacity:1;border-color:var(--acc)}
+.side{display:grid;gap:14px;position:sticky;top:80px}
+@media(max-width:900px){.side{position:static}}
+.box{padding:18px}
+.price{font-size:38px;font-weight:900;font-stretch:75%}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:12px;overflow:hidden;margin-top:12px}
+.specs div{background:var(--bg2);padding:10px 12px}.specs span{display:block;font-size:12px;color:var(--mut)}.specs b{font-weight:700}
+.desc{white-space:pre-wrap;color:#d7d9dd}
+.av{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#22242a;display:grid;place-items:center;font-weight:900;font-size:20px;flex:none;color:#fff;overflow:hidden}
+.av.l{width:96px;height:96px;font-size:36px}
+.st3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.st3 div{background:var(--bg3);border-radius:12px;padding:10px;text-align:center}.st3 b{display:block;font-size:22px;font-weight:900;font-stretch:80%}.st3 span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.soc{display:flex;gap:8px;flex-wrap:wrap}.soc a{width:40px;height:40px;border-radius:50%;border:1px solid #ffffff26;display:grid;place-items:center}.soc svg{width:18px;height:18px}
+/* seller */
+.sh{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;padding:20px}
+.bars{display:grid;gap:6px}.bars div{display:grid;grid-template-columns:26px 1fr 34px;gap:8px;align-items:center;font-size:13px}.bars i{display:block;height:8px;border-radius:9px;background:var(--bg3);overflow:hidden}.bars i u{display:block;height:100%;background:var(--star)}
+.rv{padding:14px 0;border-top:1px solid var(--line);display:grid;gap:6px}
+.rv .rp{margin-inline-start:14px;padding:10px 12px;border-inline-start:2px solid var(--acc);background:var(--bg3);border-radius:8px;font-size:14px}
+.tabs{display:flex;gap:6px;margin:18px 0 12px;flex-wrap:wrap}.tabs button{border:1px solid var(--line);background:transparent;border-radius:99px;padding:8px 14px;cursor:pointer;font-weight:700;font-size:14px}.tabs button.on{background:#fff;color:#070708;border-color:#fff}
+.starpick{display:flex;gap:4px;direction:ltr}.starpick button{background:none;border:0;font-size:32px;line-height:1;color:#3a3c42;cursor:pointer;padding:2px}.starpick button.on{color:var(--star)}
+/* forms */
+.form{display:grid;gap:14px;max-width:820px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:640px){.g2,.g3{grid-template-columns:1fr 1fr}}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:700;min-height:44px}.seg button.on{border-color:var(--acc);background:#ff6a1a1f;color:#fff}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.ph{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#15161a;border:1px solid var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .cv{position:absolute;top:6px;inset-inline-start:6px;font-size:10px;font-weight:800;background:var(--acc);color:#120700;border-radius:99px;padding:3px 7px;text-transform:uppercase}
+.ph .ac{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;padding:5px;background:linear-gradient(#0000,#000c)}
+.ph .ac button{width:30px;height:30px;border-radius:50%;border:0;background:#070708cc;color:#fff;cursor:pointer;font-size:14px;display:grid;place-items:center}
+.add{display:grid;place-items:center;text-align:center;gap:4px;border:1.5px dashed #ffffff40;border-radius:12px;aspect-ratio:4/3;cursor:pointer;color:#c9ccd2;font-size:13px;padding:6px}
+.add b{font-size:28px;color:var(--acc);line-height:1}
+.note{background:#ff6a1a14;border:1px solid #ff6a1a40;border-radius:12px;padding:12px 14px;font-size:14px;color:#ffd9c4}
+.err{color:var(--bad);font-size:14px}
+/* modal */
+dialog{border:0;padding:0;background:transparent;color:inherit;max-width:100vw;max-height:100vh}
+dialog::backdrop{background:#000d}
+.md{background:var(--bg2);border:1px solid var(--line);border-radius:18px;width:min(560px,94vw);padding:20px;display:grid;gap:14px;max-height:92vh;overflow:auto}
+.ed{width:min(980px,98vw);padding:14px}
+.edc{position:relative;background:#000;border-radius:12px;overflow:hidden;touch-action:none;user-select:none}
+.edc canvas{display:block;width:100%;height:auto;cursor:grab}
+.edc.blur canvas{cursor:crosshair}
+.edt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.edt label{display:flex;align-items:center;gap:8px;font-size:13px;color:#c9ccd2}
+.edt input[type=range]{width:120px;accent-color:var(--acc)}
+.fs{width:100vw;height:100vh;background:#000;display:grid;grid-template-rows:auto 1fr}
+.fs .gs{height:100%}.fs .gs img{aspect-ratio:auto;height:100%;object-fit:contain;cursor:default}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#070708;padding:12px 18px;border-radius:12px;font-weight:700;z-index:200;box-shadow:0 10px 30px #0008;max-width:90vw}
+@media(max-width:640px){table.t.r thead{display:none}table.t.r tr{display:grid;grid-template-columns:72px 1fr auto;gap:4px 10px;padding:10px;border-bottom:1px solid var(--line)}table.t.r td{border:0;padding:0}table.t.r td:first-child{grid-row:span 3}table.t.r td.x{font-size:12px;color:var(--mut)}}
+table.t{width:100%;border-collapse:collapse;font-size:14px}table.t td,table.t th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+.mini{width:64px;height:48px;object-fit:cover;border-radius:6px;background:#15161a}
+.sw{display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer}
+.sw input{accent-color:var(--acc);width:18px;height:18px}
+.spin{width:22px;height:22px;border:3px solid #ffffff30;border-top-color:var(--acc);border-radius:50%;animation:sp 1s linear infinite;margin:40px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.foot{border-top:1px solid var(--line);padding:24px max(4vw,14px);color:var(--mut);font-size:13px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="logo" href="./">prime motors<i>.</i><small>market</small></a>
+  <a class="l hm" href="#/" data-nav="browse"></a>
+  <a class="l hm" href="#/sell" data-nav="sell"></a>
+  <button class="pill" id="langBtn" type="button"></button>
+  <a class="pill" href="#/me" id="meBtn"></a>
+</nav>
+<main class="wrap" id="app"><div class="spin"></div></main>
+<footer class="foot"><span id="ftL"></span><span id="ftR"></span></footer>
+<dialog id="dlg"></dialog>
+
+<script type="module">
+import{createClient}from'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const CFG=window.SITE_CFG||{};
+const sb=createClient(CFG.url,CFG.key);
+const OWNER_WA='971563867796';
+const $=s=>document.querySelector(s);
+const app=$('#app'),dlg=$('#dlg');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let LANG=(()=>{try{return localStorage.getItem('pm_lang')||'en'}catch(e){return 'en'}})();
+const T=(e,a)=>LANG==='ar'?a:e;
+const fmt=n=>Number(n||0).toLocaleString('en-US');
+const AED=n=>`<span class="num">AED ${fmt(n)}</span>`;
+
+/* ---------- lists ---------- */
+const MAKES=['Toyota','Nissan','Lexus','Mercedes-Benz','BMW','Audi','Porsche','Land Rover','Range Rover','Ford','Chevrolet','GMC','Dodge','Jeep','Cadillac','Lincoln','Hyundai','Kia','Genesis','Mitsubishi','Honda','Mazda','Infiniti','Volkswagen','Volvo','Jaguar','Mini','Tesla','Lamborghini','Ferrari','McLaren','Bentley','Rolls-Royce','Maserati','Aston Martin','MG','Changan','Geely','Jetour','Haval','Chery','Suzuki','Subaru','Peugeot','Renault','Other'];
+const CITIES=[['Dubai','دبي'],['Sharjah','الشارقة'],['Ajman','عجمان'],['Abu Dhabi','أبوظبي'],['Al Ain','العين'],['Ras Al Khaimah','رأس الخيمة'],['Umm Al Quwain','أم القيوين'],['Fujairah','الفجيرة']];
+const BODY=[['SUV','دفع رباعي'],['Sedan','سيدان'],['Coupe','كوبيه'],['Hatchback','هاتشباك'],['Pickup','بيك أب'],['Van','فان'],['Convertible','مكشوفة'],['Classic','كلاسيكية']];
+const FUEL=[['Petrol','بنزين'],['Diesel','ديزل'],['Hybrid','هجين'],['Electric','كهرباء']];
+const GEAR=[['Automatic','أوتوماتيك'],['Manual','يدوي']];
+const SPECS=[['GCC','خليجية'],['American','أمريكية'],['European','أوروبية'],['Japanese','يابانية'],['Other','أخرى']];
+const KIND=[['private','Private seller','بائع خاص'],['dealer','Dealer / showroom','معرض / تاجر'],['supplier','Trader / supplier','تاجر / مورّد']];
+const tr=(list,v)=>{const x=list.find(a=>a[0]===v);return x?T(x[0],x[1]):esc(v||'')};
+const kindName=k=>{const x=KIND.find(a=>a[0]===k);return x?T(x[1],x[2]):''};
+const opts=(list,sel,blank)=>(blank?`<option value="">${blank}</option>`:'')+list.map(a=>{const v=Array.isArray(a)?a[0]:a;const l=!Array.isArray(a)?a:a.length===3?T(a[1],a[2]):T(a[0],a[1]);return `<option value="${esc(v)}"${v===sel?' selected':''}>${esc(l)}</option>`}).join('');
+
+/* ---------- icons ---------- */
+const I={
+ wa:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.4.1.1.1.6-.1 1.2z"/></svg>',
+ call:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>',
+ ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+ fb:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10.4 3.6 10.4 6v2H8v3h2.4v11H14V11h2.6l.4-3z"/></svg>',
+ tt:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.2v12.4a2.6 2.6 0 1 1-1.8-2.5V9.6a5.8 5.8 0 1 0 5 5.8V9.1a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/></svg>',
+ web:'<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-9 9h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>',
+ share:'<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v13M7 8l5-5 5 5"/></svg>'
+};
+
+/* ---------- state ---------- */
+let ME=null,PROF=null,ADMIN=false,RECOVERY=false;
+async function loadMe(){
+  const {data:{session}}=await sb.auth.getSession();
+  ME=session?.user||null;PROF=null;ADMIN=false;
+  if(ME){
+    const {data}=await sb.from('mp_profiles').select('*').eq('id',ME.id).maybeSingle();
+    PROF=data||null;
+    try{const r=await sb.rpc('mp_is_admin');ADMIN=!!r.data}catch(e){}
+  }
+  chrome();
+}
+sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY'){RECOVERY=true;location.hash='#/login'}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT'||ev==='USER_UPDATED')loadMe().then(()=>{if(ev!=='USER_UPDATED')route()})});
+
+function chrome(){
+  document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
+  document.querySelector('[data-nav=browse]').textContent=T('Browse cars','تصفح السيارات');
+  document.querySelector('[data-nav=sell]').textContent=T('Sell your car','بع سيارتك');
+  $('#langBtn').textContent=LANG==='ar'?'English':'عربي';
+  $('#meBtn').textContent=ME?(PROF?T('My account','حسابي'):T('Finish profile','أكمل ملفك')):T('Sign in','تسجيل الدخول');
+  $('#ftL').textContent=T('Prime Motors Market · Sharjah, UAE · Listings are posted by their sellers.','سوق برايم موتورز · الشارقة، الإمارات · الإعلانات منشورة من أصحابها.');
+  $('#ftR').innerHTML=`<a href="./">${T('Prime Motors showroom','معرض برايم موتورز')}</a> · <a href="https://wa.me/${OWNER_WA}" target="_blank" rel="noopener">${T('Contact us','تواصل معنا')}</a>${ADMIN?` · <a href="#/admin">${T('Admin','الإدارة')}</a>`:''}`;
+  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',('#/'+(a.dataset.nav==='browse'?'':a.dataset.nav))===(location.hash||'#/')));
+}
+$('#langBtn').onclick=()=>{LANG=LANG==='ar'?'en':'ar';try{localStorage.setItem('pm_lang',LANG)}catch(e){}chrome();route()};
+
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),2800)}
+const starsHTML=(r,n)=>{r=Number(r||0);let s='';for(let i=1;i<=5;i++)s+=i<=Math.round(r)?'★':'<span class="e">★</span>';return `<span class="stars" aria-label="${r} / 5">${s}</span>${n!=null?` <span class="muted small num">${r?r.toFixed(1):'–'} (${n})</span>`:''}`};
+const initials=n=>esc((n||'?').trim().charAt(0).toUpperCase());
+const avatar=(p,big)=>p?.avatar?`<img class="av${big?' l':''}" src="${esc(p.avatar)}" alt="">`:`<div class="av${big?' l':''}">${initials(p?.business||p?.name)}</div>`;
+const sname=p=>esc(p?.business||p?.name||'');
+const vbadge=p=>p?.verified?`<span class="vf" title="${T('Verified seller','بائع موثّق')}">✓</span>`:'';
+const digits=s=>{let d=String(s||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.length===10&&d.startsWith('05'))d='971'+d.slice(1);if(d.length===9&&d.startsWith('5'))d='971'+d;return d};
+const safeUrl=(u,base)=>{u=String(u||'').trim();if(!u)return'';if(!/^https?:\/\//i.test(u))u=base?base+u.replace(/^@/,''):'https://'+u;try{const x=new URL(u);return x.protocol==='https:'||x.protocol==='http:'?x.href:''}catch(e){return''}};
+const since=d=>new Date(d).toLocaleDateString(LANG==='ar'?'ar-AE':'en-GB',{month:'short',year:'numeric'});
+const ago=d=>{const s=(Date.now()-new Date(d))/1000;if(s<3600)return T(`${Math.max(1,Math.round(s/60))} min ago`,`قبل ${Math.max(1,Math.round(s/60))} دقيقة`);if(s<86400)return T(`${Math.round(s/3600)} h ago`,`قبل ${Math.round(s/3600)} ساعة`);const dd=Math.round(s/86400);return dd<60?T(`${dd} d ago`,`قبل ${dd} يوم`):since(d)};
+const title=l=>`${esc(l.year)} ${esc(l.make)} ${esc(l.model)}`;
+
+async function statsFor(ids){
+  ids=[...new Set(ids)].filter(Boolean);if(!ids.length)return{};
+  const {data}=await sb.from('mp_seller_stats').select('*').in('seller_id',ids);
+  const m={};(data||[]).forEach(r=>m[r.seller_id]=r);return m;
+}
+
+/* ---------- router ---------- */
+window.addEventListener('hashchange',route);
+async function route(){
+  chrome();document.body.classList.remove('hasbar');window.scrollTo(0,0);
+  const [p,id]=(location.hash.replace(/^#\/?/,'')||'').split('/');
+  try{
+    if(!p)return await browse();
+    if(p==='car'&&id)return await carPage(id);
+    if(p==='seller'&&id)return await sellerPage(id);
+    if(p==='sell')return await sellPage(id||null);
+    if(p==='login')return await loginPage();
+    if(p==='me')return await mePage();
+    if(p==='admin')return await adminPage();
+    browse();
+  }catch(e){console.error(e);app.innerHTML=`<div class="empty"><p class="err">${T('Something went wrong. Please reload the page.','حدث خطأ. أعد تحميل الصفحة.')}</p></div>`}
+}
+
+/* ---------- browse ---------- */
+let F={q:'',make:'',city:'',body:'',max:'',sort:'new',kind:''};
+const PAGE=24;
+async function browse(){
+  app.innerHTML=`
+  <section class="hero">
+    <h1 class="dsp">${T('Buy and sell <em>used cars</em> in the UAE.','اشترِ وبع <em>السيارات المستعملة</em> في الإمارات.')}</h1>
+    <p>${T('Private sellers, dealers and traders list their own cars here. Every seller has a public profile with cars listed, cars sold and star reviews from buyers. Contact sellers directly on WhatsApp or phone.','البائعون والمعارض والتجار ينشرون سياراتهم هنا. لكل بائع ملف عام يعرض السيارات المعروضة والمباعة وتقييمات المشترين. تواصل مع البائع مباشرة عبر واتساب أو الهاتف.')}</p>
+    <div class="row"><a class="btn" href="#/sell">${T('List your car','أضف سيارتك')}</a><a class="btn gh" href="#/me">${ME?T('My listings','إعلاناتي'):T('Sign in','تسجيل الدخول')}</a></div>
+    <div class="kpis" id="kpis"></div>
+  </section>
+  <div class="filters">
+    <input class="f q" id="fq" type="search" placeholder="${T('Search make or model','ابحث بالماركة أو الموديل')}" value="${esc(F.q)}">
+    <select class="f" id="fmake">${opts(MAKES,F.make,T('All makes','كل الماركات'))}</select>
+    <select class="f" id="fcity">${opts(CITIES,F.city,T('All emirates','كل الإمارات'))}</select>
+    <select class="f" id="fbody">${opts(BODY,F.body,T('Any body','أي نوع'))}</select>
+    <select class="f" id="fmax">${opts([['20000','≤ 20,000'],['40000','≤ 40,000'],['70000','≤ 70,000'],['100000','≤ 100,000'],['150000','≤ 150,000'],['250000','≤ 250,000'],['500000','≤ 500,000']].map(a=>[a[0],'Up to AED '+fmt(a[0]),'حتى '+fmt(a[0])+' درهم']),F.max,T('Any price','أي سعر'))}</select>
+    <select class="f" id="fsort">${opts([['new','Newest','الأحدث'],['low','Price: low to high','السعر: من الأقل'],['high','Price: high to low','السعر: من الأعلى'],['km','Lowest km','أقل كيلومترات'],['year','Newest year','أحدث سنة']],F.sort)}</select>
+  </div>
+  <div class="row small muted" style="margin:-6px 0 14px"><span>${T('Seller type','نوع البائع')}:</span><div class="seg" id="fkind">${[['',T('All','الكل')],...KIND.map(k=>[k[0],T(k[1],k[2])])].map(k=>`<button type="button" data-k="${k[0]}" class="${F.kind===k[0]?'on':''}">${esc(k[1])}</button>`).join('')}</div></div>
+  <div class="grid" id="grid"></div>
+  <div class="row" style="justify-content:center;margin-top:20px"><button class="btn gh" id="more" hidden>${T('Load more','عرض المزيد')}</button></div>`;
+  let t;$('#fq').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{F.q=e.target.value;load(true)},350)};
+  [['fmake','make'],['fcity','city'],['fbody','body'],['fmax','max'],['fsort','sort']].forEach(([i,k])=>$('#'+i).onchange=e=>{F[k]=e.target.value;load(true)});
+  $('#fkind').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.kind=b.dataset.k;[...$('#fkind').children].forEach(x=>x.classList.toggle('on',x===b));load(true)};
+  let off=0;
+  async function load(reset){
+    if(reset){off=0;$('#grid').innerHTML='<div class="spin"></div>'}
+    let q=sb.from('mp_listings').select('id,make,model,year,km,price,city,body,photos,status,featured,created_at,seller_id,mp_profiles!inner(name,business,kind,verified,avatar)').eq('status','active');
+    const s=F.q.replace(/[^\p{L}\p{N} \-]/gu,'').trim();
+    if(s)q=q.or(`make.ilike.%${s}%,model.ilike.%${s}%`);
+    if(F.make)q=q.eq('make',F.make);if(F.city)q=q.eq('city',F.city);if(F.body)q=q.eq('body',F.body);if(F.max)q=q.lte('price',+F.max);
+    if(F.kind)q=q.eq('mp_profiles.kind',F.kind);
+    q=q.order('featured',{ascending:false});
+    q=F.sort==='low'?q.order('price'):F.sort==='high'?q.order('price',{ascending:false}):F.sort==='km'?q.order('km'):F.sort==='year'?q.order('year',{ascending:false}):q.order('created_at',{ascending:false});
+    const {data,error}=await q.range(off,off+PAGE-1);
+    if(reset)$('#grid').innerHTML='';
+    if(error){$('#grid').innerHTML=`<p class="err">${esc(error.message)}</p>`;return}
+    const st=await statsFor(data.map(d=>d.seller_id));
+    $('#grid').insertAdjacentHTML('beforeend',data.map(l=>cardHTML(l,l.mp_profiles,st[l.seller_id])).join(''));
+    off+=data.length;$('#more').hidden=data.length<PAGE;
+    if(reset&&!data.length)$('#grid').innerHTML=`<div class="empty card" style="grid-column:1/-1"><h2 class="dsp" style="font-size:32px">${T('No cars match yet','لا توجد سيارات مطابقة بعد')}</h2><p class="muted">${T('Change the filters, or be the first to list a car.','غيّر الفلاتر أو كن أول من يضيف سيارة.')}</p><a class="btn" href="#/sell">${T('List your car','أضف سيارتك')}</a></div>`;
+  }
+  $('#more').onclick=()=>load(false);
+  load(true);
+  // counts
+  Promise.all([
+    sb.from('mp_listings').select('id',{count:'exact',head:true}).eq('status','active'),
+    sb.from('mp_listings').select('id',{count:'exact',head:true}).eq('status','sold'),
+    sb.from('mp_profiles').select('id',{count:'exact',head:true})
+  ]).then(([a,b,c])=>{const k=$('#kpis');if(k)k.innerHTML=`<div><b class="num">${fmt(a.count)}</b><span>${T('Cars for sale','سيارات للبيع')}</span></div><div><b class="num">${fmt(b.count)}</b><span>${T('Cars sold','سيارات مباعة')}</span></div><div><b class="num">${fmt(c.count)}</b><span>${T('Sellers','بائعون')}</span></div>`});
+}
+function cardHTML(l,p,st){
+  const img=l.photos?.[0];
+  return `<a class="cc" href="#/car/${l.id}">
+    <div class="im">${img?`<img src="${esc(img)}" alt="${title(l)}" loading="lazy">`:''}
+      ${l.status==='sold'?`<span class="tag s">${T('Sold','مباعة')}</span>`:l.featured?`<span class="tag f">${T('Featured','مميّز')}</span>`:''}
+      ${l.photos?.length>1?`<span class="cnt num">📷 ${l.photos.length}</span>`:''}</div>
+    <div class="bd"><div class="pr">${AED(l.price)}</div><div class="tt">${title(l)}</div>
+      <div class="mt"><span class="num">${fmt(l.km)} km</span> · ${tr(CITIES,l.city)} · ${ago(l.created_at)}</div>
+      ${p?`<div class="sl">${vbadge(p)}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${sname(p)}</span><span class="sp"></span>${st?.reviews?starsHTML(st.rating,st.reviews):`<span class="muted small">${kindName(p.kind)}</span>`}</div>`:''}
+    </div></a>`;
+}
+
+/* ---------- car page ---------- */
+async function carPage(id){
+  app.innerHTML='<div class="spin"></div>';
+  const {data:l,error}=await sb.from('mp_listings').select('*,mp_profiles(*)').eq('id',id).maybeSingle();
+  if(error||!l){app.innerHTML=`<div class="empty"><h2 class="dsp" style="font-size:36px">${T('This car is no longer listed','هذه السيارة لم تعد معروضة')}</h2><a class="btn" href="#/">${T('Browse cars','تصفح السيارات')}</a></div>`;return}
+  const p=l.mp_profiles,mine=ME&&ME.id===l.seller_id;
+  document.title=`${l.year} ${l.make} ${l.model} · AED ${fmt(l.price)} · Prime Motors Market`;
+  if(!mine){const k='pmv_'+id;let seen=false;try{seen=sessionStorage.getItem(k)}catch(e){}if(!seen){sb.rpc('mp_bump',{lid:id,what:'view'}).then(()=>{},()=>{});try{sessionStorage.setItem(k,1)}catch(e){}}}
+  const st=(await statsFor([l.seller_id]))[l.seller_id]||{};
+  const ph=l.photos?.length?l.photos:[];
+  const link=location.href.split('#')[0]+'#/car/'+l.id;
+  const waNum=digits(p.whatsapp||p.phone),tel=digits(p.phone||p.whatsapp);
+  const waMsg=T(`Hi, I saw your ${l.year} ${l.make} ${l.model} for AED ${fmt(l.price)} on Prime Motors Market. Is it still available?\n${link}`,`مرحباً، رأيت سيارتك ${l.make} ${l.model} ${l.year} بسعر ${fmt(l.price)} درهم على سوق برايم موتورز. هل ما زالت متوفرة؟\n${link}`);
+  const spec=[[T('Year','السنة'),`<span class="num">${l.year}</span>`],[T('Kilometres','الكيلومترات'),`<span class="num">${fmt(l.km)} km</span>`],[T('Body','الهيكل'),tr(BODY,l.body)],[T('Fuel','الوقود'),tr(FUEL,l.fuel)],[T('Gearbox','ناقل الحركة'),tr(GEAR,l.gearbox)],[T('Specs','المواصفات'),tr(SPECS,l.specs)],[T('Colour','اللون'),esc(l.color||'–')],[T('Location','الموقع'),tr(CITIES,l.city)]];
+  app.innerHTML=`
+  <p class="small muted" style="margin:0 0 12px"><a href="#/">${T('All cars','كل السيارات')}</a> / ${esc(l.make)}</p>
+  ${l.status!=='active'?`<div class="note" style="margin-bottom:14px">${l.status==='sold'?T('This car has been sold.','تم بيع هذه السيارة.'):T('This listing is hidden. Only you can see it.','هذا الإعلان مخفي. أنت فقط تراه.')}${l.hidden_by_admin?' '+T('Hidden by the site team.','أخفاه فريق الموقع.'):''}</div>`:''}
+  <div class="cp">
+    <div>
+      <div class="gal">${ph.length?`<div class="gs" id="gs">${ph.map((u,i)=>`<img src="${esc(u)}" alt="${title(l)} ${i+1}" ${i?'loading="lazy"':''} data-i="${i}">`).join('')}</div>${ph.length>1?'<button class="ga p" id="gp" aria-label="Previous">‹</button><button class="ga n" id="gn" aria-label="Next">›</button>':''}`:`<div style="aspect-ratio:4/3;display:grid;place-items:center" class="muted">${T('No photos','لا توجد صور')}</div>`}</div>
+      ${ph.length>1?`<div class="thumbs" id="th">${ph.map((u,i)=>`<img src="${esc(u)}" data-i="${i}" class="${i?'':'on'}" alt="" loading="lazy">`).join('')}</div>`:''}
+      <h1 class="dsp ttl" style="font-size:clamp(30px,5vw,52px);margin:16px 0 4px">${title(l)}</h1>
+      <p class="muted" style="margin:0">${tr(CITIES,l.city)} · ${T('Listed','نُشر')} ${ago(l.created_at)} · <span class="num">${fmt(l.views)}</span> ${T('views','مشاهدة')}</p>
+      <div class="specs">${spec.map(s=>`<div><span>${s[0]}</span><b>${s[1]||'–'}</b></div>`).join('')}</div>
+      ${l.description?`<h3 style="margin:22px 0 8px">${T('About this car','عن السيارة')}</h3><p class="desc ttl">${esc(l.description)}</p>`:''}
+    </div>
+    <aside class="side">
+      <div class="card box">
+        <div class="price">${AED(l.price)}</div>
+        ${l.status==='active'&&!mine?`<div style="display:grid;gap:8px;margin-top:12px">
+          ${waNum?`<a class="btn g" id="cwa" href="https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener">${I.wa}${T('WhatsApp seller','راسل البائع واتساب')}</a>`:''}
+          ${tel?`<a class="btn w" id="ccall" href="tel:+${tel}">${I.call}${T('Call','اتصل')} <span class="num">+${tel}</span></a>`:''}
+        </div>`:''}
+        <div class="row" style="margin-top:10px"><button class="pill" id="shr">${I.share}${T('Share','مشاركة')}</button>${!mine?`<button class="pill" id="rep">${T('Report','إبلاغ')}</button>`:''}</div>
+        ${!mine?`<p class="small muted" style="margin:12px 0 0">${T('Meet in a public place, check the car and its papers, and never pay a deposit before you see the car.','قابل البائع في مكان عام، افحص السيارة وأوراقها، ولا تدفع عربوناً قبل رؤية السيارة.')}</p>`:''}
+      </div>
+      ${mine||ADMIN?`<div class="card box" style="display:grid;gap:10px">
+        <b>${mine?T('Your listing','إعلانك'):T('Admin','الإدارة')}</b>
+        <div class="st3"><div><b class="num">${fmt(l.views)}</b><span>${T('Views','مشاهدات')}</span></div><div><b class="num">${fmt(l.wa_clicks)}</b><span>WhatsApp</span></div><div><b class="num">${fmt(l.call_clicks)}</b><span>${T('Calls','اتصالات')}</span></div></div>
+        ${mine?`<div class="row"><a class="btn gh" href="#/sell/${l.id}">${T('Edit','تعديل')}</a>
+          ${l.status==='active'?`<button class="btn w" data-st="sold">${T('Mark as sold','تحديد كمباعة')}</button><button class="btn gh" data-st="hidden">${T('Hide','إخفاء')}</button>`:`<button class="btn" data-st="active">${T('Show again','إظهار مجدداً')}</button>`}
+          <button class="btn red" id="del">${T('Delete','حذف')}</button></div>`:''}
+        ${ADMIN?`<div class="row"><label class="sw"><input type="checkbox" id="afeat" ${l.featured?'checked':''}>${T('Featured','مميّز')}</label><label class="sw"><input type="checkbox" id="ahide" ${l.hidden_by_admin?'checked':''}>${T('Hide from site','إخفاء من الموقع')}</label>${!mine?`<button class="btn red" id="del">${T('Delete','حذف')}</button>`:''}</div>`:''}
+      </div>`:''}
+      <div class="card box">
+        <a href="#/seller/${p.id}" style="text-decoration:none;display:flex;gap:12px;align-items:center">${avatar(p)}<div><div style="font-weight:800;display:flex;gap:6px;align-items:center">${sname(p)} ${vbadge(p)}</div><div class="small muted">${kindName(p.kind)}${p.city?' · '+tr(CITIES,p.city):''}</div><div>${starsHTML(st.rating,st.reviews||0)}</div></div></a>
+        <div class="st3"><div><b class="num">${fmt(st.listed)}</b><span>${T('Listed','معروضة')}</span></div><div><b class="num">${fmt(st.sold)}</b><span>${T('Sold','مباعة')}</span></div><div><b class="num">${fmt(st.active)}</b><span>${T('For sale','للبيع')}</span></div></div>
+        <p class="small muted" style="margin:10px 0">${T('Member since','عضو منذ')} ${since(p.created_at)}</p>
+        ${socHTML(p)}
+        <a class="btn gh" style="width:100%;margin-top:10px" href="#/seller/${p.id}">${T('See profile and reviews','الملف والتقييمات')}</a>
+      </div>
+    </aside>
+  </div>
+  <section id="moreSeller"></section>
+  ${l.status==='active'&&!mine&&(waNum||tel)?`<div class="mbar"><div class="price">${AED(l.price)}</div>${waNum?`<a class="btn g" data-b="wa" href="https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener">${I.wa}WhatsApp</a>`:''}${tel?`<a class="btn w" data-b="call" href="tel:+${tel}" aria-label="${T('Call','اتصل')}">${I.call}</a>`:''}</div>`:''}`;
+  document.body.classList.toggle('hasbar',!!document.querySelector('.mbar'));
+  document.querySelectorAll('.mbar [data-b]').forEach(a=>a.onclick=()=>sb.rpc('mp_bump',{lid:id,what:a.dataset.b}).then(()=>{},()=>{}));
+  // gallery
+  const gs=$('#gs');
+  if(gs){
+    const go=d=>{const w=gs.clientWidth,i=Math.round(Math.abs(gs.scrollLeft)/w)+d;const dir=document.dir==='rtl'?-1:1;gs.scrollTo({left:dir*Math.max(0,Math.min(ph.length-1,i))*w,behavior:'smooth'})};
+    $('#gp')&&($('#gp').onclick=()=>go(-1));$('#gn')&&($('#gn').onclick=()=>go(1));
+    gs.addEventListener('scroll',()=>{const i=Math.round(Math.abs(gs.scrollLeft)/gs.clientWidth);document.querySelectorAll('#th img').forEach(t=>t.classList.toggle('on',+t.dataset.i===i))},{passive:true});
+    $('#th')&&($('#th').onclick=e=>{const t=e.target.closest('img');if(t){const dir=document.dir==='rtl'?-1:1;gs.scrollTo({left:dir*+t.dataset.i*gs.clientWidth,behavior:'smooth'})}});
+    gs.onclick=e=>{const t=e.target.closest('img');if(t)fullscreen(ph,+t.dataset.i)};
+  }
+  $('#cwa')&&($('#cwa').onclick=()=>sb.rpc('mp_bump',{lid:id,what:'wa'}).then(()=>{},()=>{}));
+  $('#ccall')&&($('#ccall').onclick=()=>sb.rpc('mp_bump',{lid:id,what:'call'}).then(()=>{},()=>{}));
+  $('#shr').onclick=async()=>{try{if(navigator.share){await navigator.share({title:document.title,url:link});return}}catch(e){return}try{await navigator.clipboard.writeText(link);toast(T('Link copied','تم نسخ الرابط'))}catch(e){prompt('',link)}};
+  $('#rep')&&($('#rep').onclick=()=>reportDlg(l));
+  document.querySelectorAll('[data-st]').forEach(b=>b.onclick=async()=>{const {error}=await sb.from('mp_listings').update({status:b.dataset.st}).eq('id',id);if(error)return toast(error.message);toast(T('Saved','تم الحفظ'));carPage(id)});
+  $('#del')&&($('#del').onclick=async()=>{if(!confirm(T('Delete this listing? This cannot be undone.','حذف هذا الإعلان؟ لا يمكن التراجع.')))return;await removePhotos(l.photos);const {error}=await sb.from('mp_listings').delete().eq('id',id);if(error)return toast(error.message);toast(T('Deleted','تم الحذف'));location.hash='#/me'});
+  $('#afeat')&&($('#afeat').onchange=async e=>{const {error}=await sb.from('mp_listings').update({featured:e.target.checked}).eq('id',id);toast(error?error.message:T('Saved','تم الحفظ'))});
+  $('#ahide')&&($('#ahide').onchange=async e=>{const {error}=await sb.from('mp_listings').update({hidden_by_admin:e.target.checked}).eq('id',id);toast(error?error.message:T('Saved','تم الحفظ'))});
+  // more from seller
+  const {data:more}=await sb.from('mp_listings').select('id,make,model,year,km,price,city,photos,status,featured,created_at,seller_id').eq('seller_id',l.seller_id).eq('status','active').neq('id',id).order('created_at',{ascending:false}).limit(8);
+  if(more?.length)$('#moreSeller').innerHTML=`<h2 class="dsp" style="font-size:32px;margin:34px 0 14px">${T('More from this seller','المزيد من هذا البائع')}</h2><div class="grid">${more.map(m=>cardHTML(m)).join('')}</div>`;
+}
+function socHTML(p){
+  const a=[];const wa=digits(p.whatsapp),ph=digits(p.phone);
+  if(wa)a.push(`<a href="https://wa.me/${wa}" target="_blank" rel="noopener" aria-label="WhatsApp">${I.wa}</a>`);
+  if(ph)a.push(`<a href="tel:+${ph}" aria-label="${T('Call','اتصل')}">${I.call}</a>`);
+  const ig=safeUrl(p.instagram,'https://instagram.com/'),fb=safeUrl(p.facebook,'https://facebook.com/'),tt=safeUrl(p.tiktok,'https://www.tiktok.com/@'),web=safeUrl(p.website);
+  if(ig)a.push(`<a href="${esc(ig)}" target="_blank" rel="noopener nofollow" aria-label="Instagram">${I.ig}</a>`);
+  if(fb)a.push(`<a href="${esc(fb)}" target="_blank" rel="noopener nofollow" aria-label="Facebook">${I.fb}</a>`);
+  if(tt)a.push(`<a href="${esc(tt)}" target="_blank" rel="noopener nofollow" aria-label="TikTok">${I.tt}</a>`);
+  if(web)a.push(`<a href="${esc(web)}" target="_blank" rel="noopener nofollow" aria-label="Website">${I.web}</a>`);
+  return a.length?`<div class="soc">${a.join('')}</div>`:'';
+}
+function fullscreen(ph,i){
+  dlg.innerHTML=`<div class="fs"><div class="row" style="padding:10px;justify-content:space-between"><span class="num muted" id="fsn"></span><button class="pill" id="fsx">✕ ${T('Close','إغلاق')}</button></div><div class="gs" id="fsg">${ph.map(u=>`<img src="${esc(u)}" alt="">`).join('')}</div></div>`;
+  dlg.showModal();const g=$('#fsg');requestAnimationFrame(()=>{g.scrollLeft=(document.dir==='rtl'?-1:1)*i*g.clientWidth});
+  const upd=()=>$('#fsn').textContent=`${Math.round(Math.abs(g.scrollLeft)/g.clientWidth)+1} / ${ph.length}`;upd();g.addEventListener('scroll',upd,{passive:true});
+  $('#fsx').onclick=()=>dlg.close();
+}
+function needLogin(msg){toast(msg||T('Please sign in first','سجّل الدخول أولاً'));try{sessionStorage.setItem('pm_back',location.hash)}catch(e){}location.hash='#/login'}
+function reportDlg(l){
+  if(!ME)return needLogin();if(!PROF){location.hash='#/me';return}
+  dlg.innerHTML=`<form class="md" method="dialog" id="rf"><h3>${T('Report this listing','الإبلاغ عن الإعلان')}</h3><textarea class="f" id="rr" required minlength="3" maxlength="500" placeholder="${T('What is wrong? For example: fake photos, wrong price, scam, already sold.','ما المشكلة؟ مثلاً: صور غير حقيقية، سعر خاطئ، احتيال، بيعت.')}"></textarea><div class="row"><button class="btn" type="submit">${T('Send report','إرسال البلاغ')}</button><button class="btn gh" type="button" id="rc">${T('Cancel','إلغاء')}</button></div></form>`;
+  dlg.showModal();$('#rc').onclick=()=>dlg.close();
+  $('#rf').onsubmit=async e=>{e.preventDefault();const {error}=await sb.from('mp_reports').insert({listing_id:l.id,seller_id:l.seller_id,reporter_id:ME.id,reason:$('#rr').value.trim()});dlg.close();toast(error?error.message:T('Thank you. The site team will check it.','شكراً. سيراجع فريق الموقع البلاغ.'))};
+}
+
+/* ---------- seller page ---------- */
+async function sellerPage(id){
+  app.innerHTML='<div class="spin"></div>';
+  const [{data:p},{data:ls},{data:rv},sts]=await Promise.all([
+    sb.from('mp_profiles').select('*').eq('id',id).maybeSingle(),
+    sb.from('mp_listings').select('id,make,model,year,km,price,city,photos,status,featured,created_at,seller_id').eq('seller_id',id).in('status',['active','sold']).order('created_at',{ascending:false}).limit(200),
+    sb.from('mp_reviews').select('*,reviewer:mp_profiles!mp_reviews_reviewer_id_fkey(id,name,business,avatar,verified),listing:mp_listings(id,make,model,year)').eq('seller_id',id).order('created_at',{ascending:false}).limit(200),
+    statsFor([id])
+  ]);
+  if(!p){app.innerHTML=`<div class="empty"><h2>${T('Seller not found','البائع غير موجود')}</h2></div>`;return}
+  const st=sts[id]||{};const mine=ME&&ME.id===id;
+  document.title=`${p.business||p.name} · Prime Motors Market`;
+  const act=(ls||[]).filter(x=>x.status==='active'),sold=(ls||[]).filter(x=>x.status==='sold');
+  const myRev=ME&&(rv||[]).find(r=>r.reviewer_id===ME.id);
+  const tot=st.reviews||0;
+  app.innerHTML=`
+  <div class="card sh">${avatar(p,true)}<div style="display:grid;gap:6px">
+    <h1 class="dsp" style="font-size:clamp(30px,5vw,48px);display:flex;gap:10px;align-items:center;flex-wrap:wrap">${sname(p)} ${p.verified?`<span class="vf" style="width:24px;height:24px;font-size:14px">✓</span>`:''}</h1>
+    <div class="muted">${kindName(p.kind)}${p.business&&p.name?` · ${esc(p.name)}`:''}${p.city?' · '+tr(CITIES,p.city):''} · ${T('Member since','عضو منذ')} ${since(p.created_at)}</div>
+    <div>${starsHTML(st.rating,tot)}</div>
+    ${p.about?`<p style="margin:4px 0 0;white-space:pre-wrap">${esc(p.about)}</p>`:''}
+    <div class="row" style="margin-top:6px">${digits(p.whatsapp||p.phone)?`<a class="btn g" href="https://wa.me/${digits(p.whatsapp||p.phone)}" target="_blank" rel="noopener">${I.wa}WhatsApp</a>`:''}${socHTML(p)}${mine?`<a class="btn gh" href="#/me">${T('Edit profile','تعديل الملف')}</a>`:''}${ADMIN?`<label class="sw"><input type="checkbox" id="aver" ${p.verified?'checked':''}>${T('Verified','موثّق')}</label><label class="sw"><input type="checkbox" id="aban" ${p.banned?'checked':''}>${T('Blocked','محظور')}</label>`:''}</div>
+  </div></div>
+  <div class="cp" style="margin-top:18px">
+    <div>
+      <div class="st3" style="margin:0"><div><b class="num">${fmt(st.listed)}</b><span>${T('Cars listed','سيارات معروضة')}</span></div><div><b class="num">${fmt(st.sold)}</b><span>${T('Cars sold','سيارات مباعة')}</span></div><div><b class="num">${fmt(st.active)}</b><span>${T('For sale now','للبيع الآن')}</span></div></div>
+      <div class="tabs" id="tb"><button class="on" data-t="a">${T('For sale','للبيع')} <span class="num">(${act.length})</span></button><button data-t="s">${T('Sold','مباعة')} <span class="num">(${sold.length})</span></button></div>
+      <div class="grid" id="sg"></div>
+    </div>
+    <aside class="side">
+      <div class="card box">
+        <h3>${T('Reviews','التقييمات')}</h3>
+        <div style="display:flex;gap:14px;align-items:center;margin:10px 0 14px"><b class="num" style="font-size:44px;font-stretch:75%;font-weight:900">${st.rating?Number(st.rating).toFixed(1):'–'}</b><div>${starsHTML(st.rating)}<div class="small muted">${fmt(tot)} ${T('reviews','تقييم')}</div></div></div>
+        <div class="bars">${[5,4,3,2,1].map(n=>{const c=+st['s'+n]||0;return `<div><span class="num">${n}★</span><i><u style="width:${tot?c/tot*100:0}%"></u></i><span class="num muted">${c}</span></div>`}).join('')}</div>
+        <div class="small muted" style="margin-top:10px"><span class="num">${fmt((+st.s5||0)+(+st.s4||0))}</span> ${T('good','جيد')} · <span class="num">${fmt(+st.s3||0)}</span> ${T('average','متوسط')} · <span class="num">${fmt((+st.s2||0)+(+st.s1||0))}</span> ${T('bad','سيئ')}</div>
+        ${!mine?`<div id="rvf" style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px"></div>`:''}
+        <div id="rvl" style="margin-top:8px"></div>
+      </div>
+    </aside>
+  </div>`;
+  const showTab=t=>{const arr=t==='s'?sold:act;$('#sg').innerHTML=arr.length?arr.map(x=>cardHTML(x)).join(''):`<p class="muted">${t==='s'?T('No sold cars yet.','لا توجد سيارات مباعة بعد.'):T('No cars for sale right now.','لا توجد سيارات للبيع حالياً.')}</p>`};
+  showTab('a');$('#tb').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('#tb').children].forEach(x=>x.classList.toggle('on',x===b));showTab(b.dataset.t)};
+  $('#aver')&&($('#aver').onchange=async e=>{const {error}=await sb.from('mp_profiles').update({verified:e.target.checked}).eq('id',id);toast(error?error.message:T('Saved','تم الحفظ'))});
+  $('#aban')&&($('#aban').onchange=async e=>{const {error}=await sb.from('mp_profiles').update({banned:e.target.checked}).eq('id',id);toast(error?error.message:T('Saved','تم الحفظ'))});
+  // review list
+  $('#rvl').innerHTML=(rv||[]).length?(rv||[]).map(r=>`<div class="rv" data-id="${r.id}">
+    <div class="row" style="gap:8px">${starsHTML(r.stars)}<span class="sp"></span><span class="small muted">${ago(r.created_at)}</span></div>
+    <div class="small"><a href="#/seller/${r.reviewer?.id}"><b>${sname(r.reviewer)}</b></a>${r.listing?` · <a class="muted" href="#/car/${r.listing.id}">${title(r.listing)}</a>`:''}</div>
+    ${r.comment?`<div class="ttl" style="white-space:pre-wrap">${esc(r.comment)}</div>`:''}
+    ${r.reply?`<div class="rp"><b class="small">${T('Seller reply','رد البائع')}</b><div style="white-space:pre-wrap">${esc(r.reply)}</div></div>`:''}
+    <div class="row">${mine?`<button class="pill" data-reply="${r.id}">${r.reply?T('Edit reply','تعديل الرد'):T('Reply','رد')}</button>`:''}${ADMIN?`<button class="pill" data-rdel="${r.id}" style="color:var(--bad)">${T('Delete review','حذف التقييم')}</button>`:''}</div>
+  </div>`).join(''):`<p class="muted small">${T('No reviews yet.','لا توجد تقييمات بعد.')}</p>`;
+  $('#rvl').onclick=async e=>{
+    const rb=e.target.closest('[data-reply]'),db=e.target.closest('[data-rdel]');
+    if(rb){const r=rv.find(x=>x.id===rb.dataset.reply);const v=prompt(T('Your reply','ردك'),r.reply||'');if(v==null)return;const {error}=await sb.from('mp_reviews').update({reply:v.trim().slice(0,800)||null}).eq('id',r.id);if(error)return toast(error.message);sellerPage(id)}
+    if(db){if(!confirm(T('Delete this review?','حذف التقييم؟')))return;const {error}=await sb.from('mp_reviews').delete().eq('id',db.dataset.rdel);if(error)return toast(error.message);sellerPage(id)}
+  };
+  // review form
+  const rvf=$('#rvf');
+  if(rvf){
+    if(!ME){rvf.innerHTML=`<p class="small muted">${T('Bought from this seller? Sign in to leave a review.','اشتريت من هذا البائع؟ سجّل الدخول لترك تقييم.')}</p><button class="btn gh" id="rvlog">${T('Sign in to review','سجّل للتقييم')}</button>`;$('#rvlog').onclick=()=>needLogin(T('Sign in to leave a review','سجّل الدخول لترك تقييم'));}
+    else if(!PROF){rvf.innerHTML=`<a class="btn gh" href="#/me">${T('Finish your profile to review','أكمل ملفك للتقييم')}</a>`}
+    else{
+      let s=myRev?.stars||0;
+      rvf.innerHTML=`<b>${myRev?T('Your review','تقييمك'):T('Write a review','اكتب تقييماً')}</b>
+        <div class="starpick" id="spk" role="radiogroup">${[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-label="${n}">★</button>`).join('')}</div>
+        <select class="f" id="rvcar" style="margin-bottom:8px"><option value="">${T('Which car? (optional)','أي سيارة؟ (اختياري)')}</option>${(ls||[]).map(x=>`<option value="${x.id}" ${myRev?.listing_id===x.id?'selected':''}>${title(x)}</option>`).join('')}</select>
+        <textarea class="f" id="rvc" maxlength="800" placeholder="${T('How was the deal? Was the car as described?','كيف كانت الصفقة؟ هل كانت السيارة كما وُصفت؟')}">${esc(myRev?.comment||'')}</textarea>
+        <div class="row" style="margin-top:8px"><button class="btn" id="rvs">${myRev?T('Update review','تحديث التقييم'):T('Post review','نشر التقييم')}</button>${myRev?`<button class="btn red" id="rvd">${T('Delete','حذف')}</button>`:''}</div><p class="err" id="rve"></p>`;
+      const paint=()=>[...$('#spk').children].forEach(b=>b.classList.toggle('on',+b.dataset.n<=s));paint();
+      $('#spk').onclick=e=>{const b=e.target.closest('button');if(b){s=+b.dataset.n;paint()}};
+      $('#rvs').onclick=async()=>{
+        if(!s){$('#rve').textContent=T('Choose 1 to 5 stars.','اختر من 1 إلى 5 نجوم.');return}
+        const row={stars:s,comment:$('#rvc').value.trim()||null,listing_id:$('#rvcar').value||null};
+        const {error}=myRev?await sb.from('mp_reviews').update(row).eq('id',myRev.id):await sb.from('mp_reviews').insert({...row,seller_id:id,reviewer_id:ME.id});
+        if(error){$('#rve').textContent=error.message;return}toast(T('Thank you for your review','شكراً لتقييمك'));sellerPage(id);
+      };
+      $('#rvd')&&($('#rvd').onclick=async()=>{if(!confirm(T('Delete your review?','حذف تقييمك؟')))return;await sb.from('mp_reviews').delete().eq('id',myRev.id);sellerPage(id)});
+    }
+  }
+}
+
+/* ---------- login ---------- */
+function loginPage(){
+  if(RECOVERY){
+    app.innerHTML=`<div class="card box form" style="max-width:440px;margin:30px auto"><h2 class="dsp" style="font-size:34px">${T('Set a new password','كلمة مرور جديدة')}</h2><input class="f" id="np" type="password" minlength="8" autocomplete="new-password" placeholder="${T('New password (8+ characters)','كلمة مرور جديدة (8 أحرف أو أكثر)')}"><button class="btn" id="nps">${T('Save password','حفظ')}</button><p class="err" id="npe"></p></div>`;
+    $('#nps').onclick=async()=>{const {error}=await sb.auth.updateUser({password:$('#np').value});if(error){$('#npe').textContent=error.message;return}RECOVERY=false;toast(T('Password saved','تم الحفظ'));location.hash='#/me'};return;
+  }
+  if(ME){location.hash=PROF?(back()||'#/me'):'#/me';return}
+  let mode='in';
+  const draw=()=>{
+    app.innerHTML=`<div class="card box form" style="max-width:460px;margin:30px auto">
+      <h2 class="dsp" style="font-size:38px">${mode==='up'?T('Create your account','أنشئ حسابك'):mode==='code'?T('Sign in with a code','الدخول برمز'):T('Sign in','تسجيل الدخول')}</h2>
+      <p class="muted" style="margin:0">${T('One free account to sell cars, save your contact details and leave reviews.','حساب مجاني واحد لبيع السيارات وحفظ بيانات التواصل وترك التقييمات.')}</p>
+      <div class="tabs" style="margin:4px 0"><button data-m="in" class="${mode==='in'?'on':''}">${T('Sign in','دخول')}</button><button data-m="up" class="${mode==='up'?'on':''}">${T('New account','حساب جديد')}</button><button data-m="code" class="${mode==='code'?'on':''}">${T('Email code','رمز بالبريد')}</button></div>
+      <input class="f" id="em" type="email" autocomplete="email" placeholder="${T('Email','البريد الإلكتروني')}" required>
+      ${mode!=='code'?`<input class="f" id="pw" type="password" minlength="8" autocomplete="${mode==='up'?'new-password':'current-password'}" placeholder="${T('Password (8+ characters)','كلمة المرور (8 أحرف أو أكثر)')}">`:`<div id="codeBox" hidden><input class="f" id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="${T('Code from the email','الرمز من البريد')}"></div>`}
+      <button class="btn" id="go">${mode==='up'?T('Create account','إنشاء الحساب'):mode==='code'?T('Send me a code','أرسل الرمز'):T('Sign in','دخول')}</button>
+      ${mode==='in'?`<button class="pill" id="fpw" style="justify-self:start">${T('Forgot password?','نسيت كلمة المرور؟')}</button>`:''}
+      <p class="err" id="le"></p><p class="small muted" id="lm"></p></div>`;
+    document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;draw()});
+    const redirect=location.href.split('#')[0];
+    let sent=false;
+    $('#go').onclick=async()=>{
+      const em=$('#em').value.trim();$('#le').textContent='';$('#go').disabled=true;
+      try{
+        if(mode==='in'){const {error}=await sb.auth.signInWithPassword({email:em,password:$('#pw').value});if(error)throw error}
+        else if(mode==='up'){const {data,error}=await sb.auth.signUp({email:em,password:$('#pw').value,options:{emailRedirectTo:redirect+'#/me'}});if(error)throw error;if(!data.session){$('#lm').textContent=T('Check your email and open the link to confirm your account, then sign in.','افتح بريدك واضغط رابط التأكيد ثم سجّل الدخول.')}}
+        else if(!sent){const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:redirect+'#/me'}});if(error)throw error;sent=true;$('#codeBox').hidden=false;$('#go').textContent=T('Sign in','دخول');$('#lm').textContent=T('We sent an email. Type the code, or open the link in the email.','أرسلنا بريداً. اكتب الرمز أو افتح الرابط.')}
+        else{const {error}=await sb.auth.verifyOtp({email:em,token:$('#otp').value.trim(),type:'email'});if(error)throw error}
+      }catch(e){$('#le').textContent=e.message||String(e)}
+      $('#go').disabled=false;
+    };
+    $('#fpw')&&($('#fpw').onclick=async()=>{const em=$('#em').value.trim();if(!em){$('#le').textContent=T('Type your email first.','اكتب بريدك أولاً.');return}const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:redirect+'#/login'});$('#lm').textContent=error?error.message:T('Check your email for the reset link.','تحقق من بريدك لرابط إعادة التعيين.')});
+  };
+  draw();
+}
+function back(){let b='';try{b=sessionStorage.getItem('pm_back')||'';sessionStorage.removeItem('pm_back')}catch(e){}return b}
+
+/* ---------- my account ---------- */
+async function mePage(){
+  if(!ME)return needLogin();
+  const p=PROF||{name:'',kind:'private'};
+  let kind=p.kind||'private',avatarBlob=null;
+  app.innerHTML=`
+  <div class="row" style="margin-bottom:16px"><h1 class="dsp" style="font-size:clamp(34px,6vw,56px)">${PROF?T('My account','حسابي'):T('Your seller profile','ملف البائع')}</h1><span class="sp"></span>${PROF?`<a class="btn" href="#/sell">${T('List a car','أضف سيارة')}</a><a class="btn gh" href="#/seller/${ME.id}">${T('View public profile','عرض الملف العام')}</a>`:''}<button class="btn gh" id="out">${T('Sign out','خروج')}</button></div>
+  ${!PROF?`<div class="note" style="margin-bottom:16px">${T('Add your name and contact number. Buyers see these on your cars and your profile.','أضف اسمك ورقم التواصل. يظهران للمشترين على سياراتك وملفك.')}</div>`:''}
+  <div id="mine"></div>
+  <form class="form card box" id="pf" style="margin-top:20px">
+    <h2 style="font-size:22px">${T('Profile and contact','الملف والتواصل')}</h2>
+    <div class="row"><div id="avp">${avatar(p,true)}</div><label class="btn gh" style="cursor:pointer">${T('Change photo or logo','تغيير الصورة أو الشعار')}<input type="file" accept="image/*" id="avf" hidden></label></div>
+    <div><div class="small muted" style="margin-bottom:6px">${T('I am a','أنا')}</div><div class="seg" id="kd">${KIND.map(k=>`<button type="button" data-k="${k[0]}" class="${kind===k[0]?'on':''}">${T(k[1],k[2])}</button>`).join('')}</div></div>
+    <div class="g2"><label class="lb"><b>${T('Your name','اسمك')} *</b><input class="f" id="pn" required minlength="2" maxlength="60" value="${esc(p.name)}"></label>
+    <label class="lb"><b>${T('Business / showroom name','اسم المعرض / الشركة')}</b><input class="f" id="pb" maxlength="80" value="${esc(p.business)}" placeholder="${T('Optional','اختياري')}"></label></div>
+    <div class="g3"><label class="lb"><b>WhatsApp *</b><input class="f num" id="pw" inputmode="tel" required maxlength="20" value="${esc(p.whatsapp)}" placeholder="05X XXX XXXX"></label>
+    <label class="lb"><b>${T('Phone','الهاتف')}</b><input class="f num" id="pp" inputmode="tel" maxlength="20" value="${esc(p.phone)}" placeholder="${T('Same as WhatsApp if empty','نفس واتساب إن تُرك فارغاً')}"></label>
+    <label class="lb"><b>${T('Emirate','الإمارة')}</b><select class="f" id="pc">${opts(CITIES,p.city,'–')}</select></label></div>
+    <div class="g2"><label class="lb"><b>Instagram</b><input class="f" id="pi" maxlength="120" value="${esc(p.instagram)}" placeholder="@name"></label>
+    <label class="lb"><b>Facebook</b><input class="f" id="pfb" maxlength="120" value="${esc(p.facebook)}" placeholder="page name or link"></label>
+    <label class="lb"><b>TikTok</b><input class="f" id="pt" maxlength="120" value="${esc(p.tiktok)}" placeholder="@name"></label>
+    <label class="lb"><b>${T('Website','الموقع')}</b><input class="f" id="pwb" maxlength="160" value="${esc(p.website)}" placeholder="example.ae"></label></div>
+    <label class="lb"><b>${T('About you','نبذة عنك')}</b><textarea class="f" id="pa" maxlength="600" placeholder="${T('Opening hours, location, what you sell','ساعات العمل، الموقع، ماذا تبيع')}">${esc(p.about)}</textarea></label>
+    <div class="row"><button class="btn" type="submit" id="ps">${T('Save profile','حفظ الملف')}</button><span class="small muted">${esc(ME.email||'')}</span></div><p class="err" id="pe"></p>
+  </form>`;
+  $('#out').onclick=async()=>{await sb.auth.signOut();location.hash='#/'};
+  $('#kd').onclick=e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.k;[...$('#kd').children].forEach(x=>x.classList.toggle('on',x===b))};
+  $('#avf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const b=await editPhoto(f,{w:480,h:480,round:true});if(b){avatarBlob=b;$('#avp').innerHTML=`<img class="av l" src="${URL.createObjectURL(b)}" alt="">`}};
+  $('#pf').onsubmit=async e=>{
+    e.preventDefault();$('#ps').disabled=true;$('#pe').textContent='';
+    try{
+      const row={id:ME.id,name:$('#pn').value.trim(),business:$('#pb').value.trim()||null,kind,whatsapp:$('#pw').value.trim(),phone:$('#pp').value.trim()||null,city:$('#pc').value||null,instagram:$('#pi').value.trim()||null,facebook:$('#pfb').value.trim()||null,tiktok:$('#pt').value.trim()||null,website:$('#pwb').value.trim()||null,about:$('#pa').value.trim()||null};
+      if(digits(row.whatsapp).length<9)throw new Error(T('Please type a valid WhatsApp number.','اكتب رقم واتساب صحيحاً.'));
+      if(avatarBlob){const path=`${ME.id}/avatar-${Date.now()}.${ext(avatarBlob)}`;const {error}=await sb.storage.from('cars').upload(path,avatarBlob,{contentType:avatarBlob.type,upsert:true});if(error)throw error;row.avatar=sb.storage.from('cars').getPublicUrl(path).data.publicUrl}
+      const {error}=PROF?await sb.from('mp_profiles').update(row).eq('id',ME.id):await sb.from('mp_profiles').insert(row);
+      if(error)throw error;
+      const first=!PROF;await loadMe();toast(T('Profile saved','تم حفظ الملف'));
+      const b=back();if(first&&b){location.hash=b;return}mePage();
+    }catch(err){$('#pe').textContent=err.message||String(err)}
+    $('#ps').disabled=false;
+  };
+  if(PROF){
+    const {data:ls}=await sb.from('mp_listings').select('*').eq('seller_id',ME.id).order('created_at',{ascending:false});
+    const st=(await statsFor([ME.id]))[ME.id]||{};
+    const tv=(ls||[]).reduce((a,x)=>a+x.views,0),tw=(ls||[]).reduce((a,x)=>a+x.wa_clicks+x.call_clicks,0);
+    $('#mine').innerHTML=`<div class="st3" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin:0 0 16px">
+      <div><b class="num">${fmt(st.active)}</b><span>${T('For sale','للبيع')}</span></div><div><b class="num">${fmt(st.sold)}</b><span>${T('Sold','مباعة')}</span></div><div><b class="num">${fmt(tv)}</b><span>${T('Views','مشاهدات')}</span></div><div><b class="num">${fmt(tw)}</b><span>${T('Buyer contacts','تواصل المشترين')}</span></div><div><b class="num">${st.rating?Number(st.rating).toFixed(1):'–'}</b><span>${T('Rating','التقييم')} (${fmt(st.reviews)})</span></div></div>
+      ${ls?.length?`<div class="card" style="overflow-x:auto"><table class="t r"><thead><tr><th></th><th>${T('Car','السيارة')}</th><th>${T('Price','السعر')}</th><th>${T('Status','الحالة')}</th><th>${T('Views','مشاهدات')}</th><th>WA / ${T('Calls','اتصال')}</th><th></th></tr></thead><tbody>${ls.map(l=>`<tr><td><img class="mini" src="${esc(l.photos?.[0]||'')}" alt=""></td><td><a href="#/car/${l.id}"><b>${title(l)}</b></a></td><td>${AED(l.price)}</td><td>${l.hidden_by_admin?`<span class="err">${T('Hidden by site','مخفي من الموقع')}</span>`:l.status==='active'?T('For sale','للبيع'):l.status==='sold'?T('Sold','مباعة'):T('Hidden','مخفي')}</td><td class="num x">👁 ${fmt(l.views)}</td><td class="num x">WA ${fmt(l.wa_clicks)} · ☎ ${fmt(l.call_clicks)}</td><td><a class="pill" href="#/sell/${l.id}">${T('Edit','تعديل')}</a></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty card"><p class="muted">${T('You have no cars listed yet.','لا توجد سيارات معروضة بعد.')}</p><a class="btn" href="#/sell">${T('List your first car','أضف أول سيارة')}</a></div>`}`;
+  }
+}
+
+/* ---------- sell / edit ---------- */
+async function sellPage(editId){
+  if(!ME)return needLogin(T('Sign in to list your car','سجّل الدخول لإضافة سيارتك'));
+  if(!PROF){try{sessionStorage.setItem('pm_back',location.hash)}catch(e){}toast(T('First add your name and WhatsApp','أضف اسمك ورقم واتساب أولاً'));location.hash='#/me';return}
+  let l={make:'',model:'',year:'',km:'',price:'',body:'SUV',fuel:'Petrol',gearbox:'Automatic',specs:'GCC',color:'',city:PROF.city||'',description:'',photos:[]};
+  if(editId){const {data}=await sb.from('mp_listings').select('*').eq('id',editId).maybeSingle();if(!data||data.seller_id!==ME.id&&!ADMIN){app.innerHTML=`<p class="err">${T('Listing not found','الإعلان غير موجود')}</p>`;return}l=data}
+  const id=editId||uuid();
+  let items=(l.photos||[]).map(u=>({url:u}));const orig=[...(l.photos||[])];
+  const MAXP=15;
+  const segH=(key,list)=>`<div class="seg" data-seg="${key}">${list.map(a=>`<button type="button" data-v="${a[0]}" class="${l[key]===a[0]?'on':''}">${T(a[0],a[1])}</button>`).join('')}</div>`;
+  app.innerHTML=`
+  <h1 class="dsp" style="font-size:clamp(34px,6vw,60px);margin-bottom:6px">${editId?T('Edit your car','تعديل السيارة'):T('Sell your car','بع سيارتك')}</h1>
+  <p class="muted" style="margin:0 0 18px">${T('Free to list. Buyers contact you directly on','الإعلان مجاني. يتواصل المشترون معك مباشرة على')} <b class="num">+${digits(PROF.whatsapp)}</b>.</p>
+  <form class="form" id="sf" novalidate>
+    <section class="card box" style="display:grid;gap:12px">
+      <h2 style="font-size:20px">1. ${T('Photos','الصور')} <span class="muted small" id="pcnt"></span></h2>
+      <p class="small muted" style="margin:0">${T('Add up to 15 photos. Tap a photo to crop, rotate, brighten or hide the number plate. Any photo format works; we convert it to a light WebP file. The first photo is the cover.','أضف حتى 15 صورة. اضغط على الصورة للقص أو التدوير أو التفتيح أو إخفاء اللوحة. أي صيغة صور تعمل ونحوّلها إلى ملف WebP خفيف. الصورة الأولى هي الغلاف.')}</p>
+      <div class="photos" id="phs"></div>
+      <input type="file" id="pfile" accept="image/*" multiple hidden>
+    </section>
+    <section class="card box" style="display:grid;gap:12px">
+      <h2 style="font-size:20px">2. ${T('Car details','تفاصيل السيارة')}</h2>
+      <div class="g3">
+        <label class="lb"><b>${T('Make','الماركة')} *</b><input class="f" id="smk" list="mkl" required maxlength="40" value="${esc(l.make)}"><datalist id="mkl">${MAKES.map(m=>`<option value="${m}">`).join('')}</datalist></label>
+        <label class="lb"><b>${T('Model','الموديل')} *</b><input class="f" id="smd" required maxlength="60" value="${esc(l.model)}" placeholder="Land Cruiser GXR"></label>
+        <label class="lb"><b>${T('Year','السنة')} *</b><input class="f num" id="syr" type="number" inputmode="numeric" min="1950" max="2030" required value="${esc(l.year)}"></label>
+        <label class="lb"><b>${T('Kilometres','الكيلومترات')} *</b><input class="f num" id="skm" type="number" inputmode="numeric" min="0" required value="${esc(l.km)}"></label>
+        <label class="lb"><b>${T('Price (AED)','السعر (درهم)')} *</b><input class="f num" id="spr" type="number" inputmode="numeric" min="500" required value="${esc(l.price)}"></label>
+        <label class="lb"><b>${T('Colour','اللون')}</b><input class="f" id="scl" maxlength="30" value="${esc(l.color)}"></label>
+      </div>
+      <label class="lb"><b>${T('Emirate','الإمارة')} *</b><select class="f" id="sct" required>${opts(CITIES,l.city,'–')}</select></label>
+      <div class="small muted">${T('Body','الهيكل')}</div>${segH('body',BODY)}
+      <div class="g2" style="align-items:start"><div><div class="small muted" style="margin-bottom:6px">${T('Fuel','الوقود')}</div>${segH('fuel',FUEL)}</div><div><div class="small muted" style="margin-bottom:6px">${T('Gearbox','ناقل الحركة')}</div>${segH('gearbox',GEAR)}</div></div>
+      <div class="small muted">${T('Specs','المواصفات')}</div>${segH('specs',SPECS)}
+      <label class="lb"><b>${T('Description','الوصف')}</b><textarea class="f" id="sds" maxlength="3000" placeholder="${T('Service history, accidents, warranty, options, reason for selling…','سجل الصيانة، الحوادث، الضمان، الإضافات، سبب البيع…')}">${esc(l.description)}</textarea></label>
+    </section>
+    <div class="row"><button class="btn" type="submit" id="ss">${editId?T('Save changes','حفظ التغييرات'):T('Publish my car','انشر سيارتي')}</button><a class="btn gh" href="${editId?'#/car/'+id:'#/me'}">${T('Cancel','إلغاء')}</a><span class="small muted" id="sprog"></span></div>
+    <p class="err" id="se"></p>
+  </form>`;
+  document.querySelectorAll('[data-seg]').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;l[s.dataset.seg]=b.dataset.v;[...s.children].forEach(x=>x.classList.toggle('on',x===b))});
+  const drawP=()=>{
+    $('#pcnt').textContent=`(${items.length}/${MAXP})`;
+    $('#phs').innerHTML=items.map((it,i)=>`<div class="ph"><img src="${esc(it.preview||it.url)}" alt="" data-ed="${i}" style="cursor:pointer">${i===0?`<span class="cv">${T('Cover','الغلاف')}</span>`:''}<div class="ac"><button type="button" data-mv="${i}" data-d="-1" aria-label="${T('Move earlier','تقديم')}">${document.dir==='rtl'?'→':'←'}</button><button type="button" data-ed="${i}" aria-label="${T('Edit photo','تعديل الصورة')}">✎</button><button type="button" data-rm="${i}" aria-label="${T('Remove','حذف')}">✕</button><button type="button" data-mv="${i}" data-d="1" aria-label="${T('Move later','تأخير')}">${document.dir==='rtl'?'←':'→'}</button></div></div>`).join('')+(items.length<MAXP?`<label class="add" for="pfile"><b>+</b>${T('Add photos','أضف صوراً')}</label>`:'');
+  };
+  drawP();
+  $('#phs').onclick=async e=>{
+    const mv=e.target.closest('[data-mv]'),rm=e.target.closest('[data-rm]'),ed=e.target.closest('[data-ed]');
+    if(mv){const i=+mv.dataset.mv,j=i+ +mv.dataset.d;if(j<0||j>=items.length)return;[items[i],items[j]]=[items[j],items[i]];drawP()}
+    else if(rm){items.splice(+rm.dataset.rm,1);drawP()}
+    else if(ed){const i=+ed.dataset.ed,it=items[i];const b=await editPhoto(it.src||it.url,{w:1600,h:1200});if(b){items[i]={blob:b,preview:URL.createObjectURL(b),src:it.src||it.url};drawP()}}
+  };
+  $('#pfile').onchange=async e=>{
+    const files=[...e.target.files].slice(0,MAXP-items.length);e.target.value='';
+    for(const f of files){$('#sprog').textContent=T('Preparing photos…','تجهيز الصور…');try{const b=await autoPhoto(f,1600,1200);items.push({blob:b,preview:URL.createObjectURL(b),src:f});drawP()}catch(err){toast(T('One photo could not be opened. Try a JPG or PNG.','تعذر فتح صورة. جرّب JPG أو PNG.'))}}
+    $('#sprog').textContent='';
+  };
+  $('#sf').onsubmit=async e=>{
+    e.preventDefault();$('#se').textContent='';
+    const row={make:$('#smk').value.trim(),model:$('#smd').value.trim(),year:+$('#syr').value,km:+$('#skm').value,price:+$('#spr').value,color:$('#scl').value.trim()||null,city:$('#sct').value,body:l.body,fuel:l.fuel,gearbox:l.gearbox,specs:l.specs,description:$('#sds').value.trim()||null};
+    const errs=[];
+    if(!items.length)errs.push(T('Add at least one photo.','أضف صورة واحدة على الأقل.'));
+    if(!row.make||!row.model)errs.push(T('Add the make and model.','أضف الماركة والموديل.'));
+    if(!(row.year>=1950&&row.year<=2030))errs.push(T('Check the year.','تحقق من السنة.'));
+    if(!(row.km>=0)||$('#skm').value==='')errs.push(T('Add the kilometres.','أضف الكيلومترات.'));
+    if(!(row.price>=500))errs.push(T('Add a price of at least AED 500.','أضف سعراً لا يقل عن 500 درهم.'));
+    if(!row.city)errs.push(T('Choose the emirate.','اختر الإمارة.'));
+    if(errs.length){$('#se').innerHTML=errs.map(esc).join('<br>');return}
+    $('#ss').disabled=true;
+    try{
+      const urls=[];let n=0;
+      for(const it of items){
+        n++;$('#sprog').textContent=T(`Uploading photo ${n} of ${items.length}…`,`رفع الصورة ${n} من ${items.length}…`);
+        if(it.blob){const path=`${ME.id}/${id}/${Date.now()}-${n}.${ext(it.blob)}`;const {error}=await sb.storage.from('cars').upload(path,it.blob,{contentType:it.blob.type,cacheControl:'31536000'});if(error)throw error;urls.push(sb.storage.from('cars').getPublicUrl(path).data.publicUrl)}
+        else urls.push(it.url);
+      }
+      $('#sprog').textContent=T('Saving…','حفظ…');
+      row.photos=urls;
+      const {error}=editId?await sb.from('mp_listings').update(row).eq('id',id):await sb.from('mp_listings').insert({...row,id,seller_id:ME.id});
+      if(error)throw error;
+      removePhotos(orig.filter(u=>!urls.includes(u)));
+      toast(editId?T('Changes saved','تم حفظ التغييرات'):T('Your car is live','سيارتك منشورة الآن'));location.hash='#/car/'+id;
+    }catch(err){$('#se').textContent=err.message||String(err);$('#sprog').textContent=''}
+    $('#ss').disabled=false;
+  };
+}
+async function removePhotos(urls){
+  const pre=sb.storage.from('cars').getPublicUrl('').data.publicUrl;
+  const paths=(urls||[]).filter(u=>u.startsWith(pre)).map(u=>decodeURIComponent(u.slice(pre.length)));
+  if(paths.length)try{await sb.storage.from('cars').remove(paths)}catch(e){}
+}
+const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+const ext=b=>b.type==='image/webp'?'webp':b.type==='image/png'?'png':'jpg';
+
+/* ---------- photo tools ---------- */
+async function loadBitmap(src){
+  if(typeof src==='string'){const r=await fetch(src,{mode:'cors'});src=await r.blob()}
+  try{return await createImageBitmap(src,{imageOrientation:'from-image'})}catch(e){}
+  return await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=URL.createObjectURL(src)});
+}
+function toBlob(cv){return new Promise(res=>cv.toBlob(b=>{if(b&&b.type==='image/webp')return res(b);cv.toBlob(j=>res(j),'image/jpeg',.86)},'image/webp',.82))}
+// cover-crop without the editor (used when photos are first added)
+async function autoPhoto(file,W,H){
+  const im=await loadBitmap(file);const iw=im.width,ih=im.height;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const s=Math.max(W/iw,H/ih);c.imageSmoothingQuality='high';c.drawImage(im,(W-iw*s)/2,(H-ih*s)/2,iw*s,ih*s);
+  return toBlob(cv);
+}
+// editor: crop (drag, pinch, zoom), rotate, brightness, contrast, plate blur boxes
+function editPhoto(src,{w:W,h:H,round}){
+  return new Promise(async resolve=>{
+    let im;try{im=await loadBitmap(src)}catch(e){toast(T('Could not open this photo.','تعذر فتح الصورة.'));return resolve(null)}
+    let rot=0,zoom=1,ox=0,oy=0,br=100,ct=100,mode='move',boxes=[],drawing=null;
+    dlg.innerHTML=`<div class="md ed">
+      <div class="row"><b>${T('Edit photo','تعديل الصورة')}</b><span class="sp"></span><span class="small muted">${round?T('Drag to position, pinch or slide to zoom','اسحب للتحريك، كبّر بالإصبعين أو الشريط'):T('Drag to move. Use “Hide plate” and draw a box over the number plate.','اسحب للتحريك. استخدم "إخفاء اللوحة" وارسم مربعاً فوق رقم اللوحة.')}</span></div>
+      <div class="edc" id="edc"><canvas id="ecv"></canvas></div>
+      <div class="edt">
+        <label>${T('Zoom','تكبير')}<input type="range" id="ez" min="${round?100:60}" max="400" value="100"></label>
+        <label>${T('Brightness','الإضاءة')}<input type="range" id="eb" min="60" max="160" value="100"></label>
+        <label>${T('Contrast','التباين')}<input type="range" id="ec" min="60" max="160" value="100"></label>
+      </div>
+      <div class="edt">
+        <button class="pill" id="erl" type="button">⟲ ${T('Rotate','تدوير')}</button>
+        ${round?'':`<button class="pill" id="epl" type="button">▦ ${T('Hide plate','إخفاء اللوحة')}</button><button class="pill" id="eun" type="button">↶ ${T('Undo box','تراجع')}</button>`}
+        <button class="pill" id="ert" type="button">${T('Reset','إعادة')}</button>
+        <span class="sp"></span>
+        <button class="btn gh" id="ecx" type="button">${T('Cancel','إلغاء')}</button><button class="btn" id="eok" type="button">${T('Use photo','استخدم الصورة')}</button>
+      </div></div>`;
+    dlg.showModal();
+    const cv=$('#ecv'),c=cv.getContext('2d');
+    const PW=Math.min(900,W),PH=Math.round(PW*H/W);cv.width=PW;cv.height=PH;
+    const dims=()=>rot%2?[im.height,im.width]:[im.width,im.height];
+    const baseS=(w,h)=>{const [iw,ih]=dims();return Math.max(w/iw,h/ih)};
+    function render(ctx,w,h,preview){
+      const k=w/PW;ctx.save();ctx.fillStyle='#0b0b0c';ctx.fillRect(0,0,w,h);
+      const s=baseS(w,h)*zoom;ctx.translate(w/2+ox*k,h/2+oy*k);ctx.rotate(rot*Math.PI/2);ctx.imageSmoothingQuality='high';
+      ctx.drawImage(im,-im.width*s/2,-im.height*s/2,im.width*s,im.height*s);ctx.restore();
+      if(br!==100||ct!==100)adjust(ctx,w,h);
+      for(const b of boxes)pixelate(ctx,b.x*k,b.y*k,b.w*k,b.h*k);
+      if(preview){
+        if(drawing){ctx.strokeStyle='#ff6a1a';ctx.lineWidth=2;ctx.strokeRect(drawing.x,drawing.y,drawing.w,drawing.h)}
+        if(round){ctx.save();ctx.fillStyle='#000a';ctx.beginPath();ctx.rect(0,0,w,h);ctx.arc(w/2,h/2,Math.min(w,h)/2,0,Math.PI*2,true);ctx.fill('evenodd');ctx.restore()}
+      }
+    }
+    function adjust(ctx,w,h){const d=ctx.getImageData(0,0,w,h),a=d.data,b=br/100,cf=ct/100;const lut=new Uint8ClampedArray(256);for(let i=0;i<256;i++)lut[i]=((i*b-128)*cf)+128;for(let i=0;i<a.length;i+=4){a[i]=lut[a[i]];a[i+1]=lut[a[i+1]];a[i+2]=lut[a[i+2]]}ctx.putImageData(d,0,0)}
+    function pixelate(ctx,x,y,w,h){
+      if(w<0){x+=w;w=-w}if(h<0){y+=h;h=-h}x=Math.max(0,x|0);y=Math.max(0,y|0);w=Math.min(ctx.canvas.width-x,Math.ceil(w));h=Math.min(ctx.canvas.height-y,Math.ceil(h));if(w<4||h<4)return;
+      const t=document.createElement('canvas'),bs=Math.max(6,Math.round(Math.min(w,h)/5));t.width=Math.max(1,Math.ceil(w/bs));t.height=Math.max(1,Math.ceil(h/bs));const tc=t.getContext('2d');tc.drawImage(ctx.canvas,x,y,w,h,0,0,t.width,t.height);
+      ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(t,0,0,t.width,t.height,x,y,w,h);ctx.restore();
+    }
+    const draw=()=>render(c,PW,PH,true);draw();
+    const toLocal=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*PW/r.width,y:(e.clientY-r.top)*PH/r.height}};
+    const pts=new Map();let last=null,pinch=null;
+    cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,toLocal(e));
+      if(mode==='plate'&&pts.size===1){const p=toLocal(e);drawing={x:p.x,y:p.y,w:0,h:0};return}
+      if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:zoom}}else last=toLocal(e)};
+    cv.onpointermove=e=>{if(!pts.has(e.pointerId))return;const p=toLocal(e);pts.set(e.pointerId,p);
+      if(drawing){drawing.w=p.x-drawing.x;drawing.h=p.y-drawing.y;draw();return}
+      if(pinch&&pts.size===2){const [a,b]=[...pts.values()];zoom=Math.max(round?1:.6,Math.min(4,pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d));$('#ez').value=zoom*100;draw();return}
+      if(last){ox+=p.x-last.x;oy+=p.y-last.y;last=p;draw()}};
+    cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);if(drawing){if(Math.abs(drawing.w)>6&&Math.abs(drawing.h)>6)boxes.push(drawing);drawing=null;draw()}if(pts.size<2)pinch=null;last=pts.size===1?[...pts.values()][0]:null};
+    cv.onwheel=e=>{e.preventDefault();zoom=Math.max(round?1:.6,Math.min(4,zoom*(e.deltaY<0?1.08:.93)));$('#ez').value=zoom*100;draw()};
+    $('#ez').oninput=e=>{zoom=e.target.value/100;draw()};$('#eb').oninput=e=>{br=+e.target.value;draw()};$('#ec').oninput=e=>{ct=+e.target.value;draw()};
+    $('#erl').onclick=()=>{rot=(rot+1)%4;ox=oy=0;draw()};
+    $('#ert').onclick=()=>{rot=0;zoom=1;ox=oy=0;br=ct=100;boxes=[];$('#ez').value=100;$('#eb').value=100;$('#ec').value=100;draw()};
+    if(!round){$('#epl').onclick=()=>{mode=mode==='plate'?'move':'plate';$('#epl').style.borderColor=mode==='plate'?'#ff6a1a':'';$('#edc').classList.toggle('blur',mode==='plate')};$('#eun').onclick=()=>{boxes.pop();draw()}}
+    const done=v=>{dlg.close();resolve(v)};
+    $('#ecx').onclick=()=>done(null);dlg.oncancel=()=>resolve(null);
+    $('#eok').onclick=async()=>{const o=document.createElement('canvas');o.width=W;o.height=H;render(o.getContext('2d'),W,H,false);done(await toBlob(o))};
+  });
+}
+
+/* ---------- admin ---------- */
+async function adminPage(){
+  if(!ADMIN){app.innerHTML=`<div class="empty"><p>${T('Only the site team can open this page.','هذه الصفحة لفريق الموقع فقط.')}</p><a class="btn" href="#/login">${T('Sign in','دخول')}</a></div>`;return}
+  let tab='rep';
+  app.innerHTML=`<h1 class="dsp" style="font-size:48px">${T('Market admin','إدارة السوق')}</h1><div class="tabs" id="at"><button data-t="rep" class="on">${T('Reports','البلاغات')}</button><button data-t="lst">${T('All listings','كل الإعلانات')}</button><button data-t="usr">${T('Sellers','البائعون')}</button></div><div id="ab"><div class="spin"></div></div>`;
+  $('#at').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;[...$('#at').children].forEach(x=>x.classList.toggle('on',x===b));draw()};
+  async function draw(){
+    const ab=$('#ab');ab.innerHTML='<div class="spin"></div>';
+    if(tab==='rep'){
+      const {data}=await sb.from('mp_reports').select('*,listing:mp_listings(id,make,model,year),seller:mp_profiles!mp_reports_seller_id_fkey(id,name,business),reporter:mp_profiles!mp_reports_reporter_id_fkey(id,name)').order('resolved').order('created_at',{ascending:false}).limit(200);
+      ab.innerHTML=data?.length?`<div class="card" style="overflow-x:auto"><table class="t"><tbody>${data.map(r=>`<tr style="${r.resolved?'opacity:.5':''}"><td class="small muted">${ago(r.created_at)}</td><td>${r.listing?`<a href="#/car/${r.listing.id}">${title(r.listing)}</a>`:'–'}<div class="small"><a href="#/seller/${r.seller?.id}">${sname(r.seller)}</a></div></td><td>${esc(r.reason)}<div class="small muted">${T('by','من')} ${esc(r.reporter?.name)}</div></td><td><label class="sw"><input type="checkbox" data-res="${r.id}" ${r.resolved?'checked':''}>${T('Done','تم')}</label></td></tr>`).join('')}</tbody></table></div>`:`<p class="muted">${T('No reports.','لا توجد بلاغات.')}</p>`;
+      ab.onchange=async e=>{const x=e.target.closest('[data-res]');if(x){await sb.from('mp_reports').update({resolved:x.checked}).eq('id',x.dataset.res);toast(T('Saved','تم الحفظ'))}};
+    }else if(tab==='lst'){
+      const {data}=await sb.from('mp_listings').select('id,make,model,year,price,photos,status,featured,hidden_by_admin,views,created_at,mp_profiles(id,name,business)').order('created_at',{ascending:false}).limit(500);
+      ab.innerHTML=`<div class="card" style="overflow-x:auto"><table class="t"><tbody>${(data||[]).map(l=>`<tr><td><img class="mini" src="${esc(l.photos?.[0]||'')}" alt=""></td><td><a href="#/car/${l.id}"><b>${title(l)}</b></a><div class="small muted"><a href="#/seller/${l.mp_profiles?.id}">${sname(l.mp_profiles)}</a> · ${ago(l.created_at)} · ${l.status}</div></td><td>${AED(l.price)}</td><td class="num">${fmt(l.views)}</td><td><label class="sw"><input type="checkbox" data-f="${l.id}" ${l.featured?'checked':''}>${T('Featured','مميّز')}</label></td><td><label class="sw"><input type="checkbox" data-h="${l.id}" ${l.hidden_by_admin?'checked':''}>${T('Hide','إخفاء')}</label></td></tr>`).join('')||`<tr><td class="muted">${T('No listings yet.','لا توجد إعلانات.')}</td></tr>`}</tbody></table></div>`;
+      ab.onchange=async e=>{const f=e.target.closest('[data-f]'),h=e.target.closest('[data-h]');const {error}=f?await sb.from('mp_listings').update({featured:f.checked}).eq('id',f.dataset.f):h?await sb.from('mp_listings').update({hidden_by_admin:h.checked}).eq('id',h.dataset.h):{};toast(error?error.message:T('Saved','تم الحفظ'))};
+    }else{
+      const [{data},st]=await Promise.all([sb.from('mp_profiles').select('*').order('created_at',{ascending:false}).limit(500),sb.from('mp_seller_stats').select('*')]);
+      const m={};(st.data||[]).forEach(r=>m[r.seller_id]=r);
+      ab.innerHTML=`<div class="card" style="overflow-x:auto"><table class="t"><tbody>${(data||[]).map(p=>`<tr><td>${avatar(p)}</td><td><a href="#/seller/${p.id}"><b>${sname(p)}</b></a><div class="small muted">${kindName(p.kind)} · <span class="num">+${digits(p.whatsapp)}</span> · ${since(p.created_at)}</div></td><td class="small"><span class="num">${fmt(m[p.id]?.active)}</span> ${T('for sale','للبيع')} · <span class="num">${fmt(m[p.id]?.sold)}</span> ${T('sold','مباعة')}<div>${starsHTML(m[p.id]?.rating,m[p.id]?.reviews||0)}</div></td><td><label class="sw"><input type="checkbox" data-v="${p.id}" ${p.verified?'checked':''}>${T('Verified','موثّق')}</label></td><td><label class="sw"><input type="checkbox" data-b="${p.id}" ${p.banned?'checked':''}>${T('Blocked','محظور')}</label></td></tr>`).join('')}</tbody></table></div>`;
+      ab.onchange=async e=>{const v=e.target.closest('[data-v]'),b=e.target.closest('[data-b]');const {error}=v?await sb.from('mp_profiles').update({verified:v.checked}).eq('id',v.dataset.v):b?await sb.from('mp_profiles').update({banned:b.checked}).eq('id',b.dataset.b):{};toast(error?error.message:T('Saved','تم الحفظ'))};
+    }
+  }
+  draw();
+}
+
+await loadMe();route();
+</script>
+</body>
+</html>
