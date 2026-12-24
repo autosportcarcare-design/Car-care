@@ -606,23 +606,41 @@ function loginPage(){
       <p class="muted" style="margin:0">${T('One free account to sell cars, save your contact details and leave reviews.','حساب مجاني واحد لبيع السيارات وحفظ بيانات التواصل وترك التقييمات.')}</p>
       <div class="tabs" style="margin:4px 0"><button data-m="in" class="${mode==='in'?'on':''}">${T('Sign in','دخول')}</button><button data-m="up" class="${mode==='up'?'on':''}">${T('New account','حساب جديد')}</button><button data-m="code" class="${mode==='code'?'on':''}">${T('Email code','رمز بالبريد')}</button></div>
       <input class="f" id="em" type="email" autocomplete="email" placeholder="${T('Email','البريد الإلكتروني')}" required>
-      ${mode!=='code'?`<input class="f" id="pw" type="password" minlength="8" autocomplete="${mode==='up'?'new-password':'current-password'}" placeholder="${T('Password (8+ characters)','كلمة المرور (8 أحرف أو أكثر)')}">`:`<div id="codeBox" hidden><input class="f" id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="${T('Code from the email','الرمز من البريد')}"></div>`}
+      ${mode!=='code'?`<div style="position:relative"><button type="button" class="pill" id="tpw" style="position:absolute;inset-inline-end:6px;top:3px;min-height:40px;border:0">${T('Show','إظهار')}</button></div><input class="f" id="pw" style="padding-inline-end:70px" type="password" minlength="8" autocomplete="${mode==='up'?'new-password':'current-password'}" placeholder="${T('Password (8+ characters)','كلمة المرور (8 أحرف أو أكثر)')}">`:`<div id="codeBox" hidden><input class="f" id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="${T('Code from the email','الرمز من البريد')}"></div>`}
       <button class="btn" id="go">${mode==='up'?T('Create account','إنشاء الحساب'):mode==='code'?T('Send me a code','أرسل الرمز'):T('Sign in','دخول')}</button>
       ${mode==='in'?`<button class="pill" id="fpw" style="justify-self:start">${T('Forgot password?','نسيت كلمة المرور؟')}</button>`:''}
       <p class="err" id="le"></p><p class="small muted" id="lm"></p></div>`;
     document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;draw()});
     const redirect=location.href.split('#')[0];
     let sent=false;
+    const msg=(e)=>{const m=String(e?.message||e||''),c=e?.code||'';
+      if(/invalid login credentials/i.test(m)||c==='invalid_credentials')return T('Email or password is not correct. Check both, or press “Forgot password?”. If you just created the account, open the confirmation email first.','البريد أو كلمة المرور غير صحيحة. تحقق منهما أو اضغط "نسيت كلمة المرور؟". إذا أنشأت الحساب للتو، افتح بريد التأكيد أولاً.');
+      if(/email not confirmed/i.test(m)||c==='email_not_confirmed')return T('Your email is not confirmed yet. Open the email we sent you, or press “Send confirmation again”.','لم يتم تأكيد بريدك بعد. افتح البريد الذي أرسلناه أو اضغط "إعادة إرسال التأكيد".');
+      if(/rate limit|too many|security purposes/i.test(m)||c==='over_email_send_rate_limit')return T('Too many emails were sent. Please wait a few minutes and try again.','تم إرسال رسائل كثيرة. انتظر بضع دقائق وحاول مجدداً.');
+      if(/already registered|already exists/i.test(m)||c==='user_already_exists')return T('This email already has an account. Use “Sign in”.','هذا البريد لديه حساب. استخدم "دخول".');
+      if(/password/i.test(m)&&/(6|8|short|weak)/i.test(m))return T('Use a password of at least 8 characters.','استخدم كلمة مرور من 8 أحرف على الأقل.');
+      if(/token|expired|invalid/i.test(m)&&mode==='code')return T('The code is wrong or expired. Send a new code.','الرمز خاطئ أو منتهي. أرسل رمزاً جديداً.');
+      if(/fetch|network/i.test(m))return T('No internet connection. Please try again.','لا يوجد اتصال بالإنترنت. حاول مجدداً.');
+      return m};
     $('#go').onclick=async()=>{
-      const em=$('#em').value.trim();$('#le').textContent='';$('#go').disabled=true;
+      const em=$('#em').value.trim().toLowerCase(),pw=$('#pw')?.value||'';$('#le').textContent='';$('#lm').textContent='';
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$('#le').textContent=T('Type a valid email address.','اكتب بريداً إلكترونياً صحيحاً.');return}
+      if(mode!=='code'&&pw.length<8){$('#le').textContent=T('Use a password of at least 8 characters.','استخدم كلمة مرور من 8 أحرف على الأقل.');return}
+      $('#go').disabled=true;
       try{
-        if(mode==='in'){const {error}=await sb.auth.signInWithPassword({email:em,password:$('#pw').value});if(error)throw error}
-        else if(mode==='up'){const {data,error}=await sb.auth.signUp({email:em,password:$('#pw').value,options:{emailRedirectTo:redirect+'#/me'}});if(error)throw error;if(!data.session){$('#lm').textContent=T('Check your email and open the link to confirm your account, then sign in.','افتح بريدك واضغط رابط التأكيد ثم سجّل الدخول.')}}
-        else if(!sent){const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:redirect+'#/me'}});if(error)throw error;sent=true;$('#codeBox').hidden=false;$('#go').textContent=T('Sign in','دخول');$('#lm').textContent=T('We sent an email. Type the code, or open the link in the email.','أرسلنا بريداً. اكتب الرمز أو افتح الرابط.')}
+        if(mode==='in'){const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error}
+        else if(mode==='up'){
+          const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:redirect}});if(error)throw error;
+          if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length){mode='in';draw();$('#em').value=em;$('#le').textContent=T('This email already has an account. Sign in, or press “Forgot password?”.','هذا البريد لديه حساب. سجّل الدخول أو اضغط "نسيت كلمة المرور؟".');return}
+          if(!data.session){$('#lm').innerHTML=`<b style="color:#fff">${T('Almost done.','اقتربت.')}</b> ${T('We sent a confirmation email to','أرسلنا بريد تأكيد إلى')} <b class="num">${esc(em)}</b>. ${T('Open it and press the link, then come back here and sign in. Check Spam if you cannot see it.','افتحه واضغط الرابط، ثم عد هنا وسجّل الدخول. تحقق من البريد غير الهام إن لم تجده.')}`;showResend(em)}
+        }
+        else if(!sent){const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:redirect}});if(error)throw error;sent=true;$('#codeBox').hidden=false;$('#go').textContent=T('Sign in','دخول');$('#lm').textContent=T('We sent an email. Open the link in it on this phone or computer, or type the code if the email shows one.','أرسلنا بريداً. افتح الرابط فيه على نفس الجهاز، أو اكتب الرمز إن ظهر في البريد.')}
         else{const {error}=await sb.auth.verifyOtp({email:em,token:$('#otp').value.trim(),type:'email'});if(error)throw error}
-      }catch(e){$('#le').textContent=e.message||String(e)}
+      }catch(e){$('#le').textContent=msg(e);if(/not confirmed/i.test(e?.message||''))showResend(em)}
       $('#go').disabled=false;
     };
+    function showResend(em){if($('#rsd'))return;$('#lm').insertAdjacentHTML('afterend',`<button class="pill" id="rsd" style="justify-self:start">${T('Send confirmation again','إعادة إرسال التأكيد')}</button>`);$('#rsd').onclick=async()=>{const {error}=await sb.auth.resend({type:'signup',email:em,options:{emailRedirectTo:redirect}});toast(error?msg(error):T('Email sent again','تم الإرسال مجدداً'))}}
+    $('#tpw')&&($('#tpw').onclick=()=>{const i=$('#pw');i.type=i.type==='password'?'text':'password';$('#tpw').textContent=i.type==='password'?T('Show','إظهار'):T('Hide','إخفاء')});
     $('#fpw')&&($('#fpw').onclick=async()=>{const em=$('#em').value.trim();if(!em){$('#le').textContent=T('Type your email first.','اكتب بريدك أولاً.');return}const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:redirect+'#/login'});$('#lm').textContent=error?error.message:T('Check your email for the reset link.','تحقق من بريدك لرابط إعادة التعيين.')});
   };
   draw();
@@ -975,7 +993,13 @@ async function adminPage(){
   draw();
 }
 
-await loadMe();route();
+{const h=location.hash;
+ if(/error_description=/.test(h)){const q=new URLSearchParams(h.replace(/^#/,''));const d=q.get('error_code')==='otp_expired'?T('That email link has expired or was already used. Sign in with your email and password, or ask for a new link.','انتهت صلاحية رابط البريد أو استُخدم من قبل. سجّل الدخول بالبريد وكلمة المرور أو اطلب رابطاً جديداً.'):q.get('error_description');history.replaceState(null,'',location.pathname+'#/login');setTimeout(()=>toast(d),400)}
+}
+const fromLink=/access_token=|type=signup|type=magiclink/.test(location.hash);
+await loadMe();
+if(fromLink||(location.hash&&!location.hash.startsWith('#/')))history.replaceState(null,'',location.pathname+(ME?'#/me':'#/login'));
+route();
 </script>
 </body>
 </html>
