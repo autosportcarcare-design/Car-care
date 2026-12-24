@@ -129,6 +129,70 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}table.t td,table.t th
 .spin{width:22px;height:22px;border:3px solid #ffffff30;border-top-color:var(--acc);border-radius:50%;animation:sp 1s linear infinite;margin:40px auto}
 @keyframes sp{to{transform:rotate(360deg)}}
 .foot{border-top:1px solid var(--line);padding:24px max(4vw,14px);color:var(--mut);font-size:13px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+
+/* ===== motion ===== */
+@keyframes rise{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes clipin{from{clip-path:inset(0 0 100% 0);translate:0 40px}to{clip-path:inset(-10% -5% -10% -5%);translate:0 0}}
+@keyframes sweep{to{background-size:100% 7px}}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6%,4%) scale(1.15)}100%{transform:translate(-4%,2%) scale(1)}}
+@keyframes road{to{background-position:-240px 0}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes shim{to{background-position:-200% 0}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #2fbf71aa}70%{box-shadow:0 0 0 8px #2fbf7100}100%{box-shadow:0 0 0 0 #2fbf7100}}
+@keyframes grow{from{width:0}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
+@keyframes pan{from{background-position:0% 0%}to{background-position:100% 100%}}
+@keyframes wm{to{transform:translateX(-50%)}}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+#app.fade{animation:fadeIn .35s ease both}
+.rvl{opacity:0}.rvl.in{animation:rise .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms) both}
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;inset:-40px -10vw auto auto;width:min(620px,90vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ff6a1a40,#ff6a1a00 65%);filter:blur(10px);animation:drift 16s ease-in-out infinite}
+.hero::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:3px;background:repeating-linear-gradient(90deg,#ffffff38 0 60px,transparent 60px 120px);animation:road 1.6s linear infinite;opacity:.6}
+.hero h1{animation:clipin 1s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 em{background:linear-gradient(var(--acc),var(--acc)) 0 94%/0 7px no-repeat;color:#fff;animation:sweep .8s .85s cubic-bezier(.2,.7,.2,1) forwards;padding-bottom:2px}
+.hero>p,.hero>.row,.hero>.kpis{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}.hero>p{animation-delay:.25s}.hero>.row{animation-delay:.4s}.hero>.kpis{animation-delay:.55s}
+.kpis b{color:#fff}.kpis div{border-inline-start:2px solid var(--acc);padding-inline-start:12px}
+.mq{overflow:hidden;margin:4px calc(-1 * max(4vw,14px)) 10px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);direction:ltr}
+.mqt{display:flex;gap:12px;width:max-content;animation:mq 50s linear infinite}.mq:hover .mqt{animation-play-state:paused}
+.mqt a{position:relative;width:220px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;flex:none;display:block}
+.mqt img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.mqt a:hover img{transform:scale(1.08)}
+.mqt span{position:absolute;left:8px;bottom:8px;background:#070708cc;padding:3px 9px;border-radius:99px;font-weight:800;font-size:13px}
+.cc .im{overflow:hidden}.cc .im img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}.cc:hover .im img{transform:scale(1.07)}
+.cc::after{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;background:linear-gradient(115deg,transparent 40%,#ffffff14 50%,transparent 60%) -150% 0/250% 100% no-repeat;transition:background-position .9s}
+.cc:hover::after{background-position:150% 0}
+.tag.n{inset-inline-start:auto;inset-inline-end:10px;background:#0f2a1b;color:#7ff0b0;display:flex;align-items:center;gap:6px}.tag.n::before{content:"";width:7px;height:7px;border-radius:50%;background:#2fbf71;animation:pulse 1.8s infinite}
+.tag.d{top:auto;bottom:10px;background:#ff4d4d;color:#fff}
+.cc .pr s,.price s{font-size:.55em;color:var(--mut);font-weight:600;margin-inline-start:8px}
+.sk{border-radius:16px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+.sk i{display:block;background:linear-gradient(90deg,#16171b 0,#22242a 50%,#16171b 100%) 0 0/200% 100%;animation:shim 1.3s linear infinite}
+.sk .a{aspect-ratio:4/3}.sk .b{height:18px;margin:14px;border-radius:6px;width:50%}.sk .c{height:12px;margin:0 14px 16px;border-radius:6px;width:75%}
+.bars u{width:var(--w);animation:grow 1.1s cubic-bezier(.2,.7,.2,1) .3s both}
+.btn{transition:transform .15s,filter .2s}.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}
+.btn.g{position:relative}.btn.g::after{content:"";position:absolute;inset:-3px;border-radius:99px;border:2px solid #25d36655;animation:glow 2.4s ease-in-out infinite;pointer-events:none}
+/* ===== profile intro ===== */
+.pi{border-radius:22px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+.pcv{position:relative;height:clamp(160px,28vw,320px);overflow:hidden;background:#0d0e11}
+.pcv img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 22s ease-in-out infinite alternate}
+.pcv.def{background:radial-gradient(circle at 18% 30%,#ff6a1a66,transparent 42%),radial-gradient(circle at 82% 75%,#1d9bf044,transparent 48%),radial-gradient(circle at 60% 10%,#ffffff14,transparent 40%),#0d0e11;background-size:180% 180%;animation:pan 14s ease-in-out infinite alternate}
+.pcv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,var(--bg2))}
+.wm{position:absolute;inset:auto 0 18% 0;white-space:nowrap;direction:ltr;pointer-events:none}
+.wm b{display:inline-block;font-size:clamp(70px,14vw,170px);font-weight:900;font-stretch:62%;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px #ffffff22;animation:wm 40s linear infinite;padding-inline-end:40px}
+.pih{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr;gap:20px;padding:0 24px 24px;margin-top:-62px;align-items:end}
+@media(max-width:640px){.pih{grid-template-columns:1fr;padding:0 16px 18px}}
+.pih .av.l{width:128px;height:128px;font-size:48px;border:5px solid var(--bg2);box-shadow:0 12px 40px #000a;animation:pop .8s cubic-bezier(.2,.7,.2,1) .15s both}
+.pit{display:grid;gap:8px;animation:rise .8s cubic-bezier(.2,.7,.2,1) .3s both}
+.tagl{margin:0;font-size:clamp(18px,2.4vw,24px);font-weight:700;color:#ffd9c4;font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips>span,.chips>a{font-size:13px;border:1px solid var(--line);background:#ffffff08;border-radius:99px;padding:5px 11px;text-decoration:none;color:#d7d9dd}
+.bdgs{display:flex;flex-wrap:wrap;gap:6px}
+.bdg{font-size:12px;font-weight:800;letter-spacing:.04em;border-radius:8px;padding:5px 10px;display:inline-flex;gap:6px;align-items:center;background:#ff6a1a1c;color:#ffb68a;border:1px solid #ff6a1a44;animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.bdg.b{background:#1d9bf01c;color:#8fd0ff;border-color:#1d9bf044}.bdg.y{background:#ffb0201c;color:#ffd27a;border-color:#ffb02044}.bdg.g{background:#2fbf711c;color:#86e9b4;border-color:#2fbf7144}
+.bdgs .bdg:nth-child(2){animation-delay:.08s}.bdgs .bdg:nth-child(3){animation-delay:.16s}.bdgs .bdg:nth-child(4){animation-delay:.24s}.bdgs .bdg:nth-child(5){animation-delay:.32s}
+.cvp{border-radius:12px;overflow:hidden;aspect-ratio:3/1;background:#0d0e11 center/cover;border:1px solid var(--line);display:grid;place-items:center;color:var(--mut);font-size:13px}
+.stryp{max-width:min(360px,80vw);border-radius:14px;display:block;margin:0 auto;box-shadow:0 20px 60px #000c}
+@media (prefers-reduced-motion:reduce){.rvl{opacity:1!important}.hero h1 em{background-size:100% 7px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -177,6 +241,7 @@ const I={
  fb:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10.4 3.6 10.4 6v2H8v3h2.4v11H14V11h2.6l.4-3z"/></svg>',
  tt:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.2v12.4a2.6 2.6 0 1 1-1.8-2.5V9.6a5.8 5.8 0 1 0 5 5.8V9.1a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/></svg>',
  web:'<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-9 9h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>',
+ img:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M5 15l4-4 4 4 2-2 4 4"/><circle cx="14.5" cy="7.5" r="1.5"/></svg>',
  share:'<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v13M7 8l5-5 5 5"/></svg>'
 };
 
@@ -224,10 +289,30 @@ async function statsFor(ids){
   const m={};(data||[]).forEach(r=>m[r.seller_id]=r);return m;
 }
 
+/* ---------- motion ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const IO=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');IO.unobserve(e.target)}}),{rootMargin:'0px 0px 40px 0px'}):null;
+function countEl(el){const to=+el.dataset.count||0;el.dataset.done=1;if(RM||to<2){el.textContent=fmt(to);return}const t0=performance.now(),D=1200;const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(to*e));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const CIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){countEl(e.target);CIO.unobserve(e.target)}})):null;
+let motionQ=0;
+function motion(){motionQ=0;let i=0;app.querySelectorAll('.rvl:not([data-o])').forEach(el=>{el.dataset.o=1;el.style.setProperty('--d',(i++%6)*70+'ms');IO&&!RM?IO.observe(el):el.classList.add('in')});app.querySelectorAll('[data-count]:not([data-done])').forEach(el=>{el.dataset.done=1;CIO?CIO.observe(el):countEl(el)})}
+new MutationObserver(()=>{if(!motionQ)motionQ=requestAnimationFrame(motion)}).observe(app,{childList:true,subtree:true});
+const cnt=n=>`<b class="num" data-count="${+n||0}">0</b>`;
+const skel=n=>Array.from({length:n},()=>'<div class="sk"><i class="a"></i><i class="b"></i><i class="c"></i></div>').join('');
+function badgesFor(p,st){
+  st=st||{};const b=[];const days=(Date.now()-new Date(p.created_at))/864e5;
+  if(p.verified)b.push(['b','✓ '+T('Verified seller','بائع موثّق')]);
+  if(+st.rating>=4.5&&+st.reviews>=3)b.push(['y','★ '+T('Top rated','الأعلى تقييماً')]);
+  const s=+st.sold||0;if(s>=5)b.push(['g',`${s>=25?'25+':s>=10?'10+':'5+'} ${T('cars sold','سيارة مباعة')}`]);
+  if(+st.active>=10)b.push(['','▦ '+T('Big stock','مخزون كبير')]);
+  if(days<30)b.push(['','✦ '+T('New on Market','جديد في السوق')]);
+  return b.length?`<div class="bdgs">${b.map(x=>`<span class="bdg ${x[0]}">${esc(x[1])}</span>`).join('')}</div>`:'';
+}
+
 /* ---------- router ---------- */
 window.addEventListener('hashchange',route);
 async function route(){
-  chrome();document.body.classList.remove('hasbar');window.scrollTo(0,0);
+  chrome();document.body.classList.remove('hasbar');app.classList.remove('fade');void app.offsetWidth;app.classList.add('fade');window.scrollTo(0,0);
   const [p,id]=(location.hash.replace(/^#\/?/,'')||'').split('/');
   try{
     if(!p)return await browse();
@@ -252,6 +337,7 @@ async function browse(){
     <div class="row"><a class="btn" href="#/sell">${T('List your car','أضف سيارتك')}</a><a class="btn gh" href="#/me">${ME?T('My listings','إعلاناتي'):T('Sign in','تسجيل الدخول')}</a></div>
     <div class="kpis" id="kpis"></div>
   </section>
+  <div class="mq" id="mq" hidden></div>
   <div class="filters">
     <input class="f q" id="fq" type="search" placeholder="${T('Search make or model','ابحث بالماركة أو الموديل')}" value="${esc(F.q)}">
     <select class="f" id="fmake">${opts(MAKES,F.make,T('All makes','كل الماركات'))}</select>
@@ -268,8 +354,8 @@ async function browse(){
   $('#fkind').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.kind=b.dataset.k;[...$('#fkind').children].forEach(x=>x.classList.toggle('on',x===b));load(true)};
   let off=0;
   async function load(reset){
-    if(reset){off=0;$('#grid').innerHTML='<div class="spin"></div>'}
-    let q=sb.from('mp_listings').select('id,make,model,year,km,price,city,body,photos,status,featured,created_at,seller_id,mp_profiles!inner(name,business,kind,verified,avatar)').eq('status','active');
+    if(reset){off=0;$('#grid').innerHTML=skel(6)}
+    let q=sb.from('mp_listings').select('id,make,model,year,km,price,prev_price,city,body,photos,status,featured,created_at,seller_id,mp_profiles!inner(name,business,kind,verified,avatar)').eq('status','active');
     const s=F.q.replace(/[^\p{L}\p{N} \-]/gu,'').trim();
     if(s)q=q.or(`make.ilike.%${s}%,model.ilike.%${s}%`);
     if(F.make)q=q.eq('make',F.make);if(F.city)q=q.eq('city',F.city);if(F.body)q=q.eq('body',F.body);if(F.max)q=q.lte('price',+F.max);
@@ -277,7 +363,7 @@ async function browse(){
     q=q.order('featured',{ascending:false});
     q=F.sort==='low'?q.order('price'):F.sort==='high'?q.order('price',{ascending:false}):F.sort==='km'?q.order('km'):F.sort==='year'?q.order('year',{ascending:false}):q.order('created_at',{ascending:false});
     const {data,error}=await q.range(off,off+PAGE-1);
-    if(reset)$('#grid').innerHTML='';
+    if(!$('#grid'))return;if(reset)$('#grid').innerHTML='';
     if(error){$('#grid').innerHTML=`<p class="err">${esc(error.message)}</p>`;return}
     const st=await statsFor(data.map(d=>d.seller_id));
     $('#grid').insertAdjacentHTML('beforeend',data.map(l=>cardHTML(l,l.mp_profiles,st[l.seller_id])).join(''));
@@ -286,20 +372,26 @@ async function browse(){
   }
   $('#more').onclick=()=>load(false);
   load(true);
+  sb.from('mp_listings').select('id,price,photos').eq('status','active').order('created_at',{ascending:false}).limit(14).then(({data})=>{
+    const m=$('#mq');if(!m||!data)return;const d=data.filter(x=>x.photos?.length);if(d.length<4)return;
+    const tiles=d.map(x=>`<a href="#/car/${x.id}" tabindex="-1"><img src="${esc(x.photos[0])}" alt="" loading="lazy"><span class="num">AED ${fmt(x.price)}</span></a>`).join('');
+    m.innerHTML=`<div class="mqt" aria-hidden="true">${tiles}${tiles}</div>`;m.hidden=false});
   // counts
   Promise.all([
     sb.from('mp_listings').select('id',{count:'exact',head:true}).eq('status','active'),
     sb.from('mp_listings').select('id',{count:'exact',head:true}).eq('status','sold'),
     sb.from('mp_profiles').select('id',{count:'exact',head:true})
-  ]).then(([a,b,c])=>{const k=$('#kpis');if(k)k.innerHTML=`<div><b class="num">${fmt(a.count)}</b><span>${T('Cars for sale','سيارات للبيع')}</span></div><div><b class="num">${fmt(b.count)}</b><span>${T('Cars sold','سيارات مباعة')}</span></div><div><b class="num">${fmt(c.count)}</b><span>${T('Sellers','بائعون')}</span></div>`});
+  ]).then(([a,b,c])=>{const k=$('#kpis');if(k)k.innerHTML=`<div>${cnt(a.count)}<span>${T('Cars for sale','سيارات للبيع')}</span></div><div>${cnt(b.count)}<span>${T('Cars sold','سيارات مباعة')}</span></div><div>${cnt(c.count)}<span>${T('Sellers','بائعون')}</span></div>`});
 }
 function cardHTML(l,p,st){
   const img=l.photos?.[0];
-  return `<a class="cc" href="#/car/${l.id}">
+  const fresh=l.status==='active'&&(Date.now()-new Date(l.created_at))<1728e5,drop=l.status==='active'&&l.prev_price>l.price;
+  return `<a class="cc rvl" href="#/car/${l.id}">
     <div class="im">${img?`<img src="${esc(img)}" alt="${title(l)}" loading="lazy">`:''}
       ${l.status==='sold'?`<span class="tag s">${T('Sold','مباعة')}</span>`:l.featured?`<span class="tag f">${T('Featured','مميّز')}</span>`:''}
+      ${fresh?`<span class="tag n">${T('New','جديد')}</span>`:''}${drop?`<span class="tag d">↓ ${T('Price drop','تخفيض')}</span>`:''}
       ${l.photos?.length>1?`<span class="cnt num">📷 ${l.photos.length}</span>`:''}</div>
-    <div class="bd"><div class="pr">${AED(l.price)}</div><div class="tt">${title(l)}</div>
+    <div class="bd"><div class="pr">${AED(l.price)}${drop?`<s class="num">${fmt(l.prev_price)}</s>`:''}</div><div class="tt">${title(l)}</div>
       <div class="mt"><span class="num">${fmt(l.km)} km</span> · ${tr(CITIES,l.city)} · ${ago(l.created_at)}</div>
       ${p?`<div class="sl">${vbadge(p)}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${sname(p)}</span><span class="sp"></span>${st?.reviews?starsHTML(st.rating,st.reviews):`<span class="muted small">${kindName(p.kind)}</span>`}</div>`:''}
     </div></a>`;
@@ -333,12 +425,13 @@ async function carPage(id){
     </div>
     <aside class="side">
       <div class="card box">
-        <div class="price">${AED(l.price)}</div>
+        <div class="price">${AED(l.price)}${l.status==='active'&&l.prev_price>l.price?`<s class="num">${fmt(l.prev_price)}</s>`:''}</div>
+        ${l.status==='active'&&l.prev_price>l.price?`<span class="bdg" style="margin-top:6px;background:#ff4d4d22;color:#ff9a9a;border-color:#ff4d4d55">↓ ${T('Price reduced by','تم التخفيض')} <span class="num">AED ${fmt(l.prev_price-l.price)}</span></span>`:''}
         ${l.status==='active'&&!mine?`<div style="display:grid;gap:8px;margin-top:12px">
           ${waNum?`<a class="btn g" id="cwa" href="https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener">${I.wa}${T('WhatsApp seller','راسل البائع واتساب')}</a>`:''}
           ${tel?`<a class="btn w" id="ccall" href="tel:+${tel}">${I.call}${T('Call','اتصل')} <span class="num">+${tel}</span></a>`:''}
         </div>`:''}
-        <div class="row" style="margin-top:10px"><button class="pill" id="shr">${I.share}${T('Share','مشاركة')}</button>${!mine?`<button class="pill" id="rep">${T('Report','إبلاغ')}</button>`:''}</div>
+        <div class="row" style="margin-top:10px"><button class="pill" id="shr">${I.share}${T('Share','مشاركة')}</button><button class="pill" id="story">${I.img}${T('Story image','صورة ستوري')}</button>${!mine?`<button class="pill" id="rep">${T('Report','إبلاغ')}</button>`:''}</div>
         ${!mine?`<p class="small muted" style="margin:12px 0 0">${T('Meet in a public place, check the car and its papers, and never pay a deposit before you see the car.','قابل البائع في مكان عام، افحص السيارة وأوراقها، ولا تدفع عربوناً قبل رؤية السيارة.')}</p>`:''}
       </div>
       ${mine||ADMIN?`<div class="card box" style="display:grid;gap:10px">
@@ -351,6 +444,7 @@ async function carPage(id){
       </div>`:''}
       <div class="card box">
         <a href="#/seller/${p.id}" style="text-decoration:none;display:flex;gap:12px;align-items:center">${avatar(p)}<div><div style="font-weight:800;display:flex;gap:6px;align-items:center">${sname(p)} ${vbadge(p)}</div><div class="small muted">${kindName(p.kind)}${p.city?' · '+tr(CITIES,p.city):''}</div><div>${starsHTML(st.rating,st.reviews||0)}</div></div></a>
+        ${p.tagline?`<p class="tagl ttl" style="font-size:16px;margin:10px 0 0">“${esc(p.tagline)}”</p>`:''}<div style="margin-top:10px">${badgesFor(p,st)}</div>
         <div class="st3"><div><b class="num">${fmt(st.listed)}</b><span>${T('Listed','معروضة')}</span></div><div><b class="num">${fmt(st.sold)}</b><span>${T('Sold','مباعة')}</span></div><div><b class="num">${fmt(st.active)}</b><span>${T('For sale','للبيع')}</span></div></div>
         <p class="small muted" style="margin:10px 0">${T('Member since','عضو منذ')} ${since(p.created_at)}</p>
         ${socHTML(p)}
@@ -375,13 +469,14 @@ async function carPage(id){
   $('#ccall')&&($('#ccall').onclick=()=>sb.rpc('mp_bump',{lid:id,what:'call'}).then(()=>{},()=>{}));
   $('#shr').onclick=async()=>{try{if(navigator.share){await navigator.share({title:document.title,url:link});return}}catch(e){return}try{await navigator.clipboard.writeText(link);toast(T('Link copied','تم نسخ الرابط'))}catch(e){prompt('',link)}};
   $('#rep')&&($('#rep').onclick=()=>reportDlg(l));
+  $('#story').onclick=()=>storyDlg(l,p,st);
   document.querySelectorAll('[data-st]').forEach(b=>b.onclick=async()=>{const {error}=await sb.from('mp_listings').update({status:b.dataset.st}).eq('id',id);if(error)return toast(error.message);toast(T('Saved','تم الحفظ'));carPage(id)});
   $('#del')&&($('#del').onclick=async()=>{if(!confirm(T('Delete this listing? This cannot be undone.','حذف هذا الإعلان؟ لا يمكن التراجع.')))return;await removePhotos(l.photos);const {error}=await sb.from('mp_listings').delete().eq('id',id);if(error)return toast(error.message);toast(T('Deleted','تم الحذف'));location.hash='#/me'});
   $('#afeat')&&($('#afeat').onchange=async e=>{const {error}=await sb.from('mp_listings').update({featured:e.target.checked}).eq('id',id);toast(error?error.message:T('Saved','تم الحفظ'))});
   $('#ahide')&&($('#ahide').onchange=async e=>{const {error}=await sb.from('mp_listings').update({hidden_by_admin:e.target.checked}).eq('id',id);toast(error?error.message:T('Saved','تم الحفظ'))});
   // more from seller
-  const {data:more}=await sb.from('mp_listings').select('id,make,model,year,km,price,city,photos,status,featured,created_at,seller_id').eq('seller_id',l.seller_id).eq('status','active').neq('id',id).order('created_at',{ascending:false}).limit(8);
-  if(more?.length)$('#moreSeller').innerHTML=`<h2 class="dsp" style="font-size:32px;margin:34px 0 14px">${T('More from this seller','المزيد من هذا البائع')}</h2><div class="grid">${more.map(m=>cardHTML(m)).join('')}</div>`;
+  const {data:more}=await sb.from('mp_listings').select('id,make,model,year,km,price,prev_price,city,photos,status,featured,created_at,seller_id').eq('seller_id',l.seller_id).eq('status','active').neq('id',id).order('created_at',{ascending:false}).limit(8);
+  if(more?.length&&$('#moreSeller'))$('#moreSeller').innerHTML=`<h2 class="dsp" style="font-size:32px;margin:34px 0 14px">${T('More from this seller','المزيد من هذا البائع')}</h2><div class="grid">${more.map(m=>cardHTML(m)).join('')}</div>`;
 }
 function socHTML(p){
   const a=[];const wa=digits(p.whatsapp),ph=digits(p.phone);
@@ -413,7 +508,7 @@ async function sellerPage(id){
   app.innerHTML='<div class="spin"></div>';
   const [{data:p},{data:ls},{data:rv},sts]=await Promise.all([
     sb.from('mp_profiles').select('*').eq('id',id).maybeSingle(),
-    sb.from('mp_listings').select('id,make,model,year,km,price,city,photos,status,featured,created_at,seller_id').eq('seller_id',id).in('status',['active','sold']).order('created_at',{ascending:false}).limit(200),
+    sb.from('mp_listings').select('id,make,model,year,km,price,prev_price,city,photos,status,featured,created_at,seller_id').eq('seller_id',id).in('status',['active','sold']).order('created_at',{ascending:false}).limit(200),
     sb.from('mp_reviews').select('*,reviewer:mp_profiles!mp_reviews_reviewer_id_fkey(id,name,business,avatar,verified),listing:mp_listings(id,make,model,year)').eq('seller_id',id).order('created_at',{ascending:false}).limit(200),
     statsFor([id])
   ]);
@@ -424,16 +519,21 @@ async function sellerPage(id){
   const myRev=ME&&(rv||[]).find(r=>r.reviewer_id===ME.id);
   const tot=st.reviews||0;
   app.innerHTML=`
-  <div class="card sh">${avatar(p,true)}<div style="display:grid;gap:6px">
-    <h1 class="dsp" style="font-size:clamp(30px,5vw,48px);display:flex;gap:10px;align-items:center;flex-wrap:wrap">${sname(p)} ${p.verified?`<span class="vf" style="width:24px;height:24px;font-size:14px">✓</span>`:''}</h1>
-    <div class="muted">${kindName(p.kind)}${p.business&&p.name?` · ${esc(p.name)}`:''}${p.city?' · '+tr(CITIES,p.city):''} · ${T('Member since','عضو منذ')} ${since(p.created_at)}</div>
-    <div>${starsHTML(st.rating,tot)}</div>
-    ${p.about?`<p style="margin:4px 0 0;white-space:pre-wrap">${esc(p.about)}</p>`:''}
-    <div class="row" style="margin-top:6px">${digits(p.whatsapp||p.phone)?`<a class="btn g" href="https://wa.me/${digits(p.whatsapp||p.phone)}" target="_blank" rel="noopener">${I.wa}WhatsApp</a>`:''}${socHTML(p)}${mine?`<a class="btn gh" href="#/me">${T('Edit profile','تعديل الملف')}</a>`:''}${ADMIN?`<label class="sw"><input type="checkbox" id="aver" ${p.verified?'checked':''}>${T('Verified','موثّق')}</label><label class="sw"><input type="checkbox" id="aban" ${p.banned?'checked':''}>${T('Blocked','محظور')}</label>`:''}</div>
-  </div></div>
+  <section class="pi">
+    <div class="pcv${p.cover?'':' def'}">${p.cover?`<img src="${esc(p.cover)}" alt="">`:`<div class="wm" aria-hidden="true"><b>${sname(p)} · ${sname(p)} · </b><b>${sname(p)} · ${sname(p)} · </b></div>`}</div>
+    <div class="pih">${avatar(p,true)}<div class="pit">
+      <h1 class="dsp ttl" style="font-size:clamp(34px,6vw,64px);display:flex;gap:12px;align-items:center;flex-wrap:wrap">${sname(p)} ${p.verified?`<span class="vf" style="width:26px;height:26px;font-size:15px">✓</span>`:''}</h1>
+      ${p.tagline?`<p class="tagl ttl">“${esc(p.tagline)}”</p>`:''}
+      <div class="chips"><span>${kindName(p.kind)}</span>${p.business&&p.name?`<span>${esc(p.name)}</span>`:''}${p.city?`<span>📍 ${tr(CITIES,p.city)}</span>`:''}${p.since_year?`<span>${T('In business since','يعمل منذ')} <b class="num">${p.since_year}</b> · <span class="num">${Math.max(0,new Date().getFullYear()-p.since_year)}</span> ${T('yrs','سنة')}</span>`:''}${p.hours?`<span>🕘 ${esc(p.hours)}</span>`:''}${p.languages?`<span>💬 ${esc(p.languages)}</span>`:''}${safeUrl(p.maps_url)?`<a href="${esc(safeUrl(p.maps_url))}" target="_blank" rel="noopener nofollow">🗺 ${T('Directions','الموقع على الخريطة')}</a>`:''}<span>${T('Member since','عضو منذ')} ${since(p.created_at)}</span></div>
+      ${badgesFor(p,st)}
+      <div>${starsHTML(st.rating,tot)}</div>
+      ${p.about?`<p class="ttl" style="margin:2px 0 0;white-space:pre-wrap;color:#d7d9dd">${esc(p.about)}</p>`:''}
+      <div class="row" style="margin-top:6px">${digits(p.whatsapp||p.phone)?`<a class="btn g" href="https://wa.me/${digits(p.whatsapp||p.phone)}" target="_blank" rel="noopener">${I.wa}WhatsApp</a>`:''}${socHTML(p)}<button class="pill" id="pshare">${I.share}${T('Share profile','مشاركة الملف')}</button>${mine?`<button class="pill" id="pcard">${I.img}${T('Profile poster','بوستر الملف')}</button><a class="btn gh" href="#/me">${T('Edit profile','تعديل الملف')}</a>`:''}${ADMIN?`<label class="sw"><input type="checkbox" id="aver" ${p.verified?'checked':''}>${T('Verified','موثّق')}</label><label class="sw"><input type="checkbox" id="aban" ${p.banned?'checked':''}>${T('Blocked','محظور')}</label>`:''}</div>
+    </div></div>
+  </section>
   <div class="cp" style="margin-top:18px">
     <div>
-      <div class="st3" style="margin:0"><div><b class="num">${fmt(st.listed)}</b><span>${T('Cars listed','سيارات معروضة')}</span></div><div><b class="num">${fmt(st.sold)}</b><span>${T('Cars sold','سيارات مباعة')}</span></div><div><b class="num">${fmt(st.active)}</b><span>${T('For sale now','للبيع الآن')}</span></div></div>
+      <div class="st3" style="margin:0"><div>${cnt(st.listed)}<span>${T('Cars listed','سيارات معروضة')}</span></div><div>${cnt(st.sold)}<span>${T('Cars sold','سيارات مباعة')}</span></div><div>${cnt(st.active)}<span>${T('For sale now','للبيع الآن')}</span></div></div>
       <div class="tabs" id="tb"><button class="on" data-t="a">${T('For sale','للبيع')} <span class="num">(${act.length})</span></button><button data-t="s">${T('Sold','مباعة')} <span class="num">(${sold.length})</span></button></div>
       <div class="grid" id="sg"></div>
     </div>
@@ -441,7 +541,7 @@ async function sellerPage(id){
       <div class="card box">
         <h3>${T('Reviews','التقييمات')}</h3>
         <div style="display:flex;gap:14px;align-items:center;margin:10px 0 14px"><b class="num" style="font-size:44px;font-stretch:75%;font-weight:900">${st.rating?Number(st.rating).toFixed(1):'–'}</b><div>${starsHTML(st.rating)}<div class="small muted">${fmt(tot)} ${T('reviews','تقييم')}</div></div></div>
-        <div class="bars">${[5,4,3,2,1].map(n=>{const c=+st['s'+n]||0;return `<div><span class="num">${n}★</span><i><u style="width:${tot?c/tot*100:0}%"></u></i><span class="num muted">${c}</span></div>`}).join('')}</div>
+        <div class="bars">${[5,4,3,2,1].map(n=>{const c=+st['s'+n]||0;return `<div><span class="num">${n}★</span><i><u style="--w:${tot?c/tot*100:0}%"></u></i><span class="num muted">${c}</span></div>`}).join('')}</div>
         <div class="small muted" style="margin-top:10px"><span class="num">${fmt((+st.s5||0)+(+st.s4||0))}</span> ${T('good','جيد')} · <span class="num">${fmt(+st.s3||0)}</span> ${T('average','متوسط')} · <span class="num">${fmt((+st.s2||0)+(+st.s1||0))}</span> ${T('bad','سيئ')}</div>
         ${!mine?`<div id="rvf" style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px"></div>`:''}
         <div id="rvl" style="margin-top:8px"></div>
@@ -449,6 +549,8 @@ async function sellerPage(id){
     </aside>
   </div>`;
   const showTab=t=>{const arr=t==='s'?sold:act;$('#sg').innerHTML=arr.length?arr.map(x=>cardHTML(x)).join(''):`<p class="muted">${t==='s'?T('No sold cars yet.','لا توجد سيارات مباعة بعد.'):T('No cars for sale right now.','لا توجد سيارات للبيع حالياً.')}</p>`};
+  $('#pshare').onclick=async()=>{const u=location.href.split('#')[0]+'#/seller/'+id;try{if(navigator.share){await navigator.share({title:p.business||p.name,url:u});return}}catch(e){return}try{await navigator.clipboard.writeText(u);toast(T('Link copied','تم نسخ الرابط'))}catch(e){prompt('',u)}};
+  $('#pcard')&&($('#pcard').onclick=()=>posterDlg(p,st));
   showTab('a');$('#tb').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('#tb').children].forEach(x=>x.classList.toggle('on',x===b));showTab(b.dataset.t)};
   $('#aver')&&($('#aver').onchange=async e=>{const {error}=await sb.from('mp_profiles').update({verified:e.target.checked}).eq('id',id);toast(error?error.message:T('Saved','تم الحفظ'))});
   $('#aban')&&($('#aban').onchange=async e=>{const {error}=await sb.from('mp_profiles').update({banned:e.target.checked}).eq('id',id);toast(error?error.message:T('Saved','تم الحفظ'))});
@@ -531,7 +633,7 @@ function back(){let b='';try{b=sessionStorage.getItem('pm_back')||'';sessionStor
 async function mePage(){
   if(!ME)return needLogin();
   const p=PROF||{name:'',kind:'private'};
-  let kind=p.kind||'private',avatarBlob=null;
+  let kind=p.kind||'private',avatarBlob=null,coverBlob=null;
   app.innerHTML=`
   <div class="row" style="margin-bottom:16px"><h1 class="dsp" style="font-size:clamp(34px,6vw,56px)">${PROF?T('My account','حسابي'):T('Your seller profile','ملف البائع')}</h1><span class="sp"></span>${PROF?`<a class="btn" href="#/sell">${T('List a car','أضف سيارة')}</a><a class="btn gh" href="#/seller/${ME.id}">${T('View public profile','عرض الملف العام')}</a>`:''}<button class="btn gh" id="out">${T('Sign out','خروج')}</button></div>
   ${!PROF?`<div class="note" style="margin-bottom:16px">${T('Add your name and contact number. Buyers see these on your cars and your profile.','أضف اسمك ورقم التواصل. يظهران للمشترين على سياراتك وملفك.')}</div>`:''}
@@ -539,6 +641,8 @@ async function mePage(){
   <form class="form card box" id="pf" style="margin-top:20px">
     <h2 style="font-size:22px">${T('Profile and contact','الملف والتواصل')}</h2>
     <div class="row"><div id="avp">${avatar(p,true)}</div><label class="btn gh" style="cursor:pointer">${T('Change photo or logo','تغيير الصورة أو الشعار')}<input type="file" accept="image/*" id="avf" hidden></label></div>
+    <div><div class="small muted" style="margin-bottom:6px">${T('Cover photo (your showroom, workshop or best car)','صورة الغلاف (المعرض أو الورشة أو أفضل سيارة)')}</div><label class="cvp" id="cvp" style="cursor:pointer;${p.cover?`background-image:url('${esc(p.cover)}')`:''}">${p.cover?'':T('+ Add cover photo','+ أضف صورة غلاف')}<input type="file" accept="image/*" id="cvf" hidden></label></div>
+    <label class="lb"><b>${T('Tagline (one line that introduces you)','شعار قصير يعرّف بك')}</b><input class="f" id="ptg" maxlength="90" value="${esc(p.tagline)}" placeholder="${T('e.g. Japanese SUVs, inspected and GCC specs','مثال: سيارات دفع رباعي يابانية مفحوصة بمواصفات خليجية')}"></label>
     <div><div class="small muted" style="margin-bottom:6px">${T('I am a','أنا')}</div><div class="seg" id="kd">${KIND.map(k=>`<button type="button" data-k="${k[0]}" class="${kind===k[0]?'on':''}">${T(k[1],k[2])}</button>`).join('')}</div></div>
     <div class="g2"><label class="lb"><b>${T('Your name','اسمك')} *</b><input class="f" id="pn" required minlength="2" maxlength="60" value="${esc(p.name)}"></label>
     <label class="lb"><b>${T('Business / showroom name','اسم المعرض / الشركة')}</b><input class="f" id="pb" maxlength="80" value="${esc(p.business)}" placeholder="${T('Optional','اختياري')}"></label></div>
@@ -549,18 +653,24 @@ async function mePage(){
     <label class="lb"><b>Facebook</b><input class="f" id="pfb" maxlength="120" value="${esc(p.facebook)}" placeholder="page name or link"></label>
     <label class="lb"><b>TikTok</b><input class="f" id="pt" maxlength="120" value="${esc(p.tiktok)}" placeholder="@name"></label>
     <label class="lb"><b>${T('Website','الموقع')}</b><input class="f" id="pwb" maxlength="160" value="${esc(p.website)}" placeholder="example.ae"></label></div>
+    <div class="g2"><label class="lb"><b>${T('In business since (year)','يعمل منذ (سنة)')}</b><input class="f num" id="psy" type="number" min="1950" max="2030" value="${esc(p.since_year)}"></label>
+    <label class="lb"><b>${T('Opening hours','ساعات العمل')}</b><input class="f" id="phr" maxlength="80" value="${esc(p.hours)}" placeholder="${T('Sat–Thu 9am–10pm','السبت–الخميس 9ص–10م')}"></label>
+    <label class="lb"><b>${T('Languages','اللغات')}</b><input class="f" id="plg" maxlength="80" value="${esc(p.languages)}" placeholder="English, العربية, Malayalam"></label>
+    <label class="lb"><b>${T('Google Maps link','رابط خرائط جوجل')}</b><input class="f" id="pmp" maxlength="300" value="${esc(p.maps_url)}" placeholder="https://maps.app.goo.gl/…"></label></div>
     <label class="lb"><b>${T('About you','نبذة عنك')}</b><textarea class="f" id="pa" maxlength="600" placeholder="${T('Opening hours, location, what you sell','ساعات العمل، الموقع، ماذا تبيع')}">${esc(p.about)}</textarea></label>
     <div class="row"><button class="btn" type="submit" id="ps">${T('Save profile','حفظ الملف')}</button><span class="small muted">${esc(ME.email||'')}</span></div><p class="err" id="pe"></p>
   </form>`;
   $('#out').onclick=async()=>{await sb.auth.signOut();location.hash='#/'};
   $('#kd').onclick=e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.k;[...$('#kd').children].forEach(x=>x.classList.toggle('on',x===b))};
   $('#avf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const b=await editPhoto(f,{w:480,h:480,round:true});if(b){avatarBlob=b;$('#avp').innerHTML=`<img class="av l" src="${URL.createObjectURL(b)}" alt="">`}};
+  $('#cvf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const b=await editPhoto(f,{w:1500,h:500});if(b){coverBlob=b;const c=$('#cvp');c.style.backgroundImage=`url('${URL.createObjectURL(b)}')`;c.firstChild.nodeType===3&&(c.firstChild.textContent='')}};
   $('#pf').onsubmit=async e=>{
     e.preventDefault();$('#ps').disabled=true;$('#pe').textContent='';
     try{
-      const row={id:ME.id,name:$('#pn').value.trim(),business:$('#pb').value.trim()||null,kind,whatsapp:$('#pw').value.trim(),phone:$('#pp').value.trim()||null,city:$('#pc').value||null,instagram:$('#pi').value.trim()||null,facebook:$('#pfb').value.trim()||null,tiktok:$('#pt').value.trim()||null,website:$('#pwb').value.trim()||null,about:$('#pa').value.trim()||null};
+      const row={id:ME.id,name:$('#pn').value.trim(),business:$('#pb').value.trim()||null,kind,whatsapp:$('#pw').value.trim(),phone:$('#pp').value.trim()||null,city:$('#pc').value||null,instagram:$('#pi').value.trim()||null,facebook:$('#pfb').value.trim()||null,tiktok:$('#pt').value.trim()||null,website:$('#pwb').value.trim()||null,about:$('#pa').value.trim()||null,tagline:$('#ptg').value.trim()||null,since_year:+$('#psy').value||null,hours:$('#phr').value.trim()||null,languages:$('#plg').value.trim()||null,maps_url:safeUrl($('#pmp').value)||null};
       if(digits(row.whatsapp).length<9)throw new Error(T('Please type a valid WhatsApp number.','اكتب رقم واتساب صحيحاً.'));
       if(avatarBlob){const path=`${ME.id}/avatar-${Date.now()}.${ext(avatarBlob)}`;const {error}=await sb.storage.from('cars').upload(path,avatarBlob,{contentType:avatarBlob.type,upsert:true});if(error)throw error;row.avatar=sb.storage.from('cars').getPublicUrl(path).data.publicUrl}
+      if(coverBlob){const path=`${ME.id}/cover-${Date.now()}.${ext(coverBlob)}`;const {error}=await sb.storage.from('cars').upload(path,coverBlob,{contentType:coverBlob.type});if(error)throw error;row.cover=sb.storage.from('cars').getPublicUrl(path).data.publicUrl}
       const {error}=PROF?await sb.from('mp_profiles').update(row).eq('id',ME.id):await sb.from('mp_profiles').insert(row);
       if(error)throw error;
       const first=!PROF;await loadMe();toast(T('Profile saved','تم حفظ الملف'));
@@ -572,7 +682,7 @@ async function mePage(){
     const {data:ls}=await sb.from('mp_listings').select('*').eq('seller_id',ME.id).order('created_at',{ascending:false});
     const st=(await statsFor([ME.id]))[ME.id]||{};
     const tv=(ls||[]).reduce((a,x)=>a+x.views,0),tw=(ls||[]).reduce((a,x)=>a+x.wa_clicks+x.call_clicks,0);
-    $('#mine').innerHTML=`<div class="st3" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin:0 0 16px">
+    if(!$('#mine'))return;$('#mine').innerHTML=`<div class="st3" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin:0 0 16px">
       <div><b class="num">${fmt(st.active)}</b><span>${T('For sale','للبيع')}</span></div><div><b class="num">${fmt(st.sold)}</b><span>${T('Sold','مباعة')}</span></div><div><b class="num">${fmt(tv)}</b><span>${T('Views','مشاهدات')}</span></div><div><b class="num">${fmt(tw)}</b><span>${T('Buyer contacts','تواصل المشترين')}</span></div><div><b class="num">${st.rating?Number(st.rating).toFixed(1):'–'}</b><span>${T('Rating','التقييم')} (${fmt(st.reviews)})</span></div></div>
       ${ls?.length?`<div class="card" style="overflow-x:auto"><table class="t r"><thead><tr><th></th><th>${T('Car','السيارة')}</th><th>${T('Price','السعر')}</th><th>${T('Status','الحالة')}</th><th>${T('Views','مشاهدات')}</th><th>WA / ${T('Calls','اتصال')}</th><th></th></tr></thead><tbody>${ls.map(l=>`<tr><td><img class="mini" src="${esc(l.photos?.[0]||'')}" alt=""></td><td><a href="#/car/${l.id}"><b>${title(l)}</b></a></td><td>${AED(l.price)}</td><td>${l.hidden_by_admin?`<span class="err">${T('Hidden by site','مخفي من الموقع')}</span>`:l.status==='active'?T('For sale','للبيع'):l.status==='sold'?T('Sold','مباعة'):T('Hidden','مخفي')}</td><td class="num x">👁 ${fmt(l.views)}</td><td class="num x">WA ${fmt(l.wa_clicks)} · ☎ ${fmt(l.call_clicks)}</td><td><a class="pill" href="#/sell/${l.id}">${T('Edit','تعديل')}</a></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty card"><p class="muted">${T('You have no cars listed yet.','لا توجد سيارات معروضة بعد.')}</p><a class="btn" href="#/sell">${T('List your first car','أضف أول سيارة')}</a></div>`}`;
   }
@@ -748,6 +858,96 @@ function editPhoto(src,{w:W,h:H,round}){
     $('#eok').onclick=async()=>{const o=document.createElement('canvas');o.width=W;o.height=H;render(o.getContext('2d'),W,H,false);done(await toBlob(o))};
   });
 }
+
+/* ---------- creative: story image + profile poster ---------- */
+const FNT=(w,px)=>`${w} ${px}px Archivo, "Noto Kufi Arabic", system-ui, sans-serif`;
+async function imgFrom(u){if(!u)return null;try{return await loadBitmap(u)}catch(e){return null}}
+function rr(c,x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)}
+function coverDraw(c,im,x,y,w,h){const k=Math.max(w/im.width,h/im.height),iw=im.width*k,ih=im.height*k;c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.drawImage(im,x+(w-iw)/2,y+(h-ih)/2,iw,ih);c.restore()}
+function circleImg(c,im,cx,cy,r,txt){c.save();c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.closePath();if(im){c.clip();coverDraw(c,im,cx-r,cy-r,r*2,r*2)}else{c.fillStyle='#22242a';c.fill();c.fillStyle='#fff';c.font=FNT(900,r);c.textAlign='center';c.textBaseline='middle';c.fillText(txt,cx,cy+r*.05)}c.restore();c.textBaseline='alphabetic'}
+function wrapText(c,t,x,y,maxW,lh,maxL){const w=String(t).split(' ');let line='',n=0;for(let i=0;i<w.length;i++){const test=line?line+' '+w[i]:w[i];if(c.measureText(test).width>maxW&&line){if(n===maxL-1){while(c.measureText(line+'…').width>maxW&&line.length)line=line.slice(0,-1);c.fillText(line+'…',x,y);return y+lh}c.fillText(line,x,y);y+=lh;n++;line=w[i]}else line=test}if(line){c.fillText(line,x,y);y+=lh}return y}
+function cpill(c,x,y,t,bg,fg){c.font=FNT(800,34);const w=c.measureText(t).width+52;rr(c,x,y,w,64,32);c.fillStyle=bg;c.fill();c.fillStyle=fg;c.textBaseline='middle';c.fillText(t,x+26,y+34);c.textBaseline='alphabetic';return w}
+function logo(c,x,y,center){c.font=FNT(900,50);c.textAlign=center?'center':'left';const a='prime motors',w=c.measureText(a+'.').width;const sx=center?x-w/2:x;c.textAlign='left';c.fillStyle='#fff';c.fillText(a,sx,y);c.fillStyle='#ff6a1a';c.fillText('.',sx+c.measureText(a).width,y);c.font=FNT(700,22);c.fillStyle='#9a9ea6';c.fillText('MARKET',sx+w+14,y-4)}
+const condensed=c=>{try{c.fontStretch='condensed'}catch(e){}};
+const normal=c=>{try{c.fontStretch='normal'}catch(e){}};
+async function fontsReady(){try{await Promise.all([document.fonts.load(FNT(900,80)),document.fonts.load(FNT(700,40)),document.fonts.load('800 40px "Noto Kufi Arabic"')])}catch(e){}}
+async function makeStory(l,p,st){
+  await fontsReady();
+  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  c.fillStyle='#070708';c.fillRect(0,0,W,H);
+  const [im,av]=await Promise.all([imgFrom(l.photos?.[0]),imgFrom(p.avatar)]);
+  if(im)coverDraw(c,im,0,0,W,980);
+  let g=c.createLinearGradient(0,480,0,980);g.addColorStop(0,'#07070800');g.addColorStop(1,'#070708');c.fillStyle=g;c.fillRect(0,470,W,515);
+  g=c.createLinearGradient(0,0,0,260);g.addColorStop(0,'#070708cc');g.addColorStop(1,'#07070800');c.fillStyle=g;c.fillRect(0,0,W,260);
+  logo(c,64,120);
+  const drop=l.status==='active'&&l.prev_price>l.price;
+  let x=64;x+=cpill(c,x,880,l.status==='sold'?T('SOLD','مباعة'):drop?T('PRICE DROP','تخفيض'):T('FOR SALE','للبيع'),l.status==='sold'?'#ffffff':drop?'#ff4d4d':'#ff6a1a',l.status==='sold'?'#070708':'#120700')+14;
+  if(p.verified)cpill(c,x,880,'✓ '+T('Verified seller','بائع موثّق'),'#1d9bf0','#fff');
+  // title: shrink to fit 2 lines
+  const tt=`${l.year} ${l.make} ${l.model}`.toUpperCase();c.textAlign='left';c.fillStyle='#fff';
+  let fs=112;const lines=f=>{c.font=FNT(900,f);condensed(c);const w=tt.split(' ');let n=1,line='';for(const k of w){const t=line?line+' '+k:k;if(c.measureText(t).width>952&&line){n++;line=k}else line=t}return n};
+  while(fs>70&&lines(fs)>2)fs-=6;
+  let y=wrapText(c,tt,64,950+fs,952,fs*1.0,2);
+  // price: shrink so price + old price fit one line
+  const ptxt='AED '+fmt(l.price),otxt=drop?fmt(l.prev_price):'';let pf=136;
+  const pw=f=>{c.font=FNT(900,f);const a=c.measureText(ptxt).width;c.font=FNT(700,Math.round(f*.4));return a+(drop?c.measureText(otxt).width+28:0)};
+  while(pf>80&&pw(pf)>952)pf-=6;
+  c.font=FNT(900,pf);c.fillStyle='#ff6a1a';y+=pf*.82;c.fillText(ptxt,64,y);
+  if(drop){const a=c.measureText(ptxt).width;c.font=FNT(700,Math.round(pf*.4));c.fillStyle='#9a9ea6';const ox=64+a+28;c.fillText(otxt,ox,y-6);c.fillRect(ox,y-6-pf*.15,c.measureText(otxt).width,4)}
+  normal(c);y+=78;
+  c.font=FNT(600,40);c.fillStyle='#c9ccd2';
+  const tl=(L,v)=>v?(L.find(a=>a[0]===v)||[v,v])[LANG==='ar'?1:0]:'';
+  wrapText(c,[l.year,fmt(l.km)+' km',tl(CITIES,l.city),tl(SPECS,l.specs),tl(GEAR,l.gearbox)].filter(Boolean).join('  ·  '),64,y,952,52,2);
+  // bottom block, anchored
+  let by=H-470;c.fillStyle='#24262c';c.fillRect(64,by,952,2);by+=40;
+  circleImg(c,av,64+56,by+56,56,(p.business||p.name||'?').charAt(0).toUpperCase());
+  c.textAlign='left';c.fillStyle='#fff';c.font=FNT(800,46);c.fillText((p.business||p.name||'').slice(0,28),200,by+46);
+  c.font=FNT(600,34);const r=+st?.rating||0;
+  if(r){c.fillStyle='#ffb020';const sr='★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r));c.fillText(sr,200,by+98);c.fillStyle='#9a9ea6';c.fillText(`  ${r.toFixed(1)} (${st.reviews})`,200+c.measureText(sr).width,by+98)}
+  else{c.fillStyle='#9a9ea6';c.fillText(kindName(p.kind),200,by+98)}
+  by+=160;
+  rr(c,64,by,952,116,58);c.fillStyle='#25d366';c.fill();c.fillStyle='#04210f';c.font=FNT(800,44);c.textAlign='center';
+  const wa=digits(p.whatsapp||p.phone);c.fillText(wa?`WhatsApp  +${wa}`:T('Contact on Prime Motors Market','تواصل عبر سوق برايم موتورز'),W/2,by+74);
+  c.font=FNT(600,30);c.fillStyle='#9a9ea6';c.fillText(T('Find it on Prime Motors Market','موجودة على سوق برايم موتورز'),W/2,H-96);
+  c.fillStyle='#c9ccd2';c.fillText(location.host+location.pathname.replace(/[^/]*$/,'')+'market.html',W/2,H-52);
+  return new Promise(res=>cv.toBlob(res,'image/jpeg',.9));
+}
+async function makePoster(p,st){
+  await fontsReady();
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  c.fillStyle='#070708';c.fillRect(0,0,W,H);
+  const [cvi,av]=await Promise.all([imgFrom(p.cover),imgFrom(p.avatar)]);
+  if(cvi)coverDraw(c,cvi,0,0,W,460);else{let g=c.createRadialGradient(220,160,10,220,160,700);g.addColorStop(0,'#ff6a1a88');g.addColorStop(1,'#07070800');c.fillStyle=g;c.fillRect(0,0,W,520)}
+  let g=c.createLinearGradient(0,220,0,460);g.addColorStop(0,'#07070800');g.addColorStop(1,'#070708');c.fillStyle=g;c.fillRect(0,210,W,252);
+  logo(c,W/2,90,true);
+  c.beginPath();c.arc(W/2,440,120,0,Math.PI*2);c.fillStyle='#070708';c.fill();
+  circleImg(c,av,W/2,440,108,(p.business||p.name||'?').charAt(0).toUpperCase());
+  c.textAlign='center';c.fillStyle='#fff';c.font=FNT(900,88);condensed(c);
+  let y=wrapText(c,(p.business||p.name||'').toUpperCase(),W/2,650,960,88,2);normal(c);
+  if(p.tagline){c.font='italic '+FNT(700,40);c.fillStyle='#ffd9c4';y=wrapText(c,'“'+p.tagline+'”',W/2,y+6,900,52,2)}
+  c.font=FNT(600,32);c.fillStyle='#9a9ea6';
+  const line=[kindName(p.kind),p.city?tr(CITIES,p.city):'',p.since_year?T('Since ','منذ ')+p.since_year:'',p.verified?'✓ '+T('Verified','موثّق'):''].filter(Boolean).join('  ·  ');
+  c.fillText(line,W/2,y+30);y+=90;
+  const box=[[st?.listed,T('LISTED','معروضة')],[st?.sold,T('SOLD','مباعة')],[st?.rating?Number(st.rating).toFixed(1)+'★':'–',T('RATING','التقييم')]];
+  const bw=290,gap=25,bx=(W-(bw*3+gap*2))/2;
+  box.forEach((b,i)=>{const x=bx+i*(bw+gap);rr(c,x,y,bw,150,24);c.fillStyle='#17181c';c.fill();c.fillStyle=i===2?'#ffb020':'#fff';c.font=FNT(900,68);c.fillText(typeof b[0]==='string'?b[0]:fmt(b[0]),x+bw/2,y+84);c.fillStyle='#9a9ea6';c.font=FNT(700,24);c.fillText(b[1],x+bw/2,y+124)});
+  const wa=digits(p.whatsapp||p.phone);y=H-200;
+  rr(c,90,y,900,104,52);c.fillStyle='#25d366';c.fill();c.fillStyle='#04210f';c.font=FNT(800,40);c.fillText(wa?`WhatsApp  +${wa}`:T('See my cars on Prime Motors Market','شاهد سياراتي على سوق برايم موتورز'),W/2,y+66);
+  c.fillStyle='#9a9ea6';c.font=FNT(600,28);c.fillText(T('See my cars and reviews on Prime Motors Market','شاهد سياراتي وتقييماتي على سوق برايم موتورز'),W/2,H-42);
+  return new Promise(res=>cv.toBlob(res,'image/jpeg',.9));
+}
+function shareImgDlg(make,name,caption){
+  dlg.innerHTML=`<div class="md" style="width:min(460px,94vw)"><div class="row"><b>${T('Image for Instagram, WhatsApp status and TikTok','صورة لإنستغرام وحالة واتساب وتيك توك')}</b></div><div id="sip"><div class="spin"></div></div><div class="row"><button class="btn" id="sis" disabled>${I.share}${T('Share','مشاركة')}</button><a class="btn gh" id="sid" download="${esc(name)}" aria-disabled="true">${T('Save image','حفظ الصورة')}</a><span class="sp"></span><button class="btn gh" id="six">${T('Close','إغلاق')}</button></div></div>`;
+  dlg.showModal();$('#six').onclick=()=>dlg.close();
+  make().then(b=>{if(!$('#sip'))return;
+    if(!b){$('#sip').innerHTML=`<p class="err">${T('Could not make the image.','تعذر إنشاء الصورة.')}</p>`;return}
+    const u=URL.createObjectURL(b);$('#sip').innerHTML=`<img class="stryp" src="${u}" alt="">`;$('#sid').href=u;
+    const f=new File([b],name,{type:'image/jpeg'});const ok=navigator.canShare&&navigator.canShare({files:[f]});
+    $('#sis').disabled=false;$('#sis').onclick=async()=>{if(ok){try{await navigator.share({files:[f],text:caption})}catch(e){}}else $('#sid').click()};
+  });
+}
+function storyDlg(l,p,st){shareImgDlg(()=>makeStory(l,p,st),`${l.year}-${l.make}-${l.model}`.replace(/[^\w-]+/g,'-')+'-story.jpg',`${l.year} ${l.make} ${l.model} · AED ${fmt(l.price)} · ${location.href}`)}
+function posterDlg(p,st){shareImgDlg(()=>makePoster(p,st),(p.business||p.name||'seller').replace(/[^\w-]+/g,'-')+'-profile.jpg',location.href)}
 
 /* ---------- admin ---------- */
 async function adminPage(){
